@@ -488,7 +488,7 @@ export default function StudentPaymentsPage() {
                         textAlign: 'center'
                       }}>
                         <img
-                          src="/images/phonepe-qr.jpg"
+                          src="/images/payments/phonepe-qr.jpg"
                           alt="PhonePe QR Code - 8712134359@ybl"
                           style={{ width: '135px', height: '190px', objectFit: 'cover', borderRadius: '0.375rem', display: 'block' }}
                         />
