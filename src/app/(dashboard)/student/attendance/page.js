@@ -52,8 +52,9 @@ export default function StudentAttendancePage() {
   };
 
   const presentCount = (attendance || []).filter(a => a?.status === 'present').length;
+  const lateCount = (attendance || []).filter(a => a?.status === 'late').length;
   const totalCount = (attendance || []).length;
-  const rate = totalCount > 0 ? Math.round((presentCount / totalCount) * 100) : 92;
+  const rate = totalCount > 0 ? Math.round(((presentCount + lateCount) / totalCount) * 100) : 0;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -89,22 +90,24 @@ export default function StudentAttendancePage() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
           <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>Attendance Percentage</div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#10b981', marginTop: '0.25rem' }}>{rate}%</div>
-          <div style={{ fontSize: '0.75rem', color: '#10b981', marginTop: '0.25rem' }}>Meets 80% certification minimum</div>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: rate >= 75 ? '#10b981' : '#f59e0b', marginTop: '0.25rem' }}>{totalCount > 0 ? `${rate}%` : '0%'}</div>
+          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+            {totalCount === 0 ? 'No sessions marked yet' : rate >= 75 ? 'Meets 75% certification minimum' : 'Below 75% minimum threshold'}
+          </div>
         </div>
 
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
           <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>Sessions Attended</div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: 'white', marginTop: '0.25rem' }}>{presentCount || 22}</div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Total classes held: {totalCount || 24}</div>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: 'white', marginTop: '0.25rem' }}>{presentCount + lateCount}</div>
+          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Total classes held: {totalCount} (Late: {lateCount})</div>
         </div>
 
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
           <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>Certification Eligibility</div>
-          <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#c4b5fd', marginTop: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Award size={20} color="#8b5cf6" /> Eligible
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, color: rate >= 75 ? '#c4b5fd' : '#94a3b8', marginTop: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Award size={20} color={rate >= 75 ? '#8b5cf6' : '#64748b'} /> {totalCount === 0 ? 'Pending' : rate >= 75 ? 'Eligible' : 'Needs Improvement'}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Graduation showcase on schedule</div>
+          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Live attendance ledger</div>
         </div>
       </div>
 

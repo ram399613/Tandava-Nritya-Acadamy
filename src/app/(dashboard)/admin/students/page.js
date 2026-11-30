@@ -10,6 +10,7 @@ import Button from '@/components/common/Button';
 import Loader from '@/components/common/Loader';
 import EmptyState from '@/components/common/EmptyState';
 import { formatDate, getInitials } from '@/lib/utils';
+import { getSocket } from '@/lib/socket';
 
 export default function AdminStudentsPage() {
   const [students, setStudents] = useState([]);
@@ -21,6 +22,17 @@ export default function AdminStudentsPage() {
 
   useEffect(() => {
     fetchStudents();
+    const socket = getSocket();
+    if (socket) {
+      socket.on('student_registered', fetchStudents);
+      socket.on('student_updated', fetchStudents);
+      socket.on('enrollment_created', fetchStudents);
+      return () => {
+        socket.off('student_registered', fetchStudents);
+        socket.off('student_updated', fetchStudents);
+        socket.off('enrollment_created', fetchStudents);
+      };
+    }
   }, []);
 
   const fetchStudents = async () => {

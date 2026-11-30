@@ -13,6 +13,14 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [forgotOpen, setForgotOpen] = useState(false);
+  const [resetEmail, setResetEmail] = useState('');
+  const [resetStep, setResetStep] = useState('request');
+  const [resetCode, setResetCode] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [resetMsg, setResetMsg] = useState('');
+  const [resetErr, setResetErr] = useState('');
+  const [resetLoading, setResetLoading] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -153,6 +161,29 @@ export default function LoginPage() {
             </div>
           </div>
 
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '-0.5rem' }}>
+            <button
+              type="button"
+              onClick={() => {
+                setResetEmail(email);
+                setResetStep('request');
+                setResetMsg('');
+                setResetErr('');
+                setForgotOpen(true);
+              }}
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: '#c4b5fd',
+                fontSize: '0.8rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Forgot Password?
+            </button>
+          </div>
+
           <button
             type="submit"
             disabled={loading}
@@ -181,6 +212,147 @@ export default function LoginPage() {
           </Link>
         </div>
       </div>
+
+      {forgotOpen && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.75)',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000,
+            padding: '1rem',
+          }}
+        >
+          <div className="glass-card" style={{ width: '100%', maxWidth: '420px', padding: '2rem' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', marginBottom: '0.4rem' }}>
+              Reset Password
+            </h2>
+            <p style={{ fontSize: '0.82rem', color: '#94a3b8', marginBottom: '1rem' }}>
+              {resetStep === 'request'
+                ? 'Enter your registered email address to request a 6-digit reset code.'
+                : 'Enter the 6-digit verification code and your new password.'}
+            </p>
+
+            {resetErr && (
+              <div style={{ padding: '0.65rem', borderRadius: '8px', background: 'rgba(239,68,68,0.15)', color: '#fca5a5', fontSize: '0.8rem', marginBottom: '0.75rem' }}>
+                {resetErr}
+              </div>
+            )}
+            {resetMsg && (
+              <div style={{ padding: '0.65rem', borderRadius: '8px', background: 'rgba(16,185,129,0.15)', color: '#6ee7b7', fontSize: '0.8rem', marginBottom: '0.75rem' }}>
+                {resetMsg}
+              </div>
+            )}
+
+            {resetStep === 'request' ? (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setResetErr('');
+                  setResetMsg('');
+                  setResetLoading(true);
+                  try {
+                    const res = await fetch('/api/auth/forgot-password', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ action: 'request', email: resetEmail }),
+                    });
+                    const data = await res.json();
+                    if (!data.success) throw new Error(data.message);
+                    setResetMsg(
+                      data.verificationCode
+                        ? `${data.message} Code: ${data.verificationCode}`
+                        : data.message
+                    );
+                    setResetStep('reset');
+                  } catch (err) {
+                    setResetErr(err.message);
+                  } finally {
+                    setResetLoading(false);
+                  }
+                }}
+                style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+              >
+                <input
+                  type="email"
+                  required
+                  className="form-input"
+                  placeholder="Registered email address"
+                  value={resetEmail}
+                  onChange={(e) => setResetEmail(e.target.value)}
+                />
+                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+                  <button type="button" className="btn btn-secondary" onClick={() => setForgotOpen(false)}>
+                    Cancel
+                  </button>
+                  <button type="submit" disabled={resetLoading} className="btn btn-primary">
+                    {resetLoading ? 'Sending...' : 'Send Code'}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setResetErr('');
+                  setResetLoading(true);
+                  try {
+                    const res = await fetch('/api/auth/forgot-password', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        action: 'reset',
+                        email: resetEmail,
+                        code: resetCode,
+                        newPassword,
+                      }),
+                    });
+                    const data = await res.json();
+                    if (!data.success) throw new Error(data.message);
+                    setResetMsg(data.message);
+                    setTimeout(() => setForgotOpen(false), 1500);
+                  } catch (err) {
+                    setResetErr(err.message);
+                  } finally {
+                    setResetLoading(false);
+                  }
+                }}
+                style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}
+              >
+                <input
+                  type="text"
+                  required
+                  className="form-input"
+                  placeholder="6-digit verification code"
+                  value={resetCode}
+                  onChange={(e) => setResetCode(e.target.value)}
+                />
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  className="form-input"
+                  placeholder="New password (min 6 characters)"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                />
+                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+                  <button type="button" className="btn btn-secondary" onClick={() => setForgotOpen(false)}>
+                    Cancel
+                  </button>
+                  <button type="submit" disabled={resetLoading} className="btn btn-primary">
+                    {resetLoading ? 'Updating...' : 'Reset Password'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

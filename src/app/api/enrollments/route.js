@@ -3,81 +3,61 @@ import dbConnect, { isDbConnected } from '@/lib/mongodb';
 import Enrollment from '@/models/Enrollment';
 import Course from '@/models/Course';
 import Payment from '@/models/Payment';
+import Student from '@/models/Student';
+import Notification from '@/models/Notification';
 import { getAuthUser } from '@/lib/auth';
-import { createPendingInvoice } from '@/lib/payments-store';
-
-if (!global._danceflowEnrollments) {
-  global._danceflowEnrollments = [
-    {
-      _id: 'enr_1',
-      student: { fullName: 'Lucas Silva', email: 'student@danceacademy.com', name: 'Lucas Silva' },
-      studentName: 'Lucas Silva',
-      course: { name: 'Urban Hip-Hop & Street Choreography', title: 'Urban Hip-Hop & Street Choreography', fee: 4500 },
-      courseTitle: 'Urban Hip-Hop & Street Choreography',
-      enrollmentDate: '2026-11-01',
-      status: 'approved',
-    },
-    {
-      _id: 'enr_2',
-      student: { fullName: 'Ananya Sharma', email: 'ananya@example.com', name: 'Ananya Sharma' },
-      studentName: 'Ananya Sharma',
-      course: { name: 'Classical Russian Ballet & Pointe Mastery', title: 'Classical Russian Ballet & Pointe Mastery', fee: 6200 },
-      courseTitle: 'Classical Russian Ballet & Pointe Mastery',
-      enrollmentDate: '2026-11-03',
-      status: 'approved',
-    },
-    {
-      _id: 'enr_3',
-      student: { fullName: 'Aarav Patel', email: 'aarav@example.com', name: 'Aarav Patel' },
-      studentName: 'Aarav Patel',
-      course: { name: 'Contemporary Flow & Lyrical Emotion', title: 'Contemporary Flow & Lyrical Emotion', fee: 4800 },
-      courseTitle: 'Contemporary Flow & Lyrical Emotion',
-      enrollmentDate: '2026-11-10',
-      status: 'approved',
-    },
-  ];
-}
 
 export async function GET(req) {
   try {
     const authUser = await getAuthUser(req);
-
-    let conn = null;
-    try {
-      conn = await dbConnect();
-    } catch (_) {}
-
-    if (conn && isDbConnected()) {
-      try {
-        const query = {};
-        if (authUser && authUser.role === 'student') {
-          query.student = authUser._id;
-        }
-
-        const enrollments = await Enrollment.find(query)
-          .populate('student', 'firstName lastName fullName email')
-          .populate('course', 'name title fee duration durationWeeks category level photo')
-          .sort({ createdAt: -1 });
-
-        if (enrollments && enrollments.length > 0) {
-          return NextResponse.json({
-            success: true,
-            count: enrollments.length,
-            enrollments,
-            data: enrollments,
-          });
-        }
-      } catch (dbErr) {
-        console.warn('DB enrollment read notice:', dbErr.message);
-      }
+    if (!authUser) {
+      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
     }
 
-    const list = global._danceflowEnrollments;
+    const conn = await dbConnect();
+    if (!conn || !isDbConnected()) {
+      return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
+    }
+
+    const query = {};
+    if (authUser.role === 'student') {
+      query.student = authUser._id;
+    }
+
+    const enrollments = await Enrollment.find(query)
+      .populate('student', 'firstName lastName fullName email phone')
+      .populate('course', 'name title fee duration durationWeeks category level photo studio studioRoom scheduleDays scheduleTime instructorName')
+      .sort({ createdAt: -1 });
+
+    const enrollmentIds = enrollments.map((e) => e._id);
+    const payments = await Payment.find({ enrollment: { $in: enrollmentIds } }).select('enrollment status amount receiptNumber transactionId');
+    const paymentByEnrollment = new Map();
+    payments.forEach((p) => {
+      if (p.enrollment) paymentByEnrollment.set(p.enrollment.toString(), p);
+    });
+
+    const formatted = enrollments.map((e) => {
+      const doc = e.toObject();
+      const pay = paymentByEnrollment.get(doc._id.toString());
+      const studentName = doc.student
+        ? `${doc.student.firstName || ''} ${doc.student.lastName || ''}`.trim() || doc.student.fullName
+        : 'Student';
+      const courseTitle = doc.course?.title || doc.course?.name || 'Course';
+
+      return {
+        ...doc,
+        studentName,
+        courseTitle,
+        paymentStatus: pay?.status || 'pending',
+        receiptNumber: pay?.receiptNumber || '',
+      };
+    });
+
     return NextResponse.json({
       success: true,
-      count: list.length,
-      enrollments: list,
-      data: list,
+      count: formatted.length,
+      enrollments: formatted,
+      data: formatted,
     });
   } catch (error) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
@@ -87,140 +67,171 @@ export async function GET(req) {
 export async function POST(req) {
   try {
     const authUser = await getAuthUser(req);
-    const body = await req.json();
-    const { courseId } = body;
-
-    const studentName = authUser?.fullName || `${authUser?.firstName || 'Lucas'} ${authUser?.lastName || 'Silva'}`.trim();
-    const studentEmail = authUser?.email || 'student@danceacademy.com';
-    const studentId = authUser?._id || 'std_3';
-
-    let courseObj = null;
-
-    try {
-      const conn = await dbConnect();
-      if (conn && isDbConnected() && courseId) {
-        courseObj = await Course.findById(courseId);
-      }
-    } catch (_) {}
-
-    if (!courseObj) {
-      courseObj = {
-        _id: courseId || 'crs_' + Date.now(),
-        name: body.courseTitle || 'Academy Dance Discipline',
-        title: body.courseTitle || 'Academy Dance Discipline',
-        fee: Number(body.fee) || 4500,
-        category: 'Dance',
-        level: 'Intermediate',
-      };
+    if (!authUser) {
+      return NextResponse.json({ success: false, message: 'Please sign in to enroll in a course' }, { status: 401 });
     }
 
-    const courseTitle = courseObj.name || courseObj.title || 'Academy Dance Discipline';
-    const courseFee = courseObj.fee || 4500;
+    const body = await req.json();
+    const { courseId, notes = '' } = body;
+    const studentId = authUser.role === 'admin' && body.studentId ? body.studentId : authUser._id;
 
-    const existing = global._danceflowEnrollments.find(
-      (e) => (e.student?.email === studentEmail || e.studentName === studentName) &&
-             (e.courseTitle === courseTitle || e.course?.name === courseTitle)
-    );
+    if (!courseId) {
+      return NextResponse.json({ success: false, message: 'Course ID is required' }, { status: 400 });
+    }
 
+    const conn = await dbConnect();
+    if (!conn || !isDbConnected()) {
+      return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
+    }
+
+    const course = await Course.findById(courseId);
+    if (!course || !course.isActive) {
+      return NextResponse.json({ success: false, message: 'Course not found or inactive' }, { status: 404 });
+    }
+
+    const existing = await Enrollment.findOne({ student: studentId, course: courseId });
     if (existing) {
       return NextResponse.json({
         success: false,
-        message: 'You are already registered for this choreography course',
+        message: 'You are already enrolled or have a pending application for this course',
       }, { status: 400 });
     }
 
-    const newEnrollment = {
-      _id: `enr_${Date.now()}`,
-      student: { fullName: studentName, email: studentEmail, name: studentName },
-      studentName,
-      course: {
-        _id: courseId,
-        name: courseTitle,
-        title: courseTitle,
-        fee: courseFee,
-      },
-      courseTitle,
-      enrollmentDate: new Date().toISOString().split('T')[0],
+    const maxCap = course.maxCapacity || course.capacity || 20;
+    const updatedCourse = await Course.findOneAndUpdate(
+      { _id: courseId, enrolledCount: { $lt: maxCap } },
+      { $inc: { enrolledCount: 1 } },
+      { new: true }
+    );
+
+    if (!updatedCourse) {
+      return NextResponse.json({
+        success: false,
+        message: 'This course batch is currently at full capacity',
+      }, { status: 400 });
+    }
+
+    const enrollment = await Enrollment.create({
+      student: studentId,
+      course: courseId,
+      enrollmentDate: new Date(),
       status: 'approved',
-      createdAt: new Date().toISOString(),
-    };
-
-    global._danceflowEnrollments.unshift(newEnrollment);
-
-    const pendingInvoice = createPendingInvoice({
-      studentName,
-      studentId,
-      courseTitle,
-      courseId,
-      amount: courseFee,
+      notes,
     });
 
-    try {
-      const conn = await dbConnect();
-      if (conn && isDbConnected()) {
-        await Enrollment.create({
-          student: studentId,
-          course: courseId,
-          status: 'approved',
-        });
-        await Payment.create({
-          student: studentId,
-          studentName,
-          course: courseId,
-          courseName: courseTitle,
-          amount: courseFee,
-          status: 'pending',
-          receiptNumber: pendingInvoice.transactionId,
-        });
-      }
-    } catch (_) {}
+    await Student.findOneAndUpdate(
+      { user: studentId },
+      { $addToSet: { enrolledCourses: courseId } }
+    );
+
+    const studentName = authUser.name || `${authUser.firstName || ''} ${authUser.lastName || ''}`.trim() || 'Student';
+    const courseTitle = course.title || course.name;
+    const receiptNumber = `RCP-${Date.now().toString().slice(-6)}`;
+
+    const payment = await Payment.create({
+      student: studentId,
+      studentName,
+      course: courseId,
+      enrollment: enrollment._id,
+      courseName: courseTitle,
+      amount: Number(course.fee) || 0,
+      status: 'pending',
+      paymentMethod: 'upi',
+      paymentMethodLabel: 'Pending Payment',
+      receiptNumber,
+    });
+
+    await Notification.create({
+      recipient: studentId,
+      targetRole: 'student',
+      title: `Enrolled in ${courseTitle}`,
+      message: `Your seat in ${courseTitle} is confirmed. Please complete tuition payment (${receiptNumber}).`,
+      priority: 'medium',
+    });
+
+    await enrollment.populate('student', 'firstName lastName fullName email');
+    await enrollment.populate('course', 'name title fee category level studio studioRoom scheduleDays scheduleTime');
+
+    const formattedEnrollment = {
+      ...enrollment.toObject(),
+      studentName,
+      courseTitle,
+      paymentStatus: payment.status,
+      receiptNumber,
+    };
 
     if (global.io) {
-      global.io.emit('new_enrollment', newEnrollment);
-      global.io.emit('enrollment_created', newEnrollment);
-      global.io.emit('new_notification', {
-        _id: `notif_${Date.now()}`,
-        title: 'New Student Enrollment',
-        message: `${studentName} enrolled in ${courseTitle}`,
-        type: 'enrollment',
-        createdAt: new Date().toISOString(),
-        read: false,
+      global.io.emit('enrollment_created', formattedEnrollment);
+      global.io.emit('new_enrollment', formattedEnrollment);
+      global.io.emit('course_updated', { action: 'seat_updated', course: updatedCourse });
+      global.io.emit('payment_updated', {
+        ...payment.toObject(),
+        courseTitle,
       });
     }
 
     return NextResponse.json({
       success: true,
-      message: 'Enrollment confirmed! Tuition invoice generated.',
-      data: newEnrollment,
-      enrollment: newEnrollment,
-      invoice: pendingInvoice,
+      message: 'Enrolled successfully! Tuition invoice generated in My Payments.',
+      enrollment: formattedEnrollment,
+      pendingInvoice: payment,
+      data: formattedEnrollment,
     }, { status: 201 });
   } catch (error) {
-    console.error('Enrollment POST error:', error);
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }
 }
 
 export async function PATCH(req) {
   try {
-    const { id, status } = await req.json();
-    const idx = global._danceflowEnrollments.findIndex((e) => e._id === id);
-    if (idx !== -1) {
-      global._danceflowEnrollments[idx].status = status;
+    const authUser = await getAuthUser(req);
+    if (!authUser || authUser.role !== 'admin') {
+      return NextResponse.json({ success: false, message: 'Forbidden. Admin required.' }, { status: 403 });
     }
 
-    try {
-      const conn = await dbConnect();
-      if (conn && isDbConnected()) {
-        await Enrollment.findByIdAndUpdate(id, { status });
-      }
-    } catch (_) {}
+    const body = await req.json();
+    const { id, status } = body;
+    if (!id || !['pending', 'approved', 'rejected', 'completed', 'dropped'].includes(status)) {
+      return NextResponse.json({ success: false, message: 'Valid enrollment ID and status are required' }, { status: 400 });
+    }
+
+    const conn = await dbConnect();
+    if (!conn || !isDbConnected()) {
+      return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
+    }
+
+    const existing = await Enrollment.findById(id);
+    if (!existing) {
+      return NextResponse.json({ success: false, message: 'Enrollment not found' }, { status: 404 });
+    }
+
+    const wasCounting = existing.status === 'approved' || existing.status === 'pending';
+    const willCount = status === 'approved' || status === 'pending';
+
+    existing.status = status;
+    await existing.save();
+
+    if (wasCounting && !willCount) {
+      await Course.findOneAndUpdate(
+        { _id: existing.course, enrolledCount: { $gt: 0 } },
+        { $inc: { enrolledCount: -1 } }
+      );
+    } else if (!wasCounting && willCount) {
+      await Course.findByIdAndUpdate(existing.course, { $inc: { enrolledCount: 1 } });
+    }
+
+    if (global.io) {
+      global.io.emit('enrollment_updated', { _id: existing._id.toString(), status });
+      global.io.emit('new_enrollment', existing);
+      global.io.emit('course_updated', { action: 'seat_updated', courseId: existing.course.toString() });
+    }
 
     return NextResponse.json({
       success: true,
-      message: `Status updated to ${status}`,
+      message: `Enrollment status updated to ${status}`,
+      data: existing,
     });
-  } catch (err) {
-    return NextResponse.json({ success: false, message: err.message }, { status: 500 });
+  } catch (error) {
+    return NextResponse.json({ success: false, message: error.message }, { status: 400 });
   }
 }

@@ -2,524 +2,76 @@ import { NextResponse } from 'next/server';
 import dbConnect, { isDbConnected } from '@/lib/mongodb';
 import Course from '@/models/Course';
 import { getAuthUser } from '@/lib/auth';
-import { courseSchema } from '@/lib/validations';
 
-const SEED_COURSES = [
-  {
-    _id: '655000000000000000000001',
-    title: 'Urban Hip-Hop & Street Choreography',
-    name: 'Urban Hip-Hop & Street Choreography',
-    category: 'Hip-Hop',
-    level: 'Intermediate',
-    icon: '🔥',
-    svgIcon: '/icons/hiphop.svg',
-    photo: '/images/hiphop.jpg',
-    description: 'Master body isolations, groove dynamics, popping hits, and explosive live stage routines with industry choreographers.',
-    fee: 4500,
-    durationWeeks: 12,
-    capacity: 25,
-    maxCapacity: 25,
-    enrolledCount: 19,
-    studioRoom: 'Studio 1 (Grand Hall)',
-    scheduleDays: ['Monday', 'Wednesday', 'Friday'],
-    scheduleTime: '18:00 - 19:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000002',
-    title: 'Classical Russian Ballet & Pointe Mastery',
-    name: 'Classical Russian Ballet & Pointe Mastery',
-    category: 'Ballet',
-    level: 'Advanced',
-    icon: '🩰',
-    svgIcon: '/icons/ballet.svg',
-    photo: '/images/ballet.jpg',
-    description: 'Rigorous Russian Vaganova method, barre work, balance, flexibility, pirouette precision, and expressive center combinations.',
-    fee: 6200,
-    durationWeeks: 16,
-    capacity: 20,
-    maxCapacity: 20,
-    enrolledCount: 16,
-    studioRoom: 'Studio 4 (Ballet Barre Conservatory)',
-    scheduleDays: ['Tuesday', 'Thursday'],
-    scheduleTime: '17:00 - 18:45',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000003',
-    title: 'Contemporary Flow & Lyrical Emotion',
-    name: 'Contemporary Flow & Lyrical Emotion',
-    category: 'Contemporary',
-    level: 'All Levels',
-    icon: '🌊',
-    svgIcon: '/icons/contemporary.svg',
-    photo: '/images/contemporary.jpg',
-    description: 'Explore floor work, release technique, musical improvisation, partner lifts, and theatrical emotional storytelling.',
-    fee: 4800,
-    durationWeeks: 12,
-    capacity: 22,
-    maxCapacity: 22,
-    enrolledCount: 20,
-    studioRoom: 'Studio 2 (Mirror Suite)',
-    scheduleDays: ['Wednesday', 'Friday'],
-    scheduleTime: '19:00 - 20:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000004',
-    title: 'Kathak Heritage, Chakkars & Tatkar',
-    name: 'Kathak Heritage, Chakkars & Tatkar',
-    category: 'Kathak',
-    level: 'All Levels',
-    icon: '🕉️',
-    svgIcon: '/icons/kathak.svg',
-    photo: '/images/kathak.jpg',
-    description: 'Traditional Jaipur & Lucknow Gharana nuances, intricate footwork (Tatkar), lightning chakkars, ghungroo rhythm, and storytelling Abhinaya.',
-    fee: 5500,
-    durationWeeks: 14,
-    capacity: 20,
-    maxCapacity: 20,
-    enrolledCount: 15,
-    studioRoom: 'Studio 3 (Acoustic Sprung Floor)',
-    scheduleDays: ['Saturday', 'Sunday'],
-    scheduleTime: '10:00 - 12:00',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000005',
-    title: 'Bharatanatyam Nritta & Classical Mudras',
-    name: 'Bharatanatyam Nritta & Classical Mudras',
-    category: 'Bharatanatyam',
-    level: 'Intermediate',
-    icon: '🪔',
-    svgIcon: '/icons/bharatanatyam.svg',
-    photo: '/images/bharatanatyam.jpg',
-    description: 'Immersive exploration of rhythm (Talam), intricate adavus, expressive eye gestures, and pure classical repertoire from Kalakshetra lineage.',
-    fee: 5200,
-    durationWeeks: 16,
-    capacity: 18,
-    maxCapacity: 18,
-    enrolledCount: 14,
-    studioRoom: 'Studio 3 (Acoustic Sprung Floor)',
-    scheduleDays: ['Tuesday', 'Thursday'],
-    scheduleTime: '18:00 - 19:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000006',
-    title: 'Salsa Cubana & Sensual Bachata Styling',
-    name: 'Salsa Cubana & Sensual Bachata Styling',
-    category: 'Salsa',
-    level: 'Beginner',
-    icon: '💃',
-    svgIcon: '/icons/salsa.svg',
-    photo: '/images/salsa.jpg',
-    description: 'Learn authentic Cuban rueda, body waves, partner connection, intricate turn patterns, musicality, and fluid Latin hip movement.',
-    fee: 4200,
-    durationWeeks: 10,
-    capacity: 30,
-    maxCapacity: 30,
-    enrolledCount: 26,
-    studioRoom: 'Studio 1 (Grand Hall)',
-    scheduleDays: ['Friday', 'Saturday'],
-    scheduleTime: '19:30 - 21:00',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000007',
-    title: 'Jazz Funk & Commercial Stage Performance',
-    name: 'Jazz Funk & Commercial Stage Performance',
-    category: 'Jazz',
-    level: 'Intermediate',
-    icon: '🎷',
-    svgIcon: '/icons/jazz.svg',
-    photo: '/images/jazz.jpg',
-    description: 'High-energy commercial jazz seen on global concert tours. Sharp lines, musical hits, stylized attitude, and synchronized video choreography.',
-    fee: 4600,
-    durationWeeks: 10,
-    capacity: 24,
-    maxCapacity: 24,
-    enrolledCount: 21,
-    studioRoom: 'Studio 2 (Mirror Suite)',
-    scheduleDays: ['Monday', 'Wednesday'],
-    scheduleTime: '20:00 - 21:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000008',
-    title: 'Street Breaking, Power Moves & Battle Concepts',
-    name: 'Street Breaking, Power Moves & Battle Concepts',
-    category: 'Breaking',
-    level: 'All Levels',
-    icon: '⚡',
-    svgIcon: '/icons/breakdance.svg',
-    photo: '/images/breakdance.jpg',
-    description: 'Toprocks, footwork combos, freezes, windmills, strength conditioning, and 1v1 cipher battle strategies from Olympic breaking trainers.',
-    fee: 4000,
-    durationWeeks: 12,
-    capacity: 20,
-    maxCapacity: 20,
-    enrolledCount: 16,
-    studioRoom: 'Studio 1 (Grand Hall)',
-    scheduleDays: ['Tuesday', 'Thursday'],
-    scheduleTime: '20:00 - 21:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000009',
-    title: 'Afrobeats, Amapiano & Dancehall Grooves',
-    name: 'Afrobeats, Amapiano & Dancehall Grooves',
-    category: 'Afro',
-    level: 'All Levels',
-    icon: '🌴',
-    svgIcon: '/icons/afrobeat.svg',
-    photo: '/images/afrobeat.jpg',
-    description: 'Dynamic West African street dances, viral Amapiano footwork drills, Jamaican dancehall waistline isolations, and rhythmic polyrhythms.',
-    fee: 3900,
-    durationWeeks: 8,
-    capacity: 28,
-    maxCapacity: 28,
-    enrolledCount: 22,
-    studioRoom: 'Studio 5 (Rooftop Open Sky Deck)',
-    scheduleDays: ['Saturday', 'Sunday'],
-    scheduleTime: '17:00 - 18:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000010',
-    title: 'Freestyle Fusion & Battle Cypher Lab',
-    name: 'Freestyle Fusion & Battle Cypher Lab',
-    category: 'Freestyle',
-    level: 'All Levels',
-    icon: '🌪️',
-    svgIcon: '/icons/freestyle.svg',
-    photo: '/images/freestyle.jpg',
-    description: 'Unlock spontaneous freestyle improvisation across mixed beats, musicality timing, concept battles, and spatial intuition.',
-    fee: 4100,
-    durationWeeks: 10,
-    capacity: 22,
-    maxCapacity: 22,
-    enrolledCount: 18,
-    studioRoom: 'Studio 2 (Mirror Suite)',
-    scheduleDays: ['Thursday', 'Friday'],
-    scheduleTime: '20:30 - 22:00',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000011',
-    title: 'Classical Royal Repertoire & Heritage Pieces',
-    name: 'Classical Royal Repertoire & Heritage Pieces',
-    category: 'Classical',
-    level: 'Advanced',
-    icon: '👑',
-    svgIcon: '/icons/classical.svg',
-    photo: '/images/classical.jpg',
-    description: 'Master royal classical choreography, majestic stage presence, historic conservatory phrasing, and grand finale pieces.',
-    fee: 5800,
-    durationWeeks: 14,
-    capacity: 20,
-    maxCapacity: 20,
-    enrolledCount: 17,
-    studioRoom: 'Studio 4 (Ballet Barre Conservatory)',
-    scheduleDays: ['Monday', 'Wednesday'],
-    scheduleTime: '18:30 - 20:00',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000012',
-    title: 'Tap Dance Rhythm, Syncopation & Wood Floor Percussion',
-    name: 'Tap Dance Rhythm, Syncopation & Wood Floor Percussion',
-    category: 'Tap',
-    level: 'All Levels',
-    icon: '👞',
-    svgIcon: '/icons/tap.svg',
-    photo: '/images/tap.jpg',
-    description: 'Develop crisp acoustic footwork, syncopated time steps, paddle-and-rolls, and musical counterpoints on maple sprung floors.',
-    fee: 4400,
-    durationWeeks: 10,
-    capacity: 18,
-    maxCapacity: 18,
-    enrolledCount: 14,
-    studioRoom: 'Studio 3 (Acoustic Sprung Floor)',
-    scheduleDays: ['Sunday'],
-    scheduleTime: '11:00 - 13:00',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000013',
-    title: 'Spanish Flamenco & Passionate Zapateado',
-    name: 'Spanish Flamenco & Passionate Zapateado',
-    category: 'Flamenco',
-    level: 'All Levels',
-    icon: '🌹',
-    svgIcon: '/icons/flamenco.svg',
-    photo: '/images/flamenco.jpg',
-    description: 'Fiery Andalusian rhythmic footwork (zapateado), expressive arm phrasing (braceo), castanet coordination, and passionate Bulerías tempos.',
-    fee: 5300,
-    durationWeeks: 12,
-    capacity: 18,
-    maxCapacity: 18,
-    enrolledCount: 13,
-    studioRoom: 'Studio 3 (Acoustic Sprung Floor)',
-    scheduleDays: ['Monday', 'Thursday'],
-    scheduleTime: '19:00 - 20:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000014',
-    title: 'Argentine Tango & Milonga Passion',
-    name: 'Argentine Tango & Milonga Passion',
-    category: 'Tango',
-    level: 'Intermediate',
-    icon: '🕺',
-    svgIcon: '/icons/tango.svg',
-    photo: '/images/tango.jpg',
-    description: 'Immerse into Buenos Aires salon tango, embrace dynamics, dramatic pauses, intricate gancho flicks, and musical milonga syncopations.',
-    fee: 5600,
-    durationWeeks: 12,
-    capacity: 24,
-    maxCapacity: 24,
-    enrolledCount: 19,
-    studioRoom: 'Studio 1 (Grand Hall)',
-    scheduleDays: ['Tuesday', 'Saturday'],
-    scheduleTime: '20:00 - 21:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000015',
-    title: 'Oriental Belly Dance & Silk Veil Flow',
-    name: 'Oriental Belly Dance & Silk Veil Flow',
-    category: 'Belly Dance',
-    level: 'All Levels',
-    icon: '✨',
-    svgIcon: '/icons/bellydance.svg',
-    photo: '/images/bellydance.jpg',
-    description: 'Learn belly rolls, hip shimmies, majestic silk veil handling, finger cymbal (zill) rhythms, and mesmerizing Middle Eastern dance flow.',
-    fee: 4500,
-    durationWeeks: 10,
-    capacity: 22,
-    maxCapacity: 22,
-    enrolledCount: 17,
-    studioRoom: 'Studio 2 (Mirror Suite)',
-    scheduleDays: ['Wednesday', 'Saturday'],
-    scheduleTime: '17:30 - 19:00',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000016',
-    title: 'Aerial Silks & Acrobatics Conservatory',
-    name: 'Aerial Silks & Acrobatics Conservatory',
-    category: 'Aerial',
-    level: 'All Levels',
-    icon: '🎪',
-    svgIcon: '/icons/aerial.svg',
-    photo: '/images/aerial.jpg',
-    description: 'Suspended in air on silk ribbons: core conditioning, graceful inversions, aerial drops, locks, and breathtaking 3D choreography.',
-    fee: 6500,
-    durationWeeks: 14,
-    capacity: 12,
-    maxCapacity: 12,
-    enrolledCount: 10,
-    studioRoom: 'Studio 5 (Rooftop Open Sky Deck)',
-    scheduleDays: ['Friday', 'Sunday'],
-    scheduleTime: '16:00 - 18:00',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000017',
-    title: 'Odissi Classical Tribhanga & Sculptural Grace',
-    name: 'Odissi Classical Tribhanga & Sculptural Grace',
-    category: 'Odissi',
-    level: 'Intermediate',
-    icon: '🌸',
-    svgIcon: '/icons/odissi.svg',
-    photo: '/images/odissi.jpg',
-    description: 'Ancient temple sculpture stances, distinctive Tribhanga deflections, rhythmic Mangalacharan footwork, and fluid torso deflections.',
-    fee: 5400,
-    durationWeeks: 14,
-    capacity: 18,
-    maxCapacity: 18,
-    enrolledCount: 13,
-    studioRoom: 'Studio 3 (Acoustic Sprung Floor)',
-    scheduleDays: ['Tuesday', 'Thursday'],
-    scheduleTime: '17:30 - 19:00',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000018',
-    title: 'Kathakali Classical Drama & Navarasas',
-    name: 'Kathakali Classical Drama & Navarasas',
-    category: 'Kathakali',
-    level: 'Advanced',
-    icon: '🎭',
-    svgIcon: '/icons/kathakali.svg',
-    photo: '/images/kathakali.jpg',
-    description: 'Epic Kerala theatre art: dynamic eye and facial muscle movements, 24 root Hastamudras, dramatic footwork, and heroic character Abhinaya.',
-    fee: 5900,
-    durationWeeks: 16,
-    capacity: 15,
-    maxCapacity: 15,
-    enrolledCount: 11,
-    studioRoom: 'Studio 1 (Grand Hall)',
-    scheduleDays: ['Saturday', 'Sunday'],
-    scheduleTime: '08:30 - 10:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000019',
-    title: 'Kuchipudi Tarangam & Brass Plate Mastery',
-    name: 'Kuchipudi Tarangam & Brass Plate Mastery',
-    category: 'Kuchipudi',
-    level: 'All Levels',
-    icon: '✨',
-    svgIcon: '/icons/kuchipudi.svg',
-    photo: '/images/kuchipudi.jpg',
-    description: 'Andhra classical dance-drama heritage: lively jathis, lyrical expressions, and the spectacular Tarangam rhythm executed atop a brass plate edge.',
-    fee: 5300,
-    durationWeeks: 12,
-    capacity: 20,
-    maxCapacity: 20,
-    enrolledCount: 15,
-    studioRoom: 'Studio 3 (Acoustic Sprung Floor)',
-    scheduleDays: ['Monday', 'Wednesday'],
-    scheduleTime: '17:00 - 18:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000020',
-    title: 'Mohiniyattam Enchantress Lasya & Swaying Flow',
-    name: 'Mohiniyattam Enchantress Lasya & Swaying Flow',
-    category: 'Mohiniyattam',
-    level: 'All Levels',
-    icon: '🌾',
-    svgIcon: '/icons/mohiniyattam.svg',
-    photo: '/images/mohiniyattam.jpg',
-    description: 'Sensuous, undulating circular torso movements reminiscent of Kerala palm trees swaying in ocean breezes. Pure feminine grace and delicate Abhinaya.',
-    fee: 5100,
-    durationWeeks: 12,
-    capacity: 18,
-    maxCapacity: 18,
-    enrolledCount: 12,
-    studioRoom: 'Studio 2 (Mirror Suite)',
-    scheduleDays: ['Wednesday', 'Friday'],
-    scheduleTime: '17:30 - 19:00',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000021',
-    title: 'Manipuri Classical Raas Leela & Kumil Flow',
-    name: 'Manipuri Classical Raas Leela & Kumil Flow',
-    category: 'Manipuri',
-    level: 'All Levels',
-    icon: '🕊️',
-    svgIcon: '/icons/manipuri.svg',
-    photo: '/images/manipuri.jpg',
-    description: 'Gentle, floating circular footwork, subtle curved wrist rotations (Chali), devotional Radha-Krishna Raas poetry, and graceful skirt balance.',
-    fee: 4900,
-    durationWeeks: 12,
-    capacity: 16,
-    maxCapacity: 16,
-    enrolledCount: 10,
-    studioRoom: 'Studio 4 (Ballet Barre Conservatory)',
-    scheduleDays: ['Thursday', 'Saturday'],
-    scheduleTime: '16:00 - 17:30',
-    isActive: true,
-  },
-  {
-    _id: '655000000000000000000022',
-    title: 'Sattriya Monastic Classical Heritage & Mati Akhara',
-    name: 'Sattriya Monastic Classical Heritage & Mati Akhara',
-    category: 'Sattriya',
-    level: 'All Levels',
-    icon: '📜',
-    svgIcon: '/icons/sattriya.svg',
-    photo: '/images/sattriya.jpg',
-    description: 'Originating from 15th-century Assam Sattras: rigorous foundational Mati Akhara postures, vigorous footwork, symbolic hand mudras, and cymbals.',
-    fee: 5000,
-    durationWeeks: 14,
-    capacity: 18,
-    maxCapacity: 18,
-    enrolledCount: 12,
-    studioRoom: 'Studio 3 (Acoustic Sprung Floor)',
-    scheduleDays: ['Tuesday', 'Friday'],
-    scheduleTime: '18:30 - 20:00',
-    isActive: true,
-  },
-];
+function formatCourse(c) {
+  const doc = c.toObject ? c.toObject() : c;
+  const title = doc.title || doc.name || 'Untitled Course';
+  const capacity = doc.maxCapacity || doc.capacity || 20;
+  const durationWeeks = doc.durationWeeks || (doc.duration?.unit === 'months' ? doc.duration.value * 4 : doc.duration?.value) || 12;
+  const studioRoom = doc.studioRoom || doc.studio || 'Studio 1 (Grand Hall)';
+  const scheduleDays = (doc.scheduleDays && doc.scheduleDays.length > 0)
+    ? doc.scheduleDays
+    : (doc.schedule?.days || ['Monday', 'Wednesday']);
+  const scheduleTime = doc.scheduleTime || (doc.schedule?.startTime && doc.schedule?.endTime ? `${doc.schedule.startTime} - ${doc.schedule.endTime}` : '18:00 - 19:30');
+  const instructorName = doc.instructorName || (doc.instructor ? `${doc.instructor.firstName || ''} ${doc.instructor.lastName || ''}`.trim() : 'Academy Faculty');
+
+  return {
+    ...doc,
+    title,
+    name: title,
+    capacity,
+    maxCapacity: capacity,
+    durationWeeks,
+    studio: studioRoom,
+    studioRoom,
+    scheduleDays,
+    scheduleTime,
+    instructorName,
+    photo: doc.photo || doc.image || '/images/hiphop.jpg',
+    icon: doc.icon || '🩰',
+  };
+}
 
 export async function GET(req) {
   try {
+    const authUser = await getAuthUser(req);
     const { searchParams } = new URL(req.url);
     const category = searchParams.get('category');
     const level = searchParams.get('level');
     const search = searchParams.get('search');
+    const includeInactive = searchParams.get('includeInactive') === 'true';
 
-    let conn = null;
-    try {
-      conn = await dbConnect();
-    } catch (_) {}
-
-    if (conn && isDbConnected()) {
-      try {
-        const query = { isActive: true };
-        if (category && category !== 'All') query.category = new RegExp(category, 'i');
-        if (level && level !== 'All') query.level = new RegExp(level, 'i');
-        if (search) {
-          query.$or = [
-            { name: { $regex: search, $options: 'i' } },
-            { title: { $regex: search, $options: 'i' } },
-            { description: { $regex: search, $options: 'i' } },
-          ];
-        }
-
-        const courses = await Course.find(query).sort({ createdAt: -1 });
-        if (courses && courses.length > 0) {
-          const formatted = courses.map((c) => {
-            const doc = c.toObject ? c.toObject() : c;
-            return {
-              ...doc,
-              title: doc.title || doc.name,
-              name: doc.title || doc.name,
-              photo: doc.photo || SEED_COURSES[0].photo,
-              icon: doc.icon || '🩰',
-            };
-          });
-          return NextResponse.json({
-            success: true,
-            count: formatted.length,
-            courses: formatted,
-            data: formatted,
-          });
-        }
-      } catch (dbErr) {
-        console.warn('DB course query failed, returning comprehensive catalog:', dbErr.message);
-      }
+    const conn = await dbConnect();
+    if (!conn || !isDbConnected()) {
+      return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
     }
 
-    let filtered = SEED_COURSES;
-    if (category && category !== 'All') {
-      const catLower = category.toLowerCase();
-      filtered = filtered.filter((c) => c.category.toLowerCase().includes(catLower));
+    const query = {};
+    if (!(includeInactive && authUser?.role === 'admin')) {
+      query.isActive = true;
     }
-    if (level && level !== 'All') {
-      const lvlLower = level.toLowerCase();
-      filtered = filtered.filter((c) => c.level.toLowerCase().includes(lvlLower));
-    }
+    if (category && category !== 'All') query.category = new RegExp(category, 'i');
+    if (level && level !== 'All') query.level = new RegExp(level, 'i');
     if (search) {
-      const q = search.toLowerCase();
-      filtered = filtered.filter(
-        (c) =>
-          c.title.toLowerCase().includes(q) ||
-          c.description.toLowerCase().includes(q) ||
-          c.category.toLowerCase().includes(q)
-      );
+      query.$or = [
+        { name: { $regex: search, $options: 'i' } },
+        { title: { $regex: search, $options: 'i' } },
+        { description: { $regex: search, $options: 'i' } },
+        { category: { $regex: search, $options: 'i' } },
+      ];
     }
+
+    const courses = await Course.find(query)
+      .populate('instructor', 'firstName lastName fullName email')
+      .sort({ createdAt: -1 });
+
+    const formatted = courses.map(formatCourse);
 
     return NextResponse.json({
       success: true,
-      count: filtered.length,
-      courses: filtered,
-      data: filtered,
+      count: formatted.length,
+      courses: formatted,
+      data: formatted,
     });
   } catch (error) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
@@ -529,37 +81,79 @@ export async function GET(req) {
 export async function POST(req) {
   try {
     const authUser = await getAuthUser(req);
-    const body = await req.json();
+    if (!authUser || authUser.role !== 'admin') {
+      return NextResponse.json({ success: false, message: 'Forbidden. Admin required.' }, { status: 403 });
+    }
 
-    const newCourse = {
-      _id: 'crs_' + Date.now(),
-      title: body.title,
-      name: body.title,
+    const body = await req.json();
+    const title = (body.title || body.name || '').trim();
+    const description = (body.description || '').trim();
+
+    if (title.length < 3) {
+      return NextResponse.json({ success: false, message: 'Course title must be at least 3 characters' }, { status: 400 });
+    }
+    if (description.length < 10) {
+      return NextResponse.json({ success: false, message: 'Description must be at least 10 characters' }, { status: 400 });
+    }
+
+    const conn = await dbConnect();
+    if (!conn || !isDbConnected()) {
+      return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
+    }
+
+    const capacity = Math.max(1, Number(body.maxCapacity || body.capacity || 20));
+    const durationWeeks = Math.max(1, Number(body.durationWeeks || 12));
+    const studioRoom = body.studioRoom || body.studio || 'Studio 1 (Grand Hall)';
+    const scheduleDays = Array.isArray(body.scheduleDays)
+      ? body.scheduleDays
+      : typeof body.scheduleDays === 'string'
+      ? body.scheduleDays.split(',').map((s) => s.trim()).filter(Boolean)
+      : ['Monday', 'Wednesday'];
+    const scheduleTime = body.scheduleTime || '18:00 - 19:30';
+    const [startTime, endTime] = scheduleTime.split('-').map((s) => s.trim());
+
+    const courseDoc = await Course.create({
+      name: title,
+      title,
       category: body.category || 'Hip-Hop',
       level: body.level || 'Beginner',
-      icon: '🩰',
-      photo: body.photo || 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=800&auto=format&fit=crop',
-      description: body.description || 'Master performance choreography with top faculty.',
-      fee: Number(body.fee) || 4500,
-      durationWeeks: Number(body.durationWeeks) || 12,
-      capacity: Number(body.maxCapacity) || 20,
-      maxCapacity: Number(body.maxCapacity) || 20,
+      description,
+      instructor: body.instructor || undefined,
+      instructorName: body.instructorName || '',
+      fee: Math.max(0, Number(body.fee) || 0),
+      duration: { value: durationWeeks, unit: 'weeks' },
+      durationWeeks,
+      capacity,
+      maxCapacity: capacity,
       enrolledCount: 0,
-      studioRoom: body.studioRoom || 'Studio 1 (Grand Hall)',
-      scheduleDays: Array.isArray(body.scheduleDays) ? body.scheduleDays : ['Monday', 'Wednesday'],
-      scheduleTime: body.scheduleTime || '18:00 - 19:30',
-      isActive: true,
-      createdAt: new Date().toISOString(),
-    };
+      photo: body.photo || body.image || '/images/hiphop.jpg',
+      image: body.photo || body.image || '/images/hiphop.jpg',
+      icon: body.icon || '🩰',
+      studio: studioRoom,
+      studioRoom,
+      schedule: {
+        days: scheduleDays,
+        startTime: startTime || '18:00',
+        endTime: endTime || '19:30',
+      },
+      scheduleDays,
+      scheduleTime,
+      isActive: body.isActive !== undefined ? Boolean(body.isActive) : true,
+    });
 
-    SEED_COURSES.unshift(newCourse);
+    await courseDoc.populate('instructor', 'firstName lastName fullName email');
+    const formatted = formatCourse(courseDoc);
+
+    if (global.io) {
+      global.io.emit('course_updated', { action: 'created', course: formatted });
+    }
 
     return NextResponse.json({
       success: true,
       message: 'Course created successfully',
-      course: newCourse,
-      data: newCourse,
-    });
+      course: formatted,
+      data: formatted,
+    }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ success: false, message: error.message }, { status: 400 });
   }

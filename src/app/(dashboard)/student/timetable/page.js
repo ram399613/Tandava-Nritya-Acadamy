@@ -7,6 +7,7 @@ import {
 import Loader from '@/components/common/Loader';
 import EmptyState from '@/components/common/EmptyState';
 import { DAYS_OF_WEEK } from '@/lib/utils';
+import { getSocket } from '@/lib/socket';
 
 export default function StudentTimetablePage() {
   const [sessions, setSessions] = useState([]);
@@ -31,6 +32,17 @@ export default function StudentTimetablePage() {
       }
     }
     fetchTimetable();
+
+    const socket = getSocket();
+    if (socket) {
+      socket.on('timetable_updated', (updatedSessions) => {
+        if (Array.isArray(updatedSessions)) setSessions(updatedSessions);
+        else fetchTimetable();
+      });
+      return () => {
+        socket.off('timetable_updated');
+      };
+    }
   }, []);
 
   const filtered = (sessions || []).filter(s => s && (selectedDay === 'All' || s.dayOfWeek === selectedDay));

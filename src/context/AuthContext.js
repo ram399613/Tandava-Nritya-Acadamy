@@ -19,22 +19,18 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     async function checkAuth() {
       try {
-        const res = await fetch('/api/auth/profile');
+        const res = await fetch('/api/auth/profile', { cache: 'no-store' });
         const data = await res.json();
-        if (data.success && data.user) {
+        if (res.ok && data.success && data.user) {
           setUser(data.user);
+          localStorage.setItem('dance_user', JSON.stringify(data.user));
         } else {
-
-          const localUser = localStorage.getItem('dance_user');
-          if (localUser) {
-            setUser(JSON.parse(localUser));
-          }
+          setUser(null);
+          localStorage.removeItem('dance_user');
         }
       } catch (err) {
-        const localUser = localStorage.getItem('dance_user');
-        if (localUser) {
-          setUser(JSON.parse(localUser));
-        }
+        setUser(null);
+        localStorage.removeItem('dance_user');
       } finally {
         setLoading(false);
       }

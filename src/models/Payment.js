@@ -15,6 +15,10 @@ const paymentSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Course',
     },
+    enrollment: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Enrollment',
+    },
     courseName: {
       type: String,
       required: true,
@@ -32,7 +36,11 @@ const paymentSchema = new mongoose.Schema(
     paymentMethod: {
       type: String,
       enum: ['card', 'upi', 'bank-transfer', 'cash', 'online'],
-      default: 'card',
+      default: 'upi',
+    },
+    paymentMethodLabel: {
+      type: String,
+      default: '',
     },
     transactionId: {
       type: String,

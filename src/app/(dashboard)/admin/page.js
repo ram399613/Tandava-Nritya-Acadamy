@@ -52,18 +52,29 @@ export default function AdminDashboardPage() {
 
     const socket = getSocket();
     if (socket) {
-      socket.on('new_enrollment', () => fetchDashboardData());
-      socket.on('attendance_updated', () => fetchDashboardData());
-      socket.on('timetable_updated', () => fetchDashboardData());
-    }
+      const refresh = () => fetchDashboardData();
+      socket.on('new_enrollment', refresh);
+      socket.on('enrollment_created', refresh);
+      socket.on('enrollment_updated', refresh);
+      socket.on('attendance_updated', refresh);
+      socket.on('timetable_updated', refresh);
+      socket.on('student_registered', refresh);
+      socket.on('student_updated', refresh);
+      socket.on('course_updated', refresh);
+      socket.on('payment_updated', refresh);
 
-    return () => {
-      if (socket) {
-        socket.off('new_enrollment');
-        socket.off('attendance_updated');
-        socket.off('timetable_updated');
-      }
-    };
+      return () => {
+        socket.off('new_enrollment', refresh);
+        socket.off('enrollment_created', refresh);
+        socket.off('enrollment_updated', refresh);
+        socket.off('attendance_updated', refresh);
+        socket.off('timetable_updated', refresh);
+        socket.off('student_registered', refresh);
+        socket.off('student_updated', refresh);
+        socket.off('course_updated', refresh);
+        socket.off('payment_updated', refresh);
+      };
+    }
   }, []);
 
   if (loading) return <Loader text="Aggregating academy analytics..." />;
@@ -109,13 +120,13 @@ export default function AdminDashboardPage() {
         }}
       >
         {[
-          { label: 'Total Students', value: data.counts.students, icon: Users, color: '#8b5cf6', trend: '+12% this month' },
+          { label: 'Total Students', value: data.counts.students, icon: Users, color: '#8b5cf6', trend: 'Active in DB' },
           { label: 'Active Instructors', value: data.counts.instructors, icon: GraduationCap, color: '#3b82f6' },
           { label: 'Active Courses', value: data.counts.courses, icon: BookOpen, color: '#10b981' },
-          { label: 'Monthly Revenue', value: formatCurrency(data.revenue.monthly), icon: DollarSign, color: '#10b981', trend: '+18% vs last mo' },
+          { label: 'Monthly Revenue', value: formatCurrency(data.revenue.monthly), icon: DollarSign, color: '#10b981', trend: 'Verified Ledger' },
           { label: "Today's Classes", value: data.counts.todayClasses, icon: Calendar, color: '#f59e0b' },
           { label: 'Pending Payments', value: data.counts.pendingPayments, icon: AlertCircle, color: '#ef4444', trend: formatCurrency(data.revenue.pendingAmount) },
-          { label: 'Attendance Rate', value: `${data.counts.attendanceRate}%`, icon: TrendingUp, color: '#8b5cf6', trend: 'Live Sync' },
+          { label: 'Attendance Rate', value: `${data.counts.attendanceRate}%`, icon: TrendingUp, color: '#8b5cf6', trend: 'DB Calculated' },
           { label: 'Active Enrollments', value: data.counts.activeEnrollments, icon: Users, color: '#c084fc' },
         ].map((card, i) => {
           const Icon = card.icon;

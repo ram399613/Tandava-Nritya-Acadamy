@@ -85,6 +85,26 @@ export default function AdminSettingsPage() {
 
   useEffect(() => {
     checkMongoStatus();
+    fetch('/api/settings')
+      .then((r) => r.json())
+      .then((res) => {
+        if (res.success && res.data) {
+          const d = res.data;
+          setSettings((prev) => ({
+            ...prev,
+            academyName: d.academyName || prev.academyName,
+            contactEmail: d.contactEmail || prev.contactEmail,
+            contactPhone: d.phone || prev.contactPhone,
+            address: d.address || prev.address,
+            gstin: d.gstin || prev.gstin,
+            attendanceThreshold: d.attendanceMinPercent ?? prev.attendanceThreshold,
+          }));
+          if (d.theme) setActiveTheme(d.theme);
+          if (d.glassOpacity !== undefined) setGlassOpacity(d.glassOpacity);
+          if (d.glassBlur !== undefined) setBlurAmount(d.glassBlur);
+        }
+      })
+      .catch(() => {});
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('tandava_theme');
       const savedOpacity = localStorage.getItem('tandava_opacity');
@@ -195,19 +215,58 @@ export default function AdminSettingsPage() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSaved(true);
-    setTimeout(() => setSaved(false), 3000);
+    try {
+      const res = await fetch('/api/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          academyName: settings.academyName,
+          contactEmail: settings.contactEmail,
+          phone: settings.contactPhone,
+          address: settings.address,
+          gstin: settings.gstin,
+          attendanceMinPercent: Number(settings.attendanceThreshold) || 75,
+          glassOpacity,
+          glassBlur: blurAmount,
+          theme: activeTheme,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSaved(true);
+        setTimeout(() => setSaved(false), 3000);
+      }
+    } catch (err) {
+      console.error('Failed to persist settings:', err);
+    }
   };
 
-  const handleSendBroadcast = () => {
+  const handleSendBroadcast = async () => {
     if (!broadcastText.trim()) return;
-    setBroadcastSent(true);
-    setTimeout(() => {
-      setBroadcastSent(false);
-      setBroadcastText('');
-    }, 3000);
+    try {
+      const res = await fetch('/api/notifications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: 'Academy Control Center Alert',
+          message: broadcastText.trim(),
+          targetRole: broadcastChannel,
+          priority: 'high',
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setBroadcastSent(true);
+        setTimeout(() => {
+          setBroadcastSent(false);
+          setBroadcastText('');
+        }, 3000);
+      }
+    } catch (err) {
+      console.error('Broadcast failed:', err);
+    }
   };
 
   const toggleStudioFacility = (studioId, facility) => {

@@ -10,6 +10,7 @@ import Button from '@/components/common/Button';
 import Loader from '@/components/common/Loader';
 import EmptyState from '@/components/common/EmptyState';
 import { formatDate } from '@/lib/utils';
+import { getSocket } from '@/lib/socket';
 
 export default function StudentEnrollmentsPage() {
   const [enrollments, setEnrollments] = useState([]);
@@ -21,7 +22,7 @@ export default function StudentEnrollmentsPage() {
         const res = await fetch('/api/enrollments');
         const data = await res.json();
         if (data.success) {
-          setEnrollments(data.enrollments);
+          setEnrollments(data.enrollments || []);
         }
       } catch (err) {
         console.error('Failed to load enrollments:', err);
@@ -30,6 +31,18 @@ export default function StudentEnrollmentsPage() {
       }
     }
     fetchMyEnrollments();
+
+    const socket = getSocket();
+    if (socket) {
+      socket.on('enrollment_updated', fetchMyEnrollments);
+      socket.on('enrollment_created', fetchMyEnrollments);
+      socket.on('payment_updated', fetchMyEnrollments);
+      return () => {
+        socket.off('enrollment_updated', fetchMyEnrollments);
+        socket.off('enrollment_created', fetchMyEnrollments);
+        socket.off('payment_updated', fetchMyEnrollments);
+      };
+    }
   }, []);
 
   return (
@@ -81,43 +94,44 @@ export default function StudentEnrollmentsPage() {
                 }}>
                   {en.course?.category || en.category || 'Hip-Hop'}
                 </span>
-                <span style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.25rem',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  color: '#34d399',
-                  background: 'rgba(16, 185, 129, 0.15)',
-                  padding: '0.2rem 0.5rem',
-                  borderRadius: '9999px'
-                }}>
-                  <CheckCircle size={12} /> Active
-                </span>
-              </div>
-
-              <div>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
-                  {en.course?.title || en.courseTitle || 'Urban Choreography'}
-                </h3>
-                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                  Enrolled on {formatDate(en.createdAt || en.enrollmentDate)}
+                  <span style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.25rem',
+                    fontSize: '0.75rem',
+                    fontWeight: 600,
+                    color: en.status === 'rejected' || en.status === 'dropped' ? '#fca5a5' : '#34d399',
+                    background: en.status === 'rejected' || en.status === 'dropped' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)',
+                    padding: '0.2rem 0.5rem',
+                    borderRadius: '9999px',
+                    textTransform: 'capitalize',
+                  }}>
+                    <CheckCircle size={12} /> {en.status || 'approved'}
+                  </span>
                 </div>
-              </div>
 
-              <div style={{
-                background: '#0a0a0f',
-                padding: '0.875rem',
-                borderRadius: '0.5rem',
-                border: '1px solid rgba(255,255,255,0.05)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.5rem',
-                fontSize: '0.8125rem'
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
-                  <MapPin size={14} color="#ec4899" />
-                  <span>Studio 1 (Main Hall)</span>
+                <div>
+                  <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
+                    {en.course?.title || en.courseTitle || 'Course'}
+                  </h3>
+                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                    Enrolled on {formatDate(en.createdAt || en.enrollmentDate)} • Payment: <strong style={{ color: en.paymentStatus === 'completed' ? '#34d399' : '#fbbf24', textTransform: 'uppercase' }}>{en.paymentStatus || 'pending'}</strong>
+                  </div>
+                </div>
+
+                <div style={{
+                  background: '#0a0a0f',
+                  padding: '0.875rem',
+                  borderRadius: '0.5rem',
+                  border: '1px solid rgba(255,255,255,0.05)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.5rem',
+                  fontSize: '0.8125rem'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
+                    <MapPin size={14} color="#ec4899" />
+                    <span>{en.course?.studioRoom || en.course?.studio || 'Studio 1 (Grand Hall)'}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
                   <Clock size={14} color="#8b5cf6" />

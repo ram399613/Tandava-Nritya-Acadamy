@@ -8,6 +8,11 @@ const courseSchema = new mongoose.Schema(
       trim: true,
       maxlength: 120,
     },
+    title: {
+      type: String,
+      trim: true,
+      maxlength: 120,
+    },
     description: {
       type: String,
       required: [true, 'Course description is required'],
@@ -16,17 +21,21 @@ const courseSchema = new mongoose.Schema(
     category: {
       type: String,
       required: [true, 'Dance category is required'],
-      enum: ['hip-hop', 'ballet', 'contemporary', 'salsa', 'jazz', 'freestyle', 'bharatanatyam', 'classical'],
+      trim: true,
     },
     level: {
       type: String,
       required: true,
-      enum: ['beginner', 'intermediate', 'advanced', 'all-levels'],
-      default: 'all-levels',
+      default: 'All Levels',
+      trim: true,
     },
     instructor: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
+    },
+    instructorName: {
+      type: String,
+      default: '',
     },
     fee: {
       type: Number,
@@ -34,13 +43,21 @@ const courseSchema = new mongoose.Schema(
       min: 0,
     },
     duration: {
-      value: { type: Number, required: true },
-      unit: { type: String, enum: ['weeks', 'months'], default: 'months' },
+      value: { type: Number, default: 12 },
+      unit: { type: String, enum: ['weeks', 'months'], default: 'weeks' },
+    },
+    durationWeeks: {
+      type: Number,
+      default: 12,
     },
     capacity: {
       type: Number,
       required: [true, 'Course capacity is required'],
       min: 1,
+    },
+    maxCapacity: {
+      type: Number,
+      default: 20,
     },
     enrolledCount: {
       type: Number,
@@ -51,17 +68,31 @@ const courseSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    photo: {
+      type: String,
+      default: '',
+    },
+    icon: {
+      type: String,
+      default: '🩰',
+    },
     studio: {
       type: String,
-      default: 'Studio Nova (A)',
+      default: 'Studio 1 (Grand Hall)',
+    },
+    studioRoom: {
+      type: String,
+      default: 'Studio 1 (Grand Hall)',
     },
     schedule: {
-      days: [{
-        type: String,
-        enum: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'],
-      }],
+      days: [{ type: String }],
       startTime: { type: String, default: '18:00' },
       endTime: { type: String, default: '19:30' },
+    },
+    scheduleDays: [{ type: String }],
+    scheduleTime: {
+      type: String,
+      default: '18:00 - 19:30',
     },
     isActive: {
       type: Boolean,

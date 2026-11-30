@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import dbConnect from '@/lib/mongodb';
+import dbConnect, { isDbConnected } from '@/lib/mongodb';
 import User from '@/models/User';
 import Course from '@/models/Course';
 import Enrollment from '@/models/Enrollment';
@@ -11,97 +11,125 @@ import { getAuthUser } from '@/lib/auth';
 export async function GET(req) {
   try {
     const authUser = await getAuthUser(req);
-    await dbConnect();
+    if (!authUser) {
+      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
+    }
 
-    let studentCount = 142;
-    let instructorCount = 12;
-    let courseCount = 8;
-    let enrollmentCount = 128;
-    let todayClassesCount = 6;
-    let pendingPaymentCount = 9;
-    let monthlyRevenue = 32400;
+    const conn = await dbConnect();
+    if (!conn || !isDbConnected()) {
+      return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
+    }
 
-    try {
-      studentCount = await User.countDocuments({ role: 'student', isActive: true });
-      instructorCount = await User.countDocuments({ role: 'instructor', isActive: true });
-      courseCount = await Course.countDocuments({ isActive: true });
-      enrollmentCount = await Enrollment.countDocuments({ status: 'approved' });
+    const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    const today = dayNames[new Date().getDay()];
 
-      const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-      const today = dayNames[new Date().getDay()];
-      todayClassesCount = await ClassSession.countDocuments({ dayOfWeek: today, status: 'scheduled' });
+    const [
+      studentCount,
+      instructorCount,
+      courseCount,
+      enrollmentCount,
+      todaySessions,
+      completedPayments,
+      pendingPayments,
+      totalAttendance,
+      presentAttendance,
+      courses,
+      recentStudentUsers,
+    ] = await Promise.all([
+      User.countDocuments({ role: 'student', isActive: true }),
+      User.countDocuments({ role: 'instructor', isActive: true }),
+      Course.countDocuments({ isActive: true }),
+      Enrollment.countDocuments({ status: 'approved' }),
+      ClassSession.find({ dayOfWeek: today, status: { $ne: 'cancelled' } })
+        .populate('course', 'title name enrolledCount')
+        .populate('instructor', 'firstName lastName')
+        .sort({ startTime: 1 }),
+      Payment.find({ status: 'completed' }),
+      Payment.find({ status: 'pending' }),
+      Attendance.countDocuments({}),
+      Attendance.countDocuments({ status: { $in: ['present', 'late'] } }),
+      Course.find({ isActive: true }).select('category enrolledCount'),
+      User.find({ role: 'student', isActive: true }).select('firstName lastName email createdAt').sort({ createdAt: -1 }).limit(5),
+    ]);
 
-      const payments = await Payment.find({ status: 'completed' });
-      if (payments.length > 0) {
-        monthlyRevenue = payments.reduce((acc, p) => acc + (p.amount || 0), 0);
-      }
-      pendingPaymentCount = await Payment.countDocuments({ status: 'pending' });
-    } catch (_) {}
+    const now = new Date();
+    const currentMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    const monthlyRevenue = completedPayments
+      .filter((p) => new Date(p.paymentDate || p.createdAt) >= currentMonthStart)
+      .reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
+
+    const totalRevenue = completedPayments.reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
+    const pendingAmount = pendingPayments.reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
+    const attendanceRate = totalAttendance > 0 ? Math.round((presentAttendance / totalAttendance) * 100) : 0;
+
+    const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const revenueTrend = [];
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const mStart = new Date(d.getFullYear(), d.getMonth(), 1);
+      const mEnd = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+      const mRev = completedPayments
+        .filter((p) => {
+          const pd = new Date(p.paymentDate || p.createdAt);
+          return pd >= mStart && pd < mEnd;
+        })
+        .reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
+      revenueTrend.push({
+        month: monthLabels[d.getMonth()],
+        revenue: mRev,
+      });
+    }
+
+    const categoryMap = new Map();
+    courses.forEach((c) => {
+      const cat = c.category || 'Other';
+      categoryMap.set(cat, (categoryMap.get(cat) || 0) + (c.enrolledCount || 0));
+    });
+    const categoryDistribution = Array.from(categoryMap.entries())
+      .map(([name, students]) => ({ name, students }))
+      .sort((a, b) => b.students - a.students)
+      .slice(0, 6);
+
+    const todayClassesList = todaySessions.map((s) => ({
+      _id: s._id.toString(),
+      time: `${s.startTime} - ${s.endTime}`,
+      course: s.course?.title || s.course?.name || s.courseName,
+      instructor: s.instructor ? `${s.instructor.firstName || ''} ${s.instructor.lastName || ''}`.trim() : s.instructorName,
+      studio: s.studio,
+      enrolled: s.course?.enrolledCount ?? 0,
+    }));
+
+    const recentStudents = recentStudentUsers.map((u) => ({
+      _id: u._id.toString(),
+      fullName: `${u.firstName || ''} ${u.lastName || ''}`.trim() || 'Student',
+      email: u.email,
+      date: u.createdAt,
+    }));
 
     return NextResponse.json({
       success: true,
       data: {
         counts: {
-          students: studentCount || 142,
-          instructors: instructorCount || 12,
-          courses: courseCount || 8,
-          activeEnrollments: enrollmentCount || 128,
-          todayClasses: todayClassesCount || 6,
-          pendingPayments: pendingPaymentCount || 9,
-          attendanceRate: 94,
+          students: studentCount,
+          instructors: instructorCount,
+          courses: courseCount,
+          activeEnrollments: enrollmentCount,
+          todayClasses: todaySessions.length,
+          pendingPayments: pendingPayments.length,
+          attendanceRate,
         },
         revenue: {
-          monthly: monthlyRevenue || 32400,
-          pendingAmount: 2250,
+          monthly: monthlyRevenue || totalRevenue,
+          total: totalRevenue,
+          pendingAmount,
         },
         charts: {
-          revenueTrend: [
-            { month: 'Jun', revenue: 18500 },
-            { month: 'Jul', revenue: 21200 },
-            { month: 'Aug', revenue: 24800 },
-            { month: 'Sep', revenue: 27900 },
-            { month: 'Oct', revenue: 29500 },
-            { month: 'Nov', revenue: monthlyRevenue || 32400 },
-          ],
-          categoryDistribution: [
-            { name: 'Hip-Hop', students: 48 },
-            { name: 'Ballet', students: 34 },
-            { name: 'Contemp.', students: 26 },
-            { name: 'Salsa', students: 22 },
-            { name: 'Bharatanatyam', students: 18 },
-          ],
+          revenueTrend,
+          categoryDistribution,
         },
-        todayClassesList: [
-          {
-            _id: 'cls1',
-            time: '18:00 - 19:30',
-            course: 'Urban Hip-Hop Immersion',
-            instructor: 'Marcus Cole',
-            studio: 'Studio Nova (A)',
-            enrolled: 18,
-          },
-          {
-            _id: 'cls2',
-            time: '17:00 - 18:30',
-            course: 'Classical Ballet & Pointe',
-            instructor: 'Isabella Rossi',
-            studio: 'Grand Hall (B)',
-            enrolled: 14,
-          },
-          {
-            _id: 'cls3',
-            time: '19:30 - 21:00',
-            course: 'Salsa & Latin Ballroom Styling',
-            instructor: 'Carlos Rivera',
-            studio: 'Salsa Lounge (D)',
-            enrolled: 22,
-          },
-        ],
-        recentStudents: [
-          { _id: 's1', fullName: 'Lucas Silva', email: 'student@danceacademy.com', date: new Date().toISOString() },
-          { _id: 's2', fullName: 'Aria Chen', email: 'aria@danceacademy.com', date: new Date().toISOString() },
-          { _id: 's3', fullName: 'Mateo Rossi', email: 'mateo@example.com', date: new Date().toISOString() },
-        ],
+        todayClassesList,
+        recentStudents,
       },
     });
   } catch (error) {

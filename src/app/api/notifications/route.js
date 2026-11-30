@@ -1,46 +1,40 @@
 import { NextResponse } from 'next/server';
-import dbConnect from '@/lib/mongodb';
+import dbConnect, { isDbConnected } from '@/lib/mongodb';
 import Notification from '@/models/Notification';
 import { getAuthUser } from '@/lib/auth';
-
-const SEED_NOTIFS = [
-  {
-    _id: 'n_1',
-    title: 'Spring Showcase 2026 Auditions Open!',
-    message: 'Auditions for our annual academy showcase will take place next weekend across Studio Nova and Grand Hall.',
-    priority: 'high',
-    targetRole: 'all',
-    createdAt: new Date().toISOString(),
-  },
-  {
-    _id: 'n_2',
-    title: 'Marley Sprung Floor Maintenance',
-    message: 'Grand Hall B will undergo resurfacing on Sunday evening from 20:00 to 23:00. Classes will relocate to Studio A.',
-    priority: 'medium',
-    targetRole: 'all',
-    createdAt: new Date().toISOString(),
-  },
-];
 
 export async function GET(req) {
   try {
     const authUser = await getAuthUser(req);
-    await dbConnect();
-
-    const query = {
-      $or: [{ targetRole: 'all' }, { targetRole: authUser?.role || 'student' }],
-    };
-
-    let notifications = [];
-    try {
-      notifications = await Notification.find(query).sort({ createdAt: -1 });
-    } catch (_) {}
-
-    if (!notifications || notifications.length === 0) {
-      return NextResponse.json({ success: true, count: SEED_NOTIFS.length, notifications: SEED_NOTIFS, data: SEED_NOTIFS });
+    if (!authUser) {
+      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
     }
 
-    return NextResponse.json({ success: true, count: notifications.length, notifications, data: notifications });
+    const conn = await dbConnect();
+    if (!conn || !isDbConnected()) {
+      return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
+    }
+
+    let query = {};
+    if (authUser.role !== 'admin') {
+      query = {
+        $or: [
+          { recipient: authUser._id },
+          { targetRole: 'all', recipient: { $exists: false } },
+          { targetRole: authUser.role, recipient: { $exists: false } },
+          { targetRole: authUser.role, recipient: null },
+        ],
+      };
+    }
+
+    const notifications = await Notification.find(query).sort({ createdAt: -1 }).limit(50);
+
+    return NextResponse.json({
+      success: true,
+      count: notifications.length,
+      notifications,
+      data: notifications,
+    });
   } catch (error) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }
@@ -54,15 +48,66 @@ export async function POST(req) {
     }
 
     const body = await req.json();
-    await dbConnect();
-
-    const notification = await Notification.create(body);
-
-    if (global.io) {
-      global.io.emit('announcement_received', notification);
+    if (!body.title || !body.message) {
+      return NextResponse.json({ success: false, message: 'Title and message are required' }, { status: 400 });
     }
 
-    return NextResponse.json({ success: true, message: 'Notification broadcast successfully', data: notification }, { status: 201 });
+    const conn = await dbConnect();
+    if (!conn || !isDbConnected()) {
+      return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
+    }
+
+    const allowedPriorities = ['low', 'medium', 'high', 'urgent'];
+    const rawPriority = (body.priority || 'medium').toLowerCase();
+    const priority = allowedPriorities.includes(rawPriority) ? rawPriority : 'medium';
+
+    const notification = await Notification.create({
+      title: body.title.trim(),
+      message: body.message.trim(),
+      priority,
+      targetRole: body.targetRole || body.target || 'all',
+      recipient: body.recipient || undefined,
+    });
+
+    if (global.io) {
+      if (notification.recipient) {
+        global.io.to(`user:${notification.recipient.toString()}`).emit('announcement_received', notification);
+      } else if (notification.targetRole && notification.targetRole !== 'all') {
+        global.io.to(`role:${notification.targetRole}`).emit('announcement_received', notification);
+      } else {
+        global.io.emit('announcement_received', notification);
+      }
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Notification broadcast successfully',
+      data: notification,
+    }, { status: 201 });
+  } catch (error) {
+    return NextResponse.json({ success: false, message: error.message }, { status: 400 });
+  }
+}
+
+export async function PATCH(req) {
+  try {
+    const authUser = await getAuthUser(req);
+    if (!authUser) {
+      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
+    }
+
+    const body = await req.json();
+    if (!body.id) {
+      return NextResponse.json({ success: false, message: 'Notification ID is required' }, { status: 400 });
+    }
+
+    const conn = await dbConnect();
+    if (!conn || !isDbConnected()) {
+      return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
+    }
+
+    const updated = await Notification.findByIdAndUpdate(body.id, { isRead: true }, { new: true });
+    return NextResponse.json({ success: true, data: updated });
   } catch (error) {
     return NextResponse.json({ success: false, message: error.message }, { status: 400 });
   }

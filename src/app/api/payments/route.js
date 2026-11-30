@@ -1,45 +1,21 @@
 import { NextResponse } from 'next/server';
-import dbConnect, { isDbConnected } from '@/lib/mongodb';
-import Payment from '@/models/Payment';
 import { getAuthUser } from '@/lib/auth';
-import { getAllPayments, markPaymentPaid } from '@/lib/payments-store';
+import { getAllPayments, markPaymentPaid, createPendingInvoice } from '@/lib/payments-store';
 
 export async function GET(req) {
   try {
     const authUser = await getAuthUser(req);
+    if (!authUser) {
+      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
+    }
+
     const { searchParams } = new URL(req.url);
     const statusFilter = searchParams.get('status');
 
-    let conn = null;
-    try {
-      conn = await dbConnect();
-    } catch (_) {}
-
-    if (conn && isDbConnected()) {
-      try {
-        const query = {};
-        if (authUser && authUser.role === 'student') {
-          query.student = authUser._id;
-        }
-        if (statusFilter && statusFilter !== 'All') {
-          query.status = statusFilter;
-        }
-
-        const payments = await Payment.find(query).sort({ createdAt: -1 });
-        if (payments && payments.length > 0) {
-          return NextResponse.json({
-            success: true,
-            count: payments.length,
-            payments,
-            data: payments,
-          });
-        }
-      } catch (dbErr) {
-        console.warn('DB payment lookup failed, returning memory ledger:', dbErr.message);
-      }
-    }
-
-    const list = getAllPayments(statusFilter);
+    const list = await getAllPayments({
+      studentId: authUser.role === 'student' ? authUser._id : undefined,
+      statusFilter,
+    });
 
     return NextResponse.json({
       success: true,
@@ -54,8 +30,13 @@ export async function GET(req) {
 
 export async function PATCH(req) {
   try {
+    const authUser = await getAuthUser(req);
+    if (!authUser || authUser.role !== 'admin') {
+      return NextResponse.json({ success: false, message: 'Forbidden. Admin required.' }, { status: 403 });
+    }
+
     const body = await req.json();
-    const { id, paymentId, status = 'paid', method = 'Razorpay Live UPI / Card' } = body;
+    const { id, paymentId, status = 'completed', method = 'Verified Admin Settlement' } = body;
     const targetId = id || paymentId;
 
     if (!targetId) {
@@ -63,13 +44,14 @@ export async function PATCH(req) {
     }
 
     const updatedPayment = await markPaymentPaid(targetId, {
+      status,
       paymentMethod: method,
-      transactionId: `TXN_${Date.now()}`,
+      transactionId: body.transactionId || `TXN_${Date.now()}`,
     });
 
     return NextResponse.json({
       success: true,
-      message: `Payment status updated to ${status}`,
+      message: `Payment status updated to ${updatedPayment.status}`,
       payment: updatedPayment,
       data: updatedPayment,
     });
@@ -80,20 +62,26 @@ export async function PATCH(req) {
 
 export async function POST(req) {
   try {
+    const authUser = await getAuthUser(req);
+    if (!authUser) {
+      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
+    }
+
     const body = await req.json();
-    const newPayment = await markPaymentPaid(null, {
-      studentName: body.studentName || 'Lucas Silva',
+    const invoice = await createPendingInvoice({
+      studentId: authUser.role === 'admin' && body.studentId ? body.studentId : authUser._id,
+      studentName: body.studentName || authUser.name,
+      courseId: body.courseId,
       courseTitle: body.courseTitle || 'Studio Choreography',
-      amount: Number(body.amount) || 4500,
-      paymentMethod: body.paymentMethod || 'UPI (Instant)',
+      amount: Number(body.amount) || 0,
     });
 
     return NextResponse.json({
       success: true,
-      message: 'Payment received and verified in real time',
-      payment: newPayment,
-      data: newPayment,
-    });
+      message: 'Invoice created in ledger',
+      payment: invoice,
+      data: invoice,
+    }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }

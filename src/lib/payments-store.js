@@ -1,155 +1,119 @@
-
 import dbConnect, { isDbConnected } from './mongodb';
 import Payment from '@/models/Payment';
 
-if (!global._danceflowPayments) {
-  global._danceflowPayments = [
-    {
-      _id: 'pay_1',
-      studentName: 'Aarav Patel',
-      courseTitle: 'Urban Hip-Hop & Street Choreography',
-      amount: 4500,
-      paymentMethod: 'UPI (Google Pay)',
-      transactionId: 'TXN_UPI_992143',
-      status: 'paid',
-      paidAt: new Date(Date.now() - 86400000 * 2).toISOString(),
-      createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
-    },
-    {
-      _id: 'pay_2',
-      studentName: 'Lucas Silva',
-      courseTitle: 'Contemporary Movement & Fluidity',
-      amount: 5200,
-      paymentMethod: 'Razorpay / Card',
-      transactionId: 'TXN_RZP_481029',
-      status: 'paid',
-      paidAt: new Date(Date.now() - 86400000 * 1).toISOString(),
-      createdAt: new Date(Date.now() - 86400000 * 1).toISOString(),
-    },
-    {
-      _id: 'pay_3',
-      studentName: 'Ananya Sharma',
-      courseTitle: 'Classical Russian Ballet & Pointe Mastery',
-      amount: 6000,
-      paymentMethod: 'Net Banking',
-      transactionId: 'TXN_NET_120938',
-      status: 'paid',
-      paidAt: new Date().toISOString(),
-      createdAt: new Date().toISOString(),
-    },
-    {
-      _id: 'pay_4',
-      studentName: 'Lucas Silva',
-      courseTitle: 'Freestyle Dance & Battle Concepts',
-      amount: 3800,
-      paymentMethod: 'UPI / PhonePe',
-      transactionId: 'PENDING_INV_8832',
-      status: 'pending',
-      createdAt: new Date().toISOString(),
-    },
-    {
-      _id: 'pay_5',
-      studentName: 'Rohan Verma',
-      courseTitle: 'Salsa & Latin Ballroom Styling',
-      amount: 4200,
-      paymentMethod: 'Credit Card',
-      transactionId: 'PENDING_INV_8833',
-      status: 'pending',
-      createdAt: new Date().toISOString(),
-    },
-  ];
+function normalizeMethodEnum(methodStr = '') {
+  const m = methodStr.toLowerCase();
+  if (m.includes('upi') || m.includes('phonepe') || m.includes('gpay')) return 'upi';
+  if (m.includes('card')) return 'card';
+  if (m.includes('bank') || m.includes('net')) return 'bank-transfer';
+  if (m.includes('cash')) return 'cash';
+  return 'online';
 }
 
-export function getAllPayments(statusFilter) {
-  let list = global._danceflowPayments;
-  if (statusFilter && statusFilter !== 'All') {
-    list = list.filter((p) => p.status === statusFilter);
-  }
-  return list;
-}
-
-export function createPendingInvoice({ studentName, courseTitle, amount, courseId, studentId }) {
-  const invoice = {
-    _id: `pay_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-    studentName: studentName || 'Lucas Silva',
-    studentId: studentId || 'std_3',
-    courseTitle: courseTitle || 'Academy Dance Course',
-    courseId: courseId || '',
-    amount: Number(amount) || 4500,
-    paymentMethod: 'Pending Payment Gateway',
-    transactionId: `INV_${Date.now().toString().slice(-6)}`,
-    status: 'pending',
-    createdAt: new Date().toISOString(),
+function formatPayment(p) {
+  const doc = p.toObject ? p.toObject() : p;
+  return {
+    ...doc,
+    courseTitle: doc.courseName || doc.course?.title || doc.course?.name || 'Academy Course',
+    paymentMethod: doc.paymentMethodLabel || doc.paymentMethod,
+    paidAt: doc.paymentDate || doc.createdAt,
   };
+}
 
-  global._danceflowPayments.unshift(invoice);
+export async function getAllPayments({ studentId, statusFilter } = {}) {
+  const conn = await dbConnect();
+  if (!conn || !isDbConnected()) return [];
 
-  if (global.io) {
-    global.io.emit('payment_updated', invoice);
+  const query = {};
+  if (studentId) query.student = studentId;
+  if (statusFilter && statusFilter !== 'All') {
+    query.status = statusFilter === 'paid' ? 'completed' : statusFilter;
   }
 
-  return invoice;
+  const list = await Payment.find(query)
+    .populate('student', 'firstName lastName email')
+    .populate('course', 'title name fee')
+    .sort({ createdAt: -1 });
+
+  return list.map(formatPayment);
+}
+
+export async function createPendingInvoice({ studentId, studentName, courseId, courseTitle, amount, enrollmentId }) {
+  const conn = await dbConnect();
+  if (!conn || !isDbConnected()) {
+    throw new Error('Database connection unavailable');
+  }
+
+  const invoice = await Payment.create({
+    student: studentId,
+    studentName: studentName || 'Student',
+    course: courseId || undefined,
+    enrollment: enrollmentId || undefined,
+    courseName: courseTitle || 'Academy Dance Course',
+    amount: Number(amount) || 0,
+    status: 'pending',
+    paymentMethod: 'upi',
+    paymentMethodLabel: 'Pending Payment',
+    receiptNumber: `RCP-${Date.now().toString().slice(-6)}`,
+  });
+
+  const formatted = formatPayment(invoice);
+  if (global.io) {
+    global.io.emit('payment_updated', formatted);
+  }
+  return formatted;
 }
 
 export async function markPaymentPaid(idOrRecordId, details = {}) {
-  const targetId = idOrRecordId;
-  const paidAt = new Date().toISOString();
-  const txId = details.transactionId || `PAY_LIVE_${Date.now()}`;
-
-  let updated = null;
-
-  try {
-    const conn = await dbConnect();
-    if (conn && isDbConnected()) {
-      updated = await Payment.findByIdAndUpdate(
-        targetId,
-        {
-          status: 'paid',
-          transactionId: txId,
-          paymentMethod: details.paymentMethod || 'Razorpay Live UPI / Card',
-          paymentDate: new Date(),
-        },
-        { new: true }
-      );
-    }
-  } catch (_) {}
-
-  const idx = global._danceflowPayments.findIndex((p) => p._id === targetId || p.transactionId === targetId);
-  if (idx !== -1) {
-    global._danceflowPayments[idx] = {
-      ...global._danceflowPayments[idx],
-      status: 'paid',
-      paymentMethod: details.paymentMethod || global._danceflowPayments[idx].paymentMethod || 'Razorpay Live / UPI',
-      transactionId: txId,
-      paidAt,
-    };
-    updated = global._danceflowPayments[idx];
-  } else {
-    updated = {
-      _id: targetId || `pay_${Date.now()}`,
-      status: 'paid',
-      transactionId: txId,
-      amount: details.amount || 4500,
-      courseTitle: details.courseTitle || 'Academy Dance Discipline',
-      studentName: details.studentName || 'Student Dancer',
-      paymentMethod: details.paymentMethod || 'Razorpay Live UPI / Card',
-      paidAt,
-    };
-    global._danceflowPayments.unshift(updated);
+  const conn = await dbConnect();
+  if (!conn || !isDbConnected()) {
+    throw new Error('Database connection unavailable');
   }
 
-  if (global.io) {
-    global.io.emit('payment_updated', updated);
-    global.io.emit('payment_completed', updated);
-    global.io.emit('new_notification', {
-      _id: `notif_${Date.now()}`,
-      title: 'Tuition Payment Confirmed',
-      message: `₹${updated.amount} received from ${updated.studentName} for ${updated.courseTitle}`,
-      type: 'payment',
-      createdAt: paidAt,
-      read: false,
+  const txId = details.transactionId || `PAY_LIVE_${Date.now()}`;
+  const methodLabel = details.paymentMethod || 'PhonePe UPI (8712134359@ybl)';
+  const methodEnum = normalizeMethodEnum(methodLabel);
+  const targetStatus = details.status === 'paid' ? 'completed' : (details.status || 'completed');
+
+  let updated = null;
+  if (idOrRecordId) {
+    updated = await Payment.findByIdAndUpdate(
+      idOrRecordId,
+      {
+        status: targetStatus,
+        transactionId: txId,
+        paymentMethod: methodEnum,
+        paymentMethodLabel: methodLabel,
+        paymentDate: new Date(),
+      },
+      { new: true }
+    );
+  }
+
+  if (!updated && details.studentId) {
+    updated = await Payment.create({
+      student: details.studentId,
+      studentName: details.studentName || 'Student',
+      course: details.courseId || undefined,
+      courseName: details.courseTitle || 'Academy Dance Course',
+      amount: Number(details.amount) || 0,
+      status: targetStatus,
+      transactionId: txId,
+      paymentMethod: methodEnum,
+      paymentMethodLabel: methodLabel,
+      receiptNumber: `RCP-${Date.now().toString().slice(-6)}`,
+      paymentDate: new Date(),
     });
   }
 
-  return updated;
+  if (!updated) {
+    throw new Error('Payment record not found');
+  }
+
+  const formatted = formatPayment(updated);
+  if (global.io) {
+    global.io.emit('payment_updated', formatted);
+  }
+
+  return formatted;
 }

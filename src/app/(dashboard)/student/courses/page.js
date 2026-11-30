@@ -10,6 +10,7 @@ import Button from '@/components/common/Button';
 import Loader from '@/components/common/Loader';
 import EmptyState from '@/components/common/EmptyState';
 import { formatCurrency, DANCE_CATEGORIES } from '@/lib/utils';
+import { getSocket } from '@/lib/socket';
 
 export default function StudentCoursesPage() {
   const [courses, setCourses] = useState([]);
@@ -22,6 +23,15 @@ export default function StudentCoursesPage() {
 
   useEffect(() => {
     fetchCourses();
+    const socket = getSocket();
+    if (socket) {
+      socket.on('course_updated', fetchCourses);
+      socket.on('enrollment_updated', fetchCourses);
+      return () => {
+        socket.off('course_updated', fetchCourses);
+        socket.off('enrollment_updated', fetchCourses);
+      };
+    }
   }, []);
 
   const fetchCourses = async () => {
