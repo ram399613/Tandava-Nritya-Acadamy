@@ -177,15 +177,14 @@ function CoursesContent() {
                 }}
               >
                 {}
-                <div style={{ position: 'relative', height: '170px', overflow: 'hidden' }}>
+                <div style={{ position: 'relative', height: '200px', overflow: 'hidden', background: '#000000' }}>
                   <img
                     src={getCourseImage(course)}
                     alt={course.title || course.name}
-                    loading="lazy"
                     className="course-card-img"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%', display: 'block' }}
                   />
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 60%)' }} />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, transparent 55%)', pointerEvents: 'none' }} />
                   <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', display: 'flex', gap: '0.5rem' }}>
                     <span style={{
                       padding: '0.25rem 0.6rem',

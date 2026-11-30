@@ -331,14 +331,14 @@ export default function HomePage() {
                 overflow: 'hidden',
               }}
             >
-              <div style={{ position: 'relative', height: '140px', overflow: 'hidden' }}>
+              <div style={{ position: 'relative', height: '180px', overflow: 'hidden', background: '#000000' }}>
                 <img
                   src={cat.photo}
                   alt={cat.label}
                   className="course-card-img"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%', display: 'block' }}
                 />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, transparent 60%)' }} />
+                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, transparent 55%)', pointerEvents: 'none' }} />
                 <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(0, 0, 0, 0.75)', borderRadius: '8px', padding: '0.25rem 0.5rem', border: '1px solid rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)' }}>
                   {cat.svgIcon ? (
                     <img src={cat.svgIcon} alt={cat.label} style={{ width: '20px', height: '20px' }} />

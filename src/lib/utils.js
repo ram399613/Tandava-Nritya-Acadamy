@@ -62,9 +62,12 @@ export function getCourseImage(course) {
   const title = String(course.title || course.name || '').toLowerCase();
   const combined = `${cat} ${title}`;
 
-  const matched = DANCE_CATEGORIES.find(
-    (d) => d.value === cat || combined.includes(d.value)
-  );
+  const exactMatch = DANCE_CATEGORIES.find((d) => d.value === cat);
+  if (exactMatch?.photo) return exactMatch.photo;
+
+  const matched = [...DANCE_CATEGORIES]
+    .sort((a, b) => b.value.length - a.value.length)
+    .find((d) => combined.includes(d.value));
   if (matched?.photo) return matched.photo;
 
   if (combined.includes('hip') || combined.includes('urban') || combined.includes('street')) return '/images/hiphop.jpg';
