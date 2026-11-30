@@ -75,7 +75,7 @@ app.prepare().then(() => {
 
   server.listen(port, '0.0.0.0', (err) => {
     if (err) throw err;
-    console.log(`> 🔥 Tandava Nritya Academy Platform running on port ${port}`);
-    console.log(`> ⚡ Real-Time Socket.IO Active on port ${port}`);
+    console.log(`> Dance Academy Platform running on port ${port}`);
+    console.log(`> Real-Time Socket.IO Active on port ${port}`);
   });
 });

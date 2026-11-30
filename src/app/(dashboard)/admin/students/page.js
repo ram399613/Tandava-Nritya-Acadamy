@@ -75,17 +75,17 @@ export default function AdminStudentsPage() {
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
             Student Management
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
             Manage registered dancers, monitor performance, and review enrollment profiles
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem' }}>
           <div style={{
-            background: 'rgba(139, 92, 246, 0.1)',
-            border: '1px solid rgba(139, 92, 246, 0.3)',
+            background: 'rgba(255, 255, 255, 0.1)',
+            border: '1px solid rgba(255, 255, 255, 0.3)',
             padding: '0.5rem 1rem',
             borderRadius: '9999px',
-            color: '#a78bfa',
+            color: '#D9D9D9',
             fontSize: '0.875rem',
             fontWeight: 600,
             display: 'flex',
@@ -138,13 +138,13 @@ export default function AdminStudentsPage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'rgba(255, 255, 255, 0.02)' }}>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Dancer</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Contact Info</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Skill Level</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Enrolled Disciplines</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Attendance Rate</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Status</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600, textAlign: 'right' }}>Actions</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dancer</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Contact Info</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Skill Level</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Enrolled Disciplines</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Attendance Rate</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Status</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600, textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -156,7 +156,7 @@ export default function AdminStudentsPage() {
                         width: '40px',
                         height: '40px',
                         borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
+                        background: 'linear-gradient(135deg, #FFFFFF, #C0C0C0)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -168,13 +168,13 @@ export default function AdminStudentsPage() {
                       </div>
                       <div>
                         <div style={{ fontWeight: 600, color: 'white' }}>{s.name}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Joined {formatDate(s.createdAt)}</div>
+                        <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Joined {formatDate(s.createdAt)}</div>
                       </div>
                     </div>
                   </td>
                   <td style={{ padding: '1rem' }}>
-                    <div style={{ color: '#e2e8f0' }}>{s.email}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{s.phone || 'No phone'}</div>
+                    <div style={{ color: '#D9D9D9' }}>{s.email}</div>
+                    <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>{s.phone || 'No phone'}</div>
                   </td>
                   <td style={{ padding: '1rem' }}>
                     <span style={{
@@ -182,21 +182,21 @@ export default function AdminStudentsPage() {
                       borderRadius: '0.375rem',
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      background: s.level === 'Advanced' ? 'rgba(236, 72, 153, 0.15)' : 'rgba(59, 130, 246, 0.15)',
-                      color: s.level === 'Advanced' ? '#f472b6' : '#60a5fa'
+                      background: s.level === 'Advanced' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.15)',
+                      color: s.level === 'Advanced' ? '#D9D9D9' : '#D9D9D9'
                     }}>
                       {s.level || 'Intermediate'}
                     </span>
                   </td>
-                  <td style={{ padding: '1rem', color: '#cbd5e1' }}>
+                  <td style={{ padding: '1rem', color: '#D9D9D9' }}>
                     {s.enrolledCourses?.length || 2} Active Courses
                   </td>
                   <td style={{ padding: '1rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <div style={{ flex: 1, width: '80px', height: '6px', background: 'rgba(255,255,255,0.1)', borderRadius: '3px', overflow: 'hidden' }}>
-                        <div style={{ width: `${s.attendanceRate || 85}%`, height: '100%', background: '#10b981' }} />
+                        <div style={{ width: `${s.attendanceRate || 85}%`, height: '100%', background: '#FFFFFF' }} />
                       </div>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#10b981' }}>{s.attendanceRate || 85}%</span>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#FFFFFF' }}>{s.attendanceRate || 85}%</span>
                     </div>
                   </td>
                   <td style={{ padding: '1rem' }}>
@@ -208,8 +208,8 @@ export default function AdminStudentsPage() {
                       borderRadius: '9999px',
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      background: 'rgba(16, 185, 129, 0.15)',
-                      color: '#34d399'
+                      background: 'rgba(255, 255, 255, 0.15)',
+                      color: '#D9D9D9'
                     }}>
                       <CheckCircle size={12} /> Active
                     </span>
@@ -245,7 +245,7 @@ export default function AdminStudentsPage() {
                 width: '60px',
                 height: '60px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+                background: 'linear-gradient(135deg, #FFFFFF, #C0C0C0)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -257,7 +257,7 @@ export default function AdminStudentsPage() {
               </div>
               <div>
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'white' }}>{selectedStudent.name}</h3>
-                <div style={{ display: 'flex', gap: '1rem', color: '#94a3b8', fontSize: '0.875rem', marginTop: '0.25rem' }}>
+                <div style={{ display: 'flex', gap: '1rem', color: '#C0C0C0', fontSize: '0.875rem', marginTop: '0.25rem' }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}><Mail size={14} /> {selectedStudent.email}</span>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}><Phone size={14} /> {selectedStudent.phone || '+91 98765 43210'}</span>
                 </div>
@@ -265,20 +265,20 @@ export default function AdminStudentsPage() {
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-              <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
-                <div style={{ color: '#94a3b8', fontSize: '0.75rem' }}>Skill Level</div>
+              <div style={{ background: '#000000', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>Skill Level</div>
                 <div style={{ color: 'white', fontWeight: 600, marginTop: '0.25rem' }}>{selectedStudent.level || 'Intermediate'}</div>
               </div>
-              <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
-                <div style={{ color: '#94a3b8', fontSize: '0.75rem' }}>Emergency Contact</div>
+              <div style={{ background: '#000000', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>Emergency Contact</div>
                 <div style={{ color: 'white', fontWeight: 600, marginTop: '0.25rem' }}>
                   {selectedStudent.emergencyContact?.name ? `${selectedStudent.emergencyContact.name} (${selectedStudent.emergencyContact.relation || 'Parent'})` : 'Rajesh Sharma (Father)'}
                 </div>
-                <div style={{ color: '#64748b', fontSize: '0.75rem' }}>{selectedStudent.emergencyContact?.phone || '+91 98765 00000'}</div>
+                <div style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>{selectedStudent.emergencyContact?.phone || '+91 98765 00000'}</div>
               </div>
-              <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
-                <div style={{ color: '#94a3b8', fontSize: '0.75rem' }}>Attendance Rate</div>
-                <div style={{ color: '#34d399', fontWeight: 700, fontSize: '1.125rem', marginTop: '0.25rem' }}>
+              <div style={{ background: '#000000', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>Attendance Rate</div>
+                <div style={{ color: '#D9D9D9', fontWeight: 700, fontSize: '1.125rem', marginTop: '0.25rem' }}>
                   {selectedStudent.attendanceRate || 85}%
                 </div>
               </div>
@@ -287,19 +287,19 @@ export default function AdminStudentsPage() {
             <div>
               <h4 style={{ color: 'white', fontWeight: 600, marginBottom: '0.75rem', fontSize: '0.925rem' }}>Current Enrollments</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', background: '#0a0a0f', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', background: '#000000', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
                   <div>
                     <div style={{ fontWeight: 600, color: 'white' }}>Hip-Hop Urban Choreography</div>
-                    <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Studio 1 • Mon, Wed, Fri (6:00 PM - 7:30 PM)</div>
+                    <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Studio 1 • Mon, Wed, Fri (6:00 PM - 7:30 PM)</div>
                   </div>
-                  <span style={{ color: '#10b981', fontSize: '0.75rem', fontWeight: 600 }}>Active</span>
+                  <span style={{ color: '#FFFFFF', fontSize: '0.75rem', fontWeight: 600 }}>Active</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', background: '#0a0a0f', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', background: '#000000', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
                   <div>
                     <div style={{ fontWeight: 600, color: 'white' }}>Contemporary Flow & Technique</div>
-                    <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Studio 2 • Tue, Thu (5:00 PM - 6:30 PM)</div>
+                    <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Studio 2 • Tue, Thu (5:00 PM - 6:30 PM)</div>
                   </div>
-                  <span style={{ color: '#10b981', fontSize: '0.75rem', fontWeight: 600 }}>Active</span>
+                  <span style={{ color: '#FFFFFF', fontSize: '0.75rem', fontWeight: 600 }}>Active</span>
                 </div>
               </div>
             </div>

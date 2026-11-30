@@ -65,7 +65,7 @@ export default function AdminLayout({ children }) {
             position: 'sticky',
             top: 0,
             zIndex: 30,
-            background: 'rgba(8, 6, 14, 0.45)',
+            background: 'rgba(0, 0, 0, 0.45)',
             backdropFilter: 'blur(20px) saturate(190%)',
             WebkitBackdropFilter: 'blur(20px) saturate(190%)',
             borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
@@ -82,17 +82,17 @@ export default function AdminLayout({ children }) {
                 width: '8px',
                 height: '8px',
                 borderRadius: '50%',
-                background: wsConnected ? '#10b981' : '#ef4444',
-                boxShadow: wsConnected ? '0 0 8px #10b981' : '0 0 8px #ef4444',
+                background: wsConnected ? '#FFFFFF' : '#D9D9D9',
+                boxShadow: wsConnected ? '0 0 8px #FFFFFF' : '0 0 8px #D9D9D9',
                 display: 'inline-block',
               }}
             />
-            <span style={{ fontSize: '0.84rem', color: wsConnected ? '#a7f3d0' : '#fca5a5', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.84rem', color: wsConnected ? '#D9D9D9' : '#D9D9D9', fontWeight: 600 }}>
               {wsConnected ? 'Live WebSocket Sync Connected' : 'WebSocket Offline — Reconnecting...'}
             </span>
           </div>
 
-          <div style={{ fontSize: '0.85rem', color: '#c4b5fd', fontWeight: 600 }}>
+          <div style={{ fontSize: '0.85rem', color: '#D9D9D9', fontWeight: 600 }}>
             Admin Control Center
           </div>
         </header>

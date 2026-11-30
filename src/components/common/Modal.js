@@ -26,7 +26,7 @@ export default function Modal({ isOpen, onClose, title, children, maxWidth = '54
           width: '100%',
           maxWidth,
           padding: '2.5rem',
-          background: 'rgba(16, 14, 26, 0.72)',
+          background: 'rgba(0, 0, 0, 0.72)',
           backdropFilter: 'blur(30px) saturate(200%)',
           WebkitBackdropFilter: 'blur(30px) saturate(200%)',
           border: '1px solid rgba(255, 255, 255, 0.16)',
@@ -37,13 +37,13 @@ export default function Modal({ isOpen, onClose, title, children, maxWidth = '54
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#fff' }}>{title}</h2>
+          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#FFFFFF' }}>{title}</h2>
           <button
             onClick={onClose}
             style={{
               background: 'none',
               border: 'none',
-              color: '#94a3b8',
+              color: '#C0C0C0',
               cursor: 'pointer',
               padding: '0.2rem',
             }}

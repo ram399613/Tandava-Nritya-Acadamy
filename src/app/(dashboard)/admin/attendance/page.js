@@ -75,7 +75,7 @@ export default function AdminAttendancePage() {
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
             Live Studio Attendance Stream
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
             Real-time biometric & instructor roll call broadcasts across all studios
           </p>
         </div>
@@ -85,9 +85,9 @@ export default function AdminAttendancePage() {
           gap: '0.5rem',
           padding: '0.5rem 1rem',
           borderRadius: '9999px',
-          background: livePulse ? 'rgba(16, 185, 129, 0.25)' : 'rgba(139, 92, 246, 0.15)',
-          border: `1px solid ${livePulse ? '#10b981' : 'rgba(139, 92, 246, 0.3)'}`,
-          color: livePulse ? '#34d399' : '#c4b5fd',
+          background: livePulse ? 'rgba(255, 255, 255, 0.25)' : 'rgba(255, 255, 255, 0.15)',
+          border: `1px solid ${livePulse ? '#FFFFFF' : 'rgba(255, 255, 255, 0.3)'}`,
+          color: livePulse ? '#D9D9D9' : '#D9D9D9',
           fontSize: '0.8125rem',
           fontWeight: 600,
           transition: 'all 0.3s'
@@ -100,20 +100,20 @@ export default function AdminAttendancePage() {
       {}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>Overall Presence Rate</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#10b981', marginTop: '0.25rem' }}>{rate}%</div>
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Overall Presence Rate</div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#FFFFFF', marginTop: '0.25rem' }}>{rate}%</div>
         </div>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>Present Dancers</div>
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Present Dancers</div>
           <div style={{ fontSize: '1.75rem', fontWeight: 700, color: 'white', marginTop: '0.25rem' }}>{presentCount || 42}</div>
         </div>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>Absentees</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#f87171', marginTop: '0.25rem' }}>{absentCount || 3}</div>
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Absentees</div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#D9D9D9', marginTop: '0.25rem' }}>{absentCount || 3}</div>
         </div>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>Late Arrivals</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#fbbf24', marginTop: '0.25rem' }}>{lateCount || 2}</div>
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Late Arrivals</div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#FFFFFF', marginTop: '0.25rem' }}>{lateCount || 2}</div>
         </div>
       </div>
 
@@ -154,11 +154,11 @@ export default function AdminAttendancePage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'rgba(255, 255, 255, 0.02)' }}>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Dancer</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Dance Class</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Marked By</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Time</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Status</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dancer</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dance Class</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Marked By</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Time</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Status</th>
               </tr>
             </thead>
             <tbody>
@@ -167,13 +167,13 @@ export default function AdminAttendancePage() {
                   <td style={{ padding: '1rem', fontWeight: 600, color: 'white' }}>
                     {r.student?.name || r.studentName || 'Aarav Patel'}
                   </td>
-                  <td style={{ padding: '1rem', color: '#cbd5e1' }}>
+                  <td style={{ padding: '1rem', color: '#D9D9D9' }}>
                     {r.course?.title || r.courseTitle || 'Hip-Hop Urban Choreography'}
                   </td>
-                  <td style={{ padding: '1rem', color: '#94a3b8' }}>
+                  <td style={{ padding: '1rem', color: '#C0C0C0' }}>
                     {r.markedBy?.name || 'Faculty Choreographer'}
                   </td>
-                  <td style={{ padding: '1rem', color: '#94a3b8', fontSize: '0.8125rem' }}>
+                  <td style={{ padding: '1rem', color: '#C0C0C0', fontSize: '0.8125rem' }}>
                     {r.time || '18:15'}
                   </td>
                   <td style={{ padding: '1rem' }}>
@@ -186,15 +186,15 @@ export default function AdminAttendancePage() {
                       fontSize: '0.75rem',
                       fontWeight: 600,
                       background: r.status === 'present'
-                        ? 'rgba(16, 185, 129, 0.15)'
+                        ? 'rgba(255, 255, 255, 0.15)'
                         : r.status === 'late'
-                          ? 'rgba(234, 179, 8, 0.15)'
-                          : 'rgba(239, 68, 68, 0.15)',
+                          ? 'rgba(255, 255, 255, 0.15)'
+                          : 'rgba(255, 255, 255, 0.15)',
                       color: r.status === 'present'
-                        ? '#34d399'
+                        ? '#D9D9D9'
                         : r.status === 'late'
-                          ? '#facc15'
-                          : '#f87171'
+                          ? '#C0C0C0'
+                          : '#D9D9D9'
                     }}>
                       {r.status === 'present' && <CheckCircle2 size={12} />}
                       {r.status === 'absent' && <XCircle size={12} />}

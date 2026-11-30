@@ -52,18 +52,14 @@ export default function InteractiveEffects() {
       const savedTheme = localStorage.getItem('tandava_theme') || 'violet';
 
       const alpha = (Number(savedOpacity) / 100).toFixed(2);
-      document.documentElement.style.setProperty('--glass-bg', `rgba(14, 12, 24, ${alpha})`);
+      document.documentElement.style.setProperty('--glass-bg', `rgba(0, 0, 0, ${alpha})`);
       document.documentElement.style.setProperty('--glass-blur', `${savedBlur}px`);
 
       const themePalettes = {
-        violet: { primary: '#8b5cf6', gradient: 'linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%)', glow: 'rgba(139, 92, 246, 0.45)' },
-        solar: { primary: '#f59e0b', gradient: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)', glow: 'rgba(245, 158, 11, 0.45)' },
-        cyan: { primary: '#06b6d4', gradient: 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)', glow: 'rgba(6, 182, 212, 0.45)' },
-        rose: { primary: '#ec4899', gradient: 'linear-gradient(135deg, #ec4899 0%, #f43f5e 100%)', glow: 'rgba(236, 72, 153, 0.45)' },
-        emerald: { primary: '#10b981', gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', glow: 'rgba(16, 185, 129, 0.45)' },
+        monochrome: { primary: '#FFFFFF', gradient: 'linear-gradient(135deg, #FFFFFF 0%, #D9D9D9 100%)', glow: 'rgba(255, 255, 255, 0.25)' },
       };
 
-      const theme = themePalettes[savedTheme] || themePalettes.violet;
+      const theme = themePalettes.monochrome;
       document.documentElement.style.setProperty('--accent-primary', theme.primary);
       document.documentElement.style.setProperty('--accent-gradient', theme.gradient);
       document.documentElement.style.setProperty('--accent-glow', theme.glow);
@@ -81,7 +77,7 @@ export default function InteractiveEffects() {
       size: 2 + Math.random() * 4,
       duration: 10 + Math.random() * 15,
       delay: Math.random() * 8,
-      color: ['#f59e0b', '#fbbf24', '#f97316', '#ec4899', '#c084fc'][Math.floor(Math.random() * 5)],
+      color: ['#FFFFFF', '#D9D9D9', '#C0C0C0'][Math.floor(Math.random() * 3)],
     }));
     setEmbers(initialEmbers);
   }, []);
@@ -99,7 +95,7 @@ export default function InteractiveEffects() {
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5);
         const distance = 40 + Math.random() * 50;
-        const color = ['#f59e0b', '#fbbf24', '#ec4899', '#8b5cf6', '#38bdf8'][Math.floor(Math.random() * 5)];
+        const color = ['#FFFFFF', '#D9D9D9', '#C0C0C0'][Math.floor(Math.random() * 3)];
         const size = 4 + Math.random() * 6;
 
         newSparks.push({
@@ -186,8 +182,8 @@ export default function InteractiveEffects() {
                   height: '12px',
                   borderRadius: '50%',
                   transform: 'translate(-50%, -50%)',
-                  border: '2px solid rgba(245, 158, 11, 0.85)',
-                  boxShadow: '0 0 25px rgba(245, 158, 11, 0.7), inset 0 0 12px rgba(236, 72, 153, 0.5)',
+                  border: '2px solid rgba(255, 255, 255, 0.85)',
+                  boxShadow: '0 0 25px rgba(255, 255, 255, 0.55), inset 0 0 12px rgba(217, 217, 217, 0.45)',
                   animation: 'rippleWave 0.7s cubic-bezier(0.1, 0.8, 0.3, 1) forwards',
                 }}
               />
@@ -235,17 +231,17 @@ export default function InteractiveEffects() {
             padding: '0.45rem 0.9rem',
             borderRadius: '9999px',
             background: soundEnabled
-              ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.4) 0%, rgba(217, 70, 239, 0.35) 100%)'
-              : 'rgba(15, 12, 24, 0.65)',
+              ? '#FFFFFF'
+              : '#1A1A1A',
+            color: soundEnabled ? '#000000' : '#FFFFFF',
             border: soundEnabled
-              ? '1px solid rgba(245, 158, 11, 0.6)'
-              : '1px solid rgba(255, 255, 255, 0.14)',
+              ? '1px solid #FFFFFF'
+              : '1px solid rgba(255, 255, 255, 0.25)',
             boxShadow: soundEnabled
-              ? '0 0 25px rgba(245, 158, 11, 0.4), 0 4px 15px rgba(0,0,0,0.4)'
+              ? '0 0 25px rgba(255, 255, 255, 0.4), 0 4px 15px rgba(0,0,0,0.4)'
               : '0 4px 15px rgba(0, 0, 0, 0.3)',
             backdropFilter: 'blur(16px)',
             WebkitBackdropFilter: 'blur(16px)',
-            color: soundEnabled ? '#fef08a' : '#94a3b8',
             fontSize: '0.78rem',
             fontWeight: 700,
             cursor: 'pointer',
@@ -255,9 +251,9 @@ export default function InteractiveEffects() {
         >
           {soundEnabled ? (
             <>
-              <Volume2 size={15} color="#fbbf24" />
+              <Volume2 size={15} color="#FFFFFF" />
               <span>Ghungroo Bells: ON</span>
-              <Sparkles size={13} color="#f472b6" />
+              <Sparkles size={13} color="#D9D9D9" />
             </>
           ) : (
             <>

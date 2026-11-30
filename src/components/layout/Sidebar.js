@@ -59,7 +59,7 @@ export default function Sidebar({ role }) {
       className="crazy-sidebar"
       style={{
         width: '260px',
-        background: 'rgba(8, 6, 14, 0.15)',
+        background: 'rgba(0, 0, 0, 0.15)',
         backdropFilter: 'blur(22px) saturate(190%)',
         WebkitBackdropFilter: 'blur(22px) saturate(190%)',
         borderRight: '1px solid rgba(255, 255, 255, 0.10)',
@@ -77,7 +77,7 @@ export default function Sidebar({ role }) {
       }}
     >
       {}
-      <div style={{ padding: '1.35rem 1.5rem', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+      <div style={{ padding: '1.35rem 1.5rem', borderBottom: '1px solid rgba(255, 255, 255, 0.14)' }}>
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
           <div className="crazy-logo-box">
             <div
@@ -85,23 +85,24 @@ export default function Sidebar({ role }) {
                 width: '38px',
                 height: '38px',
                 borderRadius: '11px',
-                background: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #8b5cf6 100%)',
+                background: '#000000',
+                border: '1px solid #FFFFFF',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '1.25rem',
-                color: '#fff',
-                boxShadow: '0 4px 15px rgba(245, 158, 11, 0.4)',
+                fontSize: '1rem',
+                fontWeight: 900,
+                color: '#FFFFFF',
               }}
             >
-              🔥
+              DA
             </div>
           </div>
           <div>
             <div className="cosmic-shimmer-text" style={{ fontWeight: 800, fontSize: '1.05rem', letterSpacing: '-0.3px', lineHeight: 1.2 }}>
-              Tandava Nritya
+              Dance Academy
             </div>
-            <div style={{ fontSize: '0.68rem', color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '1.2px', fontWeight: 800 }}>
+            <div style={{ fontSize: '0.68rem', color: '#C0C0C0', textTransform: 'uppercase', letterSpacing: '1.2px', fontWeight: 700 }}>
               {role} Portal
             </div>
           </div>
@@ -121,7 +122,7 @@ export default function Sidebar({ role }) {
               className={`crazy-sidebar-link ${isActive ? 'active' : ''}`}
             >
               <div className="icon-box">
-                <Icon size={18} color={isActive ? '#fbbf24' : '#94a3b8'} />
+                <Icon size={18} color={isActive ? '#FFFFFF' : '#C0C0C0'} />
               </div>
               <span style={{ flex: 1 }}>{link.label}</span>
               {isActive && <span className="pulsing-ember-dot" />}
@@ -139,23 +140,23 @@ export default function Sidebar({ role }) {
                 width: '38px',
                 height: '38px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #8b5cf6, #3b82f6)',
+                background: '#FFFFFF',
+                color: '#000000',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontWeight: 700,
+                fontWeight: 800,
                 fontSize: '0.9rem',
-                color: '#fff',
                 flexShrink: 0,
               }}
             >
               {user?.firstName?.charAt(0) || 'U'}
             </div>
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#FFFFFF', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {user?.fullName || `${user?.firstName || 'User'} ${user?.lastName || ''}`}
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'capitalize' }}>
+              <div style={{ fontSize: '0.72rem', color: '#C0C0C0', textTransform: 'capitalize' }}>
                 {user?.role || role}
               </div>
             </div>
@@ -166,7 +167,7 @@ export default function Sidebar({ role }) {
             style={{
               background: 'none',
               border: 'none',
-              color: '#94a3b8',
+              color: '#C0C0C0',
               cursor: 'pointer',
               padding: '0.4rem',
               borderRadius: '6px',

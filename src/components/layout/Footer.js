@@ -4,8 +4,8 @@ export default function Footer() {
   return (
     <footer
       style={{
-        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-        background: '#0a0a0f',
+        borderTop: '1px solid rgba(255, 255, 255, 0.2)',
+        background: '#000000',
         padding: '4rem 2rem 2rem',
         marginTop: 'auto',
       }}
@@ -21,20 +21,35 @@ export default function Footer() {
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
-            <span style={{ fontSize: '1.6rem' }}>🩰</span>
-            <span style={{ fontWeight: '800', fontSize: '1.2rem', color: '#fff' }}>DanceFlow Academy</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+            <div
+              style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '8px',
+                background: '#FFFFFF',
+                color: '#000000',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontWeight: 900,
+                fontSize: '0.85rem',
+              }}
+            >
+              DA
+            </div>
+            <span style={{ fontWeight: '800', fontSize: '1.2rem', color: '#FFFFFF' }}>Dance Academy</span>
           </div>
-          <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: '1.6' }}>
-            A unified Next.js + MongoDB dance ecosystem uniting world-class instruction, real-time timetable synchronization, live roll call, and fee administration.
+          <p style={{ color: '#C0C0C0', fontSize: '0.88rem', lineHeight: '1.6' }}>
+            A unified classical and contemporary dance conservatory uniting master instruction, real-time timetable synchronization, live attendance, and tuition management.
           </p>
         </div>
 
         <div>
-          <h4 style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 700, marginBottom: '1rem' }}>
+          <h4 style={{ color: '#FFFFFF', fontSize: '0.95rem', fontWeight: 700, marginBottom: '1rem' }}>
             Dance Categories
           </h4>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.86rem', color: '#94a3b8' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.86rem', color: '#C0C0C0' }}>
             <span>Urban Hip-Hop & Breaking</span>
             <span>Classical Ballet & Pointe</span>
             <span>Contemporary Floorwork</span>
@@ -44,26 +59,26 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 700, marginBottom: '1rem' }}>
+          <h4 style={{ color: '#FFFFFF', fontSize: '0.95rem', fontWeight: 700, marginBottom: '1rem' }}>
             Portals & Access
           </h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.86rem' }}>
-            <Link href="/courses" style={{ color: '#94a3b8' }}>Course Catalog</Link>
-            <Link href="/login" style={{ color: '#94a3b8' }}>Dancer Portal</Link>
-            <Link href="/login" style={{ color: '#94a3b8' }}>Faculty Instructor Login</Link>
-            <Link href="/login" style={{ color: '#94a3b8' }}>Administration Office</Link>
+            <Link href="/courses" style={{ color: '#C0C0C0' }}>Course Catalog</Link>
+            <Link href="/login" style={{ color: '#C0C0C0' }}>Dancer Portal</Link>
+            <Link href="/login" style={{ color: '#C0C0C0' }}>Faculty Instructor Login</Link>
+            <Link href="/login" style={{ color: '#C0C0C0' }}>Administration Office</Link>
           </div>
         </div>
 
         <div>
-          <h4 style={{ color: '#fff', fontSize: '0.95rem', fontWeight: 700, marginBottom: '1rem' }}>
+          <h4 style={{ color: '#FFFFFF', fontSize: '0.95rem', fontWeight: 700, marginBottom: '1rem' }}>
             Campus & Studios
           </h4>
-          <p style={{ color: '#94a3b8', fontSize: '0.86rem', lineHeight: '1.6' }}>
-            Tandava Nritya Conservatory Campus<br />
+          <p style={{ color: '#C0C0C0', fontSize: '0.86rem', lineHeight: '1.6' }}>
+            Dance Academy Conservatory Campus<br />
             Phagwara, Punjab, India<br />
             Phone: +91 91777-0999<br />
-            Email: contact@tandavanritya.academy
+            Email: contact@danceacademy.com
           </p>
         </div>
       </div>
@@ -72,14 +87,14 @@ export default function Footer() {
         style={{
           maxWidth: '1280px',
           margin: '0 auto',
-          borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+          borderTop: '1px solid rgba(255, 255, 255, 0.12)',
           paddingTop: '1.5rem',
           textAlign: 'center',
           fontSize: '0.82rem',
-          color: '#64748b',
+          color: '#C0C0C0',
         }}
       >
-        © {new Date().getFullYear()} Tandava Nritya Academy. All rights reserved. Real-Time Cosmic Dance Conservatory.
+        © {new Date().getFullYear()} Dance Academy. All rights reserved. Classical & Contemporary Dance Conservatory.
       </div>
     </footer>
   );

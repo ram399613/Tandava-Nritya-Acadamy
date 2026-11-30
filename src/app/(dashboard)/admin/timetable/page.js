@@ -129,7 +129,7 @@ export default function AdminTimetablePage() {
           <h1 className="nextjs-heading" style={{ fontSize: '2.1rem', marginBottom: '0.25rem' }}>
             Weekly Studio Timetable & Conflict Engine
           </h1>
-          <p style={{ color: '#cbd5e1', fontSize: '0.875rem' }}>
+          <p style={{ color: '#D9D9D9', fontSize: '0.875rem' }}>
             Live scheduling across Studios 1–5 with automated conflict detection & real-time booking updates
           </p>
         </div>
@@ -156,8 +156,8 @@ export default function AdminTimetablePage() {
             fontWeight: 600,
             border: 'none',
             cursor: 'pointer',
-            background: selectedDay === 'All' ? '#8b5cf6' : 'rgba(255, 255, 255, 0.05)',
-            color: selectedDay === 'All' ? 'white' : '#94a3b8',
+            background: selectedDay === 'All' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.05)',
+            color: selectedDay === 'All' ? 'white' : '#C0C0C0',
             transition: 'all 0.2s'
           }}
         >
@@ -176,8 +176,8 @@ export default function AdminTimetablePage() {
                 fontWeight: 600,
                 border: 'none',
                 cursor: 'pointer',
-                background: selectedDay === name ? '#8b5cf6' : 'rgba(255, 255, 255, 0.05)',
-                color: selectedDay === name ? 'white' : '#94a3b8',
+                background: selectedDay === name ? '#FFFFFF' : 'rgba(255, 255, 255, 0.05)',
+                color: selectedDay === name ? 'white' : '#C0C0C0',
                 transition: 'all 0.2s'
               }}
             >
@@ -207,7 +207,7 @@ export default function AdminTimetablePage() {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '0.875rem',
-                borderLeft: '4px solid #8b5cf6'
+                borderLeft: '4px solid #FFFFFF'
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -216,8 +216,8 @@ export default function AdminTimetablePage() {
                   borderRadius: '0.25rem',
                   fontSize: '0.75rem',
                   fontWeight: 600,
-                  background: 'rgba(139, 92, 246, 0.15)',
-                  color: '#c4b5fd'
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  color: '#D9D9D9'
                 }}>
                   {session.dayOfWeek}
                 </span>
@@ -226,7 +226,7 @@ export default function AdminTimetablePage() {
                   alignItems: 'center',
                   gap: '0.25rem',
                   fontSize: '0.8125rem',
-                  color: '#34d399',
+                  color: '#D9D9D9',
                   fontWeight: 600
                 }}>
                   <Clock size={13} /> {session.startTime} - {session.endTime}
@@ -237,8 +237,8 @@ export default function AdminTimetablePage() {
                 <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white' }}>
                   {session.course?.title || session.courseTitle || 'Urban Choreography'}
                 </h3>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', color: '#94a3b8', fontSize: '0.8125rem', marginTop: '0.25rem' }}>
-                  <User size={14} color="#8b5cf6" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', color: '#C0C0C0', fontSize: '0.8125rem', marginTop: '0.25rem' }}>
+                  <User size={14} color="#FFFFFF" />
                   <span>{session.instructor?.name || session.instructorName || 'Master Choreographer'}</span>
                 </div>
               </div>
@@ -248,12 +248,12 @@ export default function AdminTimetablePage() {
                 alignItems: 'center',
                 gap: '0.5rem',
                 padding: '0.5rem 0.75rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 borderRadius: '0.375rem',
                 fontSize: '0.75rem',
-                color: '#cbd5e1'
+                color: '#D9D9D9'
               }}>
-                <MapPin size={14} color="#ec4899" />
+                <MapPin size={14} color="#C0C0C0" />
                 <span>{session.studioRoom || 'Studio 1 (Main Hall)'}</span>
               </div>
             </div>
@@ -274,10 +274,10 @@ export default function AdminTimetablePage() {
               alignItems: 'center',
               gap: '0.5rem',
               padding: '0.75rem',
-              background: 'rgba(239, 68, 68, 0.15)',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
+              background: 'rgba(255, 255, 255, 0.15)',
+              border: '1px solid rgba(255, 255, 255, 0.3)',
               borderRadius: '0.375rem',
-              color: '#f87171',
+              color: '#D9D9D9',
               fontSize: '0.8125rem'
             }}>
               <AlertTriangle size={18} />
@@ -286,7 +286,7 @@ export default function AdminTimetablePage() {
           )}
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Select Course</label>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Select Course</label>
             <select
               required
               value={formData.courseId}
@@ -294,7 +294,7 @@ export default function AdminTimetablePage() {
               style={{
                 width: '100%',
                 padding: '0.625rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: '0.375rem',
                 color: 'white'
@@ -308,7 +308,7 @@ export default function AdminTimetablePage() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Faculty Instructor</label>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Faculty Instructor</label>
             <select
               required
               value={formData.instructorId}
@@ -316,7 +316,7 @@ export default function AdminTimetablePage() {
               style={{
                 width: '100%',
                 padding: '0.625rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: '0.375rem',
                 color: 'white'
@@ -331,14 +331,14 @@ export default function AdminTimetablePage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Studio Room</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Studio Room</label>
               <select
                 value={formData.studioRoom}
                 onChange={(e) => setFormData({ ...formData, studioRoom: e.target.value })}
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -352,14 +352,14 @@ export default function AdminTimetablePage() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Day of Week</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Day of Week</label>
               <select
                 value={formData.dayOfWeek}
                 onChange={(e) => setFormData({ ...formData, dayOfWeek: e.target.value })}
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -375,7 +375,7 @@ export default function AdminTimetablePage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Start Time</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Start Time</label>
               <input
                 type="time"
                 required
@@ -384,7 +384,7 @@ export default function AdminTimetablePage() {
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -392,7 +392,7 @@ export default function AdminTimetablePage() {
               />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>End Time</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>End Time</label>
               <input
                 type="time"
                 required
@@ -401,7 +401,7 @@ export default function AdminTimetablePage() {
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'

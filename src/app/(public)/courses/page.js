@@ -53,7 +53,7 @@ function CoursesContent() {
         <h1 className="nextjs-heading" style={{ marginBottom: '0.75rem' }}>
           Master Global Dance Disciplines
         </h1>
-        <p style={{ color: '#cbd5e1', fontSize: '1.1rem', maxWidth: '650px', margin: '0.75rem auto 0', lineHeight: 1.6 }}>
+        <p style={{ color: '#D9D9D9', fontSize: '1.1rem', maxWidth: '650px', margin: '0.75rem auto 0', lineHeight: 1.6 }}>
           16 premier multi-week dance immersions led by international master choreographers with high-definition curriculum photography.
         </p>
       </div>
@@ -107,9 +107,9 @@ function CoursesContent() {
               fontSize: '0.85rem',
               fontWeight: 600,
               cursor: 'pointer',
-              border: selectedCategory === '' ? '1px solid #8b5cf6' : '1px solid rgba(255, 255, 255, 0.1)',
-              background: selectedCategory === '' ? 'rgba(139, 92, 246, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-              color: selectedCategory === '' ? '#fff' : '#94a3b8',
+              border: selectedCategory === '' ? '1px solid #FFFFFF' : '1px solid rgba(255, 255, 255, 0.1)',
+              background: selectedCategory === '' ? 'rgba(255, 255, 255, 0.25)' : 'rgba(255, 255, 255, 0.04)',
+              color: selectedCategory === '' ? '#FFFFFF' : '#C0C0C0',
               transition: 'all 0.2s',
             }}
           >
@@ -129,7 +129,7 @@ function CoursesContent() {
                   cursor: 'pointer',
                   border: isSelected ? `1px solid ${cat.color}` : '1px solid rgba(255, 255, 255, 0.1)',
                   background: isSelected ? `${cat.color}25` : 'rgba(255, 255, 255, 0.04)',
-                  color: isSelected ? '#fff' : '#94a3b8',
+                  color: isSelected ? '#FFFFFF' : '#C0C0C0',
                   transition: 'all 0.2s',
                   display: 'flex',
                   alignItems: 'center',
@@ -150,8 +150,8 @@ function CoursesContent() {
       ) : courses.length === 0 ? (
         <div className="glass-card" style={{ padding: '4rem 2rem', textAlign: 'center' }}>
           <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🔍</div>
-          <h3 style={{ fontSize: '1.3rem', color: '#fff', marginBottom: '0.5rem' }}>No Courses Found</h3>
-          <p style={{ color: '#94a3b8' }}>Try adjusting your search criteria or category filter.</p>
+          <h3 style={{ fontSize: '1.3rem', color: '#FFFFFF', marginBottom: '0.5rem' }}>No Courses Found</h3>
+          <p style={{ color: '#C0C0C0' }}>Try adjusting your search criteria or category filter.</p>
         </div>
       ) : (
         <div
@@ -164,7 +164,7 @@ function CoursesContent() {
           {courses.map((course) => {
             const availableSeats = course.capacity - (course.enrolledCount || 0);
             const categoryObj = DANCE_CATEGORIES.find((c) => c.value === course.category);
-            const badgeColor = categoryObj ? categoryObj.color : '#8b5cf6';
+            const badgeColor = categoryObj ? categoryObj.color : '#FFFFFF';
 
             return (
               <div
@@ -185,16 +185,16 @@ function CoursesContent() {
                     className="course-card-img"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(14,12,24,0.9) 0%, transparent 60%)' }} />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 60%)' }} />
                   <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', display: 'flex', gap: '0.5rem' }}>
                     <span style={{
                       padding: '0.25rem 0.6rem',
                       borderRadius: '6px',
                       fontSize: '0.75rem',
                       fontWeight: 700,
-                      background: 'rgba(14,12,24,0.8)',
+                      background: 'rgba(0, 0, 0, 0.8)',
                       backdropFilter: 'blur(10px)',
-                      color: '#fff',
+                      color: '#FFFFFF',
                       border: '1px solid rgba(255,255,255,0.15)',
                       display: 'flex',
                       alignItems: 'center',
@@ -210,13 +210,13 @@ function CoursesContent() {
                   <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem' }}>
                     <span style={{
                       fontSize: '0.75rem',
-                      color: '#c4b5fd',
-                      background: 'rgba(139,92,246,0.35)',
+                      color: '#D9D9D9',
+                      background: 'rgba(255, 255, 255, 0.35)',
                       backdropFilter: 'blur(10px)',
                       padding: '0.25rem 0.6rem',
                       borderRadius: '6px',
                       fontWeight: 600,
-                      border: '1px solid rgba(139,92,246,0.45)',
+                      border: '1px solid rgba(255, 255, 255, 0.45)',
                     }}>
                       {course.level}
                     </span>
@@ -228,7 +228,7 @@ function CoursesContent() {
                     style={{
                       fontSize: '1.3rem',
                       fontWeight: 700,
-                      color: '#fff',
+                      color: '#FFFFFF',
                       marginBottom: '0.6rem',
                       lineHeight: 1.3,
                     }}
@@ -239,7 +239,7 @@ function CoursesContent() {
                   <p
                     style={{
                       fontSize: '0.88rem',
-                      color: '#94a3b8',
+                      color: '#C0C0C0',
                       lineHeight: 1.5,
                       marginBottom: '1.5rem',
                       display: '-webkit-box',
@@ -264,23 +264,23 @@ function CoursesContent() {
                       marginBottom: '1.5rem',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
-                      <Clock size={14} color="#3b82f6" />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9' }}>
+                      <Clock size={14} color="#C0C0C0" />
                       <span>{course.duration?.value} {course.duration?.unit}</span>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
-                      <Users size={14} color="#10b981" />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9' }}>
+                      <Users size={14} color="#FFFFFF" />
                       <span>{availableSeats} seats left</span>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9' }}>
                       <span>🏛️</span>
                       <span>{course.studio || 'Studio Nova (A)'}</span>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
-                      <User size={14} color="#8b5cf6" />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9' }}>
+                      <User size={14} color="#FFFFFF" />
                       <span>Certified Faculty</span>
                     </div>
                   </div>
@@ -296,8 +296,8 @@ function CoursesContent() {
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Tuition Fee</div>
-                      <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#fff' }}>
+                      <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Tuition Fee</div>
+                      <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FFFFFF' }}>
                         {formatCurrency(course.fee)}
                       </div>
                     </div>

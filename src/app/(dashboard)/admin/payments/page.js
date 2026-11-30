@@ -108,7 +108,7 @@ export default function AdminPaymentsPage() {
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
             Fee & Payment Management
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
             Track student tuition, pending dues, installment plans, and generate GST receipts
           </p>
         </div>
@@ -119,9 +119,9 @@ export default function AdminPaymentsPage() {
           gap: '0.5rem',
           padding: '0.5rem 1rem',
           borderRadius: '9999px',
-          background: livePulse ? 'rgba(16, 185, 129, 0.25)' : 'rgba(139, 92, 246, 0.15)',
-          border: `1px solid ${livePulse ? '#10b981' : 'rgba(139, 92, 246, 0.3)'}`,
-          color: livePulse ? '#34d399' : '#c4b5fd',
+          background: livePulse ? 'rgba(255, 255, 255, 0.25)' : 'rgba(255, 255, 255, 0.15)',
+          border: `1px solid ${livePulse ? '#FFFFFF' : 'rgba(255, 255, 255, 0.3)'}`,
+          color: livePulse ? '#D9D9D9' : '#D9D9D9',
           fontSize: '0.8125rem',
           fontWeight: 600,
           transition: 'all 0.3s'
@@ -134,36 +134,36 @@ export default function AdminPaymentsPage() {
       {}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#94a3b8', fontSize: '0.8125rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#C0C0C0', fontSize: '0.8125rem' }}>
             <span>Total Collected</span>
-            <TrendingUp size={16} color="#10b981" />
+            <TrendingUp size={16} color="#FFFFFF" />
           </div>
           <div style={{ fontSize: '1.75rem', fontWeight: 700, color: 'white', marginTop: '0.375rem' }}>
             {formatCurrency(totalCollected || 15700)}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#10b981', marginTop: '0.25rem' }}>Updated live via WebSockets</div>
+          <div style={{ fontSize: '0.75rem', color: '#FFFFFF', marginTop: '0.25rem' }}>Updated live via WebSockets</div>
         </div>
 
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#94a3b8', fontSize: '0.8125rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#C0C0C0', fontSize: '0.8125rem' }}>
             <span>Pending Invoices</span>
-            <Clock size={16} color="#fbbf24" />
+            <Clock size={16} color="#FFFFFF" />
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#fbbf24', marginTop: '0.375rem' }}>
+          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#FFFFFF', marginTop: '0.375rem' }}>
             {formatCurrency(totalPending || 8000)}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Dues remaining</div>
+          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>Dues remaining</div>
         </div>
 
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#94a3b8', fontSize: '0.8125rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#C0C0C0', fontSize: '0.8125rem' }}>
             <span>Average Fee / Course</span>
-            <CreditCard size={16} color="#8b5cf6" />
+            <CreditCard size={16} color="#FFFFFF" />
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#c4b5fd', marginTop: '0.375rem' }}>
+          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#D9D9D9', marginTop: '0.375rem' }}>
             {formatCurrency(4500)}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Term duration 12 weeks</div>
+          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>Term duration 12 weeks</div>
         </div>
       </div>
 
@@ -206,13 +206,13 @@ export default function AdminPaymentsPage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'rgba(255, 255, 255, 0.02)' }}>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Dancer</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Enrolled Course</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Tuition Amount</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Method</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Date</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Status</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600, textAlign: 'right' }}>Actions</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dancer</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Enrolled Course</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Tuition Amount</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Method</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Date</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Status</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600, textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -221,16 +221,16 @@ export default function AdminPaymentsPage() {
                   <td style={{ padding: '1rem', fontWeight: 600, color: 'white' }}>
                     {p.student?.name || p.studentName || 'Lucas Silva'}
                   </td>
-                  <td style={{ padding: '1rem', color: '#cbd5e1' }}>
+                  <td style={{ padding: '1rem', color: '#D9D9D9' }}>
                     {p.course?.title || p.courseTitle || 'Urban Hip-Hop Immersion'}
                   </td>
                   <td style={{ padding: '1rem', fontWeight: 700, color: 'white' }}>
                     {formatCurrency(p.amount || 4500)}
                   </td>
-                  <td style={{ padding: '1rem', color: '#94a3b8' }}>
+                  <td style={{ padding: '1rem', color: '#C0C0C0' }}>
                     {p.paymentMethod || 'UPI / Online'}
                   </td>
-                  <td style={{ padding: '1rem', color: '#cbd5e1' }}>
+                  <td style={{ padding: '1rem', color: '#D9D9D9' }}>
                     {formatDate(p.createdAt || p.paidAt)}
                   </td>
                   <td style={{ padding: '1rem' }}>
@@ -242,8 +242,8 @@ export default function AdminPaymentsPage() {
                       borderRadius: '9999px',
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      background: (p.status === 'completed' || p.status === 'paid') ? 'rgba(16, 185, 129, 0.15)' : 'rgba(234, 179, 8, 0.15)',
-                      color: (p.status === 'completed' || p.status === 'paid') ? '#34d399' : '#facc15'
+                      background: (p.status === 'completed' || p.status === 'paid') ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.15)',
+                      color: (p.status === 'completed' || p.status === 'paid') ? '#D9D9D9' : '#C0C0C0'
                     }}>
                       {(p.status === 'completed' || p.status === 'paid') ? <CheckCircle size={13} /> : <Clock size={13} />}
                       {(p.status === 'completed' || p.status === 'paid') ? 'PAID' : 'PENDING'}
@@ -285,7 +285,7 @@ export default function AdminPaymentsPage() {
           title="Academy Tuition Receipt"
         >
           <div style={{
-            background: '#0a0a0f',
+            background: '#000000',
             padding: '1.5rem',
             borderRadius: '0.5rem',
             border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -296,32 +296,32 @@ export default function AdminPaymentsPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '1rem' }}>
               <div>
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'white' }}>DANCE ACADEMY</h3>
-                <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>GSTIN: 27AABCT1234D1Z5</div>
+                <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>GSTIN: 27AABCT1234D1Z5</div>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#a78bfa' }}>INVOICE #{selectedReceipt._id?.slice(-6).toUpperCase() || 'RCP-8921'}</div>
-                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Date: {formatDate(selectedReceipt.createdAt)}</div>
+                <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#D9D9D9' }}>INVOICE #{selectedReceipt._id?.slice(-6).toUpperCase() || 'RCP-8921'}</div>
+                <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Date: {formatDate(selectedReceipt.createdAt)}</div>
               </div>
             </div>
 
             <div>
-              <div style={{ fontSize: '0.75rem', color: '#64748b' }}>BILLED TO:</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>BILLED TO:</div>
               <div style={{ fontWeight: 600, color: 'white', marginTop: '0.25rem' }}>{selectedReceipt.student?.name || selectedReceipt.studentName || 'Student Dancer'}</div>
-              <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>{selectedReceipt.student?.email || 'student@danceacademy.com'}</div>
+              <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>{selectedReceipt.student?.email || 'student@danceacademy.com'}</div>
             </div>
 
             <div style={{ borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '0.75rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1', fontSize: '0.875rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9', fontSize: '0.875rem' }}>
                 <span>{selectedReceipt.course?.title || selectedReceipt.courseTitle || 'Curriculum Course Fee'}</span>
                 <span style={{ fontWeight: 600, color: 'white' }}>{formatCurrency(selectedReceipt.amount || 4500)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8', fontSize: '0.75rem', marginTop: '0.375rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#C0C0C0', fontSize: '0.75rem', marginTop: '0.375rem' }}>
                 <span>Method</span>
                 <span>{selectedReceipt.paymentMethod || 'Online Gateway'}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8', fontSize: '0.75rem', marginTop: '0.25rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#C0C0C0', fontSize: '0.75rem', marginTop: '0.25rem' }}>
                 <span>Status</span>
-                <span style={{ color: selectedReceipt.status === 'completed' ? '#34d399' : '#facc15', fontWeight: 600 }}>
+                <span style={{ color: selectedReceipt.status === 'completed' ? '#D9D9D9' : '#C0C0C0', fontWeight: 600 }}>
                   {selectedReceipt.status === 'completed' ? 'SUCCESS / PAID' : 'PENDING'}
                 </span>
               </div>

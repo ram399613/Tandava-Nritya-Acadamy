@@ -42,8 +42,8 @@ export default function InstructorDashboard() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
       {}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.1))',
-        border: '1px solid rgba(139, 92, 246, 0.3)',
+        background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1))',
+        border: '1px solid rgba(255, 255, 255, 0.3)',
         borderRadius: '1rem',
         padding: '2rem',
         position: 'relative',
@@ -52,11 +52,11 @@ export default function InstructorDashboard() {
         <div style={{ maxWidth: '600px' }}>
           <span style={{
             padding: '0.25rem 0.75rem',
-            background: 'rgba(139, 92, 246, 0.3)',
+            background: 'rgba(255, 255, 255, 0.3)',
             borderRadius: '9999px',
             fontSize: '0.75rem',
             fontWeight: 700,
-            color: '#c4b5fd',
+            color: '#D9D9D9',
             textTransform: 'uppercase',
             letterSpacing: '0.05em'
           }}>
@@ -65,7 +65,7 @@ export default function InstructorDashboard() {
           <h1 style={{ fontSize: '2rem', fontWeight: 800, color: 'white', marginTop: '0.75rem', marginBottom: '0.5rem' }}>
             Welcome back, {user?.name || 'Instructor'}!
           </h1>
-          <p style={{ color: '#cbd5e1', fontSize: '0.925rem', lineHeight: 1.6 }}>
+          <p style={{ color: '#D9D9D9', fontSize: '0.925rem', lineHeight: 1.6 }}>
             You have 2 studio classes scheduled today. Launch real-time roll call or review student progress notes.
           </p>
           <div style={{ display: 'flex', gap: '1rem', marginTop: '1.25rem', flexWrap: 'wrap' }}>
@@ -86,39 +86,39 @@ export default function InstructorDashboard() {
       {}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
         <div className="glass-panel" style={{ padding: '1.5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#94a3b8' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#C0C0C0' }}>
             <span style={{ fontSize: '0.875rem' }}>Assigned Courses</span>
-            <BookOpen size={20} color="#8b5cf6" />
+            <BookOpen size={20} color="#FFFFFF" />
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 800, color: 'white', marginTop: '0.5rem' }}>3</div>
-          <div style={{ fontSize: '0.75rem', color: '#8b5cf6', marginTop: '0.25rem' }}>Contemporary & Hip-Hop</div>
+          <div style={{ fontSize: '0.75rem', color: '#FFFFFF', marginTop: '0.25rem' }}>Contemporary & Hip-Hop</div>
         </div>
 
         <div className="glass-panel" style={{ padding: '1.5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#94a3b8' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#C0C0C0' }}>
             <span style={{ fontSize: '0.875rem' }}>Enrolled Dancers</span>
-            <Users size={20} color="#10b981" />
+            <Users size={20} color="#FFFFFF" />
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 800, color: 'white', marginTop: '0.5rem' }}>48</div>
-          <div style={{ fontSize: '0.75rem', color: '#10b981', marginTop: '0.25rem' }}>94% average attendance</div>
+          <div style={{ fontSize: '0.75rem', color: '#FFFFFF', marginTop: '0.25rem' }}>94% average attendance</div>
         </div>
 
         <div className="glass-panel" style={{ padding: '1.5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#94a3b8' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#C0C0C0' }}>
             <span style={{ fontSize: '0.875rem' }}>Classes Today</span>
-            <Clock size={20} color="#fbbf24" />
+            <Clock size={20} color="#FFFFFF" />
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#fbbf24', marginTop: '0.5rem' }}>2</div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Next: 6:00 PM (Studio 1)</div>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#FFFFFF', marginTop: '0.5rem' }}>2</div>
+          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>Next: 6:00 PM (Studio 1)</div>
         </div>
 
         <div className="glass-panel" style={{ padding: '1.5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#94a3b8' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#C0C0C0' }}>
             <span style={{ fontSize: '0.875rem' }}>Studio Rating</span>
-            <Award size={20} color="#ec4899" />
+            <Award size={20} color="#C0C0C0" />
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#f472b6', marginTop: '0.5rem' }}>4.9/5</div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>From 120 student reviews</div>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#D9D9D9', marginTop: '0.5rem' }}>4.9/5</div>
+          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>From 120 student reviews</div>
         </div>
       </div>
 
@@ -128,7 +128,7 @@ export default function InstructorDashboard() {
         <div className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h2 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white' }}>Today&apos;s Class Schedule</h2>
-            <Link href="/instructor/timetable" style={{ color: '#8b5cf6', fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '0.25rem', textDecoration: 'none' }}>
+            <Link href="/instructor/timetable" style={{ color: '#FFFFFF', fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '0.25rem', textDecoration: 'none' }}>
               Full Week <ArrowRight size={14} />
             </Link>
           </div>
@@ -138,7 +138,7 @@ export default function InstructorDashboard() {
               <div
                 key={s._id || idx}
                 style={{
-                  background: '#0a0a0f',
+                  background: '#000000',
                   padding: '1rem',
                   borderRadius: '0.5rem',
                   border: '1px solid rgba(255, 255, 255, 0.05)',
@@ -151,7 +151,7 @@ export default function InstructorDashboard() {
                   <div style={{ fontWeight: 600, color: 'white', fontSize: '0.925rem' }}>
                     {s.course?.title || s.courseTitle || 'Hip-Hop Urban Choreography'}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>
                     {s.studioRoom || 'Studio 1'} • {s.startTime} - {s.endTime}
                   </div>
                 </div>
@@ -169,7 +169,7 @@ export default function InstructorDashboard() {
         <div className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h2 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white' }}>My Active Disciplines</h2>
-            <Link href="/instructor/classes" style={{ color: '#8b5cf6', fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '0.25rem', textDecoration: 'none' }}>
+            <Link href="/instructor/classes" style={{ color: '#FFFFFF', fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '0.25rem', textDecoration: 'none' }}>
               View All <ArrowRight size={14} />
             </Link>
           </div>
@@ -179,7 +179,7 @@ export default function InstructorDashboard() {
               <div
                 key={c._id || idx}
                 style={{
-                  background: '#0a0a0f',
+                  background: '#000000',
                   padding: '1rem',
                   borderRadius: '0.5rem',
                   border: '1px solid rgba(255, 255, 255, 0.05)',
@@ -189,7 +189,7 @@ export default function InstructorDashboard() {
                 }}
               >
                 <div>
-                  <span style={{ fontSize: '0.6875rem', padding: '0.15rem 0.5rem', background: 'rgba(139, 92, 246, 0.2)', color: '#c4b5fd', borderRadius: '0.25rem' }}>
+                  <span style={{ fontSize: '0.6875rem', padding: '0.15rem 0.5rem', background: 'rgba(255, 255, 255, 0.2)', color: '#D9D9D9', borderRadius: '0.25rem' }}>
                     {c.category}
                   </span>
                   <div style={{ fontWeight: 600, color: 'white', marginTop: '0.375rem', fontSize: '0.925rem' }}>
@@ -197,10 +197,10 @@ export default function InstructorDashboard() {
                   </div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#10b981' }}>
+                  <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#FFFFFF' }}>
                     {c.enrolledCount || 16} Dancers
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>
                     {c.level}
                   </div>
                 </div>

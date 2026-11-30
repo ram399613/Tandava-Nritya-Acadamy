@@ -57,7 +57,7 @@ export default function StudentTimetablePage() {
         <h1 className="nextjs-heading" style={{ fontSize: '2.1rem', marginBottom: '0.25rem' }}>
           My Weekly Studio Schedule
         </h1>
-        <p style={{ color: '#cbd5e1', fontSize: '0.875rem' }}>
+        <p style={{ color: '#D9D9D9', fontSize: '0.875rem' }}>
           Real-time schedule for your dance sessions, stage rehearsals, and conservatory workshops
         </p>
       </div>
@@ -73,8 +73,8 @@ export default function StudentTimetablePage() {
             fontWeight: 600,
             border: 'none',
             cursor: 'pointer',
-            background: selectedDay === 'All' ? '#8b5cf6' : 'rgba(255, 255, 255, 0.05)',
-            color: selectedDay === 'All' ? 'white' : '#94a3b8'
+            background: selectedDay === 'All' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.05)',
+            color: selectedDay === 'All' ? 'white' : '#C0C0C0'
           }}
         >
           All Days
@@ -92,8 +92,8 @@ export default function StudentTimetablePage() {
                 fontWeight: 600,
                 border: 'none',
                 cursor: 'pointer',
-                background: selectedDay === name ? '#8b5cf6' : 'rgba(255, 255, 255, 0.05)',
-                color: selectedDay === name ? 'white' : '#94a3b8'
+                background: selectedDay === name ? '#FFFFFF' : 'rgba(255, 255, 255, 0.05)',
+                color: selectedDay === name ? 'white' : '#C0C0C0'
               }}
             >
               {name}
@@ -122,7 +122,7 @@ export default function StudentTimetablePage() {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '0.875rem',
-                borderLeft: '4px solid #8b5cf6'
+                borderLeft: '4px solid #FFFFFF'
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -131,12 +131,12 @@ export default function StudentTimetablePage() {
                   borderRadius: '0.25rem',
                   fontSize: '0.75rem',
                   fontWeight: 600,
-                  background: 'rgba(139, 92, 246, 0.15)',
-                  color: '#c4b5fd'
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  color: '#D9D9D9'
                 }}>
                   {s.dayOfWeek}
                 </span>
-                <span style={{ fontSize: '0.8125rem', color: '#34d399', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                <span style={{ fontSize: '0.8125rem', color: '#D9D9D9', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                   <Clock size={13} /> {s.startTime} - {s.endTime}
                 </span>
               </div>
@@ -145,8 +145,8 @@ export default function StudentTimetablePage() {
                 <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white' }}>
                   {s.course?.title || s.courseTitle || 'Urban Choreography'}
                 </h3>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', color: '#94a3b8', fontSize: '0.8125rem', marginTop: '0.25rem' }}>
-                  <User size={14} color="#8b5cf6" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', color: '#C0C0C0', fontSize: '0.8125rem', marginTop: '0.25rem' }}>
+                  <User size={14} color="#FFFFFF" />
                   <span>{s.instructor?.name || s.instructorName || 'Master Choreographer'}</span>
                 </div>
               </div>
@@ -156,12 +156,12 @@ export default function StudentTimetablePage() {
                 alignItems: 'center',
                 gap: '0.5rem',
                 padding: '0.5rem 0.75rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 borderRadius: '0.375rem',
                 fontSize: '0.75rem',
-                color: '#cbd5e1'
+                color: '#D9D9D9'
               }}>
-                <MapPin size={14} color="#ec4899" />
+                <MapPin size={14} color="#C0C0C0" />
                 <span>{s.studioRoom || 'Studio 1 (Main Hall)'}</span>
               </div>
             </div>

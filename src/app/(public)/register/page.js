@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -21,6 +21,8 @@ export default function RegisterPage() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -79,7 +81,7 @@ export default function RegisterPage() {
           maxWidth: '580px',
           padding: '2.5rem',
           boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
-          border: '1px solid rgba(139, 92, 246, 0.25)',
+          border: '1px solid rgba(255, 255, 255, 0.25)',
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
@@ -88,22 +90,23 @@ export default function RegisterPage() {
               width: '54px',
               height: '54px',
               borderRadius: '14px',
-              background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)',
+              background: '#000000',
+              border: '1px solid #FFFFFF',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '1.6rem',
-              color: '#fff',
-              boxShadow: '0 8px 25px rgba(139, 92, 246, 0.4)',
+              fontSize: '1.25rem',
+              fontWeight: 900,
+              color: '#FFFFFF',
               marginBottom: '1rem',
             }}
           >
-            ✨
+            DA
           </div>
-          <h1 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#fff', letterSpacing: '-0.5px' }}>
-            Student Dancer Registration
+          <h1 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.5px' }}>
+            Dance Academy Registration
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.88rem', marginTop: '0.4rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.88rem', marginTop: '0.4rem' }}>
             Create your account to enroll in courses, view schedules, and receive live attendance alerts
           </p>
         </div>
@@ -113,9 +116,9 @@ export default function RegisterPage() {
             style={{
               padding: '0.75rem',
               borderRadius: '8px',
-              background: 'rgba(239, 68, 68, 0.15)',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
-              color: '#fca5a5',
+              background: 'rgba(255, 255, 255, 0.15)',
+              border: '1px solid rgba(255, 255, 255, 0.3)',
+              color: '#D9D9D9',
               fontSize: '0.85rem',
               marginBottom: '1rem',
             }}
@@ -127,7 +130,7 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
                 First Name *
               </label>
               <input
@@ -142,7 +145,7 @@ export default function RegisterPage() {
               />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
                 Last Name *
               </label>
               <input
@@ -160,7 +163,7 @@ export default function RegisterPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
                 Email Address *
               </label>
               <input
@@ -175,7 +178,7 @@ export default function RegisterPage() {
               />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
                 Phone Number
               </label>
               <input
@@ -192,39 +195,83 @@ export default function RegisterPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
                 Password *
               </label>
-              <input
-                type="password"
-                name="password"
-                required
-                className="form-input"
-                style={{ width: '100%' }}
-                placeholder="••••••••"
-                value={formData.password}
-                onChange={handleChange}
-              />
+              <div style={{ position: 'relative' }}>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  required
+                  className="form-input"
+                  style={{ width: '100%', paddingRight: '2.8rem' }}
+                  placeholder="••••••••"
+                  value={formData.password}
+                  onChange={handleChange}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  style={{
+                    position: 'absolute',
+                    right: '0.85rem',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'transparent',
+                    border: 'none',
+                    color: '#C0C0C0',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '0.25rem',
+                  }}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
                 Confirm Password *
               </label>
-              <input
-                type="password"
-                name="confirmPassword"
-                required
-                className="form-input"
-                style={{ width: '100%' }}
-                placeholder="••••••••"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-              />
+              <div style={{ position: 'relative' }}>
+                <input
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  name="confirmPassword"
+                  required
+                  className="form-input"
+                  style={{ width: '100%', paddingRight: '2.8rem' }}
+                  placeholder="••••••••"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword((prev) => !prev)}
+                  aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                  style={{
+                    position: 'absolute',
+                    right: '0.85rem',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'transparent',
+                    border: 'none',
+                    color: '#C0C0C0',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '0.25rem',
+                  }}
+                >
+                  {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </div>
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
               Dance Experience
             </label>
             <select
@@ -242,7 +289,7 @@ export default function RegisterPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
                 Emergency Contact Name
               </label>
               <input
@@ -256,7 +303,7 @@ export default function RegisterPage() {
               />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
                 Emergency Phone
               </label>
               <input
@@ -292,9 +339,9 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <div style={{ textAlign: 'center', marginTop: '1.75rem', fontSize: '0.85rem', color: '#94a3b8' }}>
+        <div style={{ textAlign: 'center', marginTop: '1.75rem', fontSize: '0.85rem', color: '#C0C0C0' }}>
           Already enrolled?{' '}
-          <Link href="/login" style={{ color: '#8b5cf6', fontWeight: 600 }}>
+          <Link href="/login" style={{ color: '#FFFFFF', fontWeight: 600 }}>
             Sign In here
           </Link>
         </div>

@@ -91,7 +91,7 @@ export default function AdminInstructorsPage() {
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
             Faculty & Instructors
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
             Manage elite choreographers, master instructors, and teaching schedules
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function AdminInstructorsPage() {
       {}
       <div className="glass-panel" style={{ padding: '1rem', display: 'flex', gap: '1rem', alignItems: 'center' }}>
         <div style={{ position: 'relative', flex: 1 }}>
-          <Search size={18} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
+          <Search size={18} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#C0C0C0' }} />
           <input
             type="text"
             placeholder="Search instructors by name, specialty, or email..."
@@ -116,7 +116,7 @@ export default function AdminInstructorsPage() {
             style={{
               width: '100%',
               padding: '0.625rem 1rem 0.625rem 2.5rem',
-              background: '#0a0a0f',
+              background: '#000000',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '0.5rem',
               color: 'white',
@@ -155,7 +155,7 @@ export default function AdminInstructorsPage() {
                   width: '56px',
                   height: '56px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #ec4899, #8b5cf6)',
+                  background: 'linear-gradient(135deg, #C0C0C0, #FFFFFF)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -167,31 +167,31 @@ export default function AdminInstructorsPage() {
                 </div>
                 <div>
                   <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white' }}>{inst.name}</h3>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#fbbf24', fontSize: '0.75rem', marginTop: '0.125rem' }}>
-                    <Star size={12} fill="#fbbf24" />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#FFFFFF', fontSize: '0.75rem', marginTop: '0.125rem' }}>
+                    <Star size={12} fill="#FFFFFF" />
                     <span>{inst.rating || 4.9} Master Choreographer</span>
                   </div>
                 </div>
               </div>
 
-              <p style={{ color: '#94a3b8', fontSize: '0.8125rem', lineHeight: 1.5, height: '40px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <p style={{ color: '#C0C0C0', fontSize: '0.8125rem', lineHeight: 1.5, height: '40px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {inst.bio || 'World-class dance instructor with extensive professional training and international performance experience.'}
               </p>
 
               {}
               <div>
-                <div style={{ fontSize: '0.75rem', color: '#64748b', marginBottom: '0.375rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Disciplines</div>
+                <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.375rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Disciplines</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem' }}>
                   {(inst.specialties || ['Contemporary', 'Ballet']).map((spec, i) => (
                     <span
                       key={i}
                       style={{
                         padding: '0.2rem 0.5rem',
-                        background: 'rgba(139, 92, 246, 0.15)',
-                        border: '1px solid rgba(139, 92, 246, 0.3)',
+                        background: 'rgba(255, 255, 255, 0.15)',
+                        border: '1px solid rgba(255, 255, 255, 0.3)',
                         borderRadius: '0.25rem',
                         fontSize: '0.75rem',
-                        color: '#c4b5fd'
+                        color: '#D9D9D9'
                       }}
                     >
                       {spec}
@@ -209,14 +209,14 @@ export default function AdminInstructorsPage() {
                 borderTop: '1px solid rgba(255, 255, 255, 0.08)',
                 marginTop: 'auto',
                 fontSize: '0.75rem',
-                color: '#94a3b8'
+                color: '#C0C0C0'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-                  <BookOpen size={14} color="#8b5cf6" />
+                  <BookOpen size={14} color="#FFFFFF" />
                   <span>{inst.assignedCourses?.length || 3} Active Classes</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-                  <Clock size={14} color="#10b981" />
+                  <Clock size={14} color="#FFFFFF" />
                   <span>{inst.experienceYears || 8} yrs Exp</span>
                 </div>
               </div>
@@ -233,7 +233,7 @@ export default function AdminInstructorsPage() {
       >
         <form onSubmit={handleCreateInstructor} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Full Name</label>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Full Name</label>
             <input
               type="text"
               required
@@ -243,7 +243,7 @@ export default function AdminInstructorsPage() {
               style={{
                 width: '100%',
                 padding: '0.625rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: '0.375rem',
                 color: 'white'
@@ -253,7 +253,7 @@ export default function AdminInstructorsPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Email</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Email</label>
               <input
                 type="email"
                 required
@@ -263,7 +263,7 @@ export default function AdminInstructorsPage() {
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -271,7 +271,7 @@ export default function AdminInstructorsPage() {
               />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Phone</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Phone</label>
               <input
                 type="text"
                 value={newInstructor.phone}
@@ -280,7 +280,7 @@ export default function AdminInstructorsPage() {
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -290,7 +290,7 @@ export default function AdminInstructorsPage() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Specialties (comma separated)</label>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Specialties (comma separated)</label>
             <input
               type="text"
               value={newInstructor.specialties}
@@ -299,7 +299,7 @@ export default function AdminInstructorsPage() {
               style={{
                 width: '100%',
                 padding: '0.625rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: '0.375rem',
                 color: 'white'
@@ -308,7 +308,7 @@ export default function AdminInstructorsPage() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Bio & Achievements</label>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Bio & Achievements</label>
             <textarea
               rows={3}
               value={newInstructor.bio}
@@ -317,7 +317,7 @@ export default function AdminInstructorsPage() {
               style={{
                 width: '100%',
                 padding: '0.625rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: '0.375rem',
                 color: 'white'

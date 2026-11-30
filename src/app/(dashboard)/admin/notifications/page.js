@@ -88,7 +88,7 @@ export default function AdminNotificationsPage() {
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
             Academy Bulletin & Announcements
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
             Broadcast studio updates, schedule changes, masterclasses, and urgent notices
           </p>
         </div>
@@ -118,7 +118,7 @@ export default function AdminNotificationsPage() {
                 gap: '1rem',
                 alignItems: 'flex-start',
                 borderLeft: `4px solid ${
-                  n.priority === 'urgent' ? '#ef4444' : n.priority === 'high' ? '#f59e0b' : '#8b5cf6'
+                  n.priority === 'urgent' ? '#D9D9D9' : n.priority === 'high' ? '#FFFFFF' : '#FFFFFF'
                 }`
               }}
             >
@@ -126,13 +126,13 @@ export default function AdminNotificationsPage() {
                 width: '40px',
                 height: '40px',
                 borderRadius: '50%',
-                background: n.priority === 'urgent' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(139, 92, 246, 0.15)',
+                background: n.priority === 'urgent' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.15)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0
               }}>
-                {n.priority === 'urgent' ? <AlertTriangle size={20} color="#f87171" /> : <Bell size={20} color="#c4b5fd" />}
+                {n.priority === 'urgent' ? <AlertTriangle size={20} color="#D9D9D9" /> : <Bell size={20} color="#D9D9D9" />}
               </div>
 
               <div style={{ flex: 1 }}>
@@ -145,17 +145,17 @@ export default function AdminNotificationsPage() {
                       fontSize: '0.75rem',
                       fontWeight: 600,
                       background: 'rgba(255, 255, 255, 0.05)',
-                      color: '#94a3b8'
+                      color: '#C0C0C0'
                     }}>
                       To: {n.target?.toUpperCase() || 'ALL'}
                     </span>
-                    <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                    <span style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>
                       {formatDate(n.createdAt)}
                     </span>
                   </div>
                 </div>
 
-                <p style={{ color: '#cbd5e1', fontSize: '0.875rem', marginTop: '0.5rem', lineHeight: 1.6 }}>
+                <p style={{ color: '#D9D9D9', fontSize: '0.875rem', marginTop: '0.5rem', lineHeight: 1.6 }}>
                   {n.message}
                 </p>
               </div>
@@ -172,7 +172,7 @@ export default function AdminNotificationsPage() {
       >
         <form onSubmit={handleSendBroadcast} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Announcement Title</label>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Announcement Title</label>
             <input
               type="text"
               required
@@ -182,7 +182,7 @@ export default function AdminNotificationsPage() {
               style={{
                 width: '100%',
                 padding: '0.625rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: '0.375rem',
                 color: 'white'
@@ -192,14 +192,14 @@ export default function AdminNotificationsPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Recipient Group</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Recipient Group</label>
               <select
                 value={newNotice.target}
                 onChange={(e) => setNewNotice({ ...newNotice, target: e.target.value })}
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -212,14 +212,14 @@ export default function AdminNotificationsPage() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Priority Level</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Priority Level</label>
               <select
                 value={newNotice.priority}
                 onChange={(e) => setNewNotice({ ...newNotice, priority: e.target.value })}
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -233,7 +233,7 @@ export default function AdminNotificationsPage() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Message Content</label>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Message Content</label>
             <textarea
               rows={4}
               required
@@ -243,7 +243,7 @@ export default function AdminNotificationsPage() {
               style={{
                 width: '100%',
                 padding: '0.625rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: '0.375rem',
                 color: 'white'

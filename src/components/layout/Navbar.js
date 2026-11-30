@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { User, ArrowRight, LogOut, Bell, Sparkles } from 'lucide-react';
+import { User, ArrowRight, LogOut, Sparkles } from 'lucide-react';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -26,7 +26,6 @@ export default function Navbar() {
   return (
     <div className="crazy-floating-nav-wrapper">
       <header className="crazy-floating-navbar">
-        {}
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
           <div className="crazy-logo-box">
             <div
@@ -34,29 +33,30 @@ export default function Navbar() {
                 width: '42px',
                 height: '42px',
                 borderRadius: '12px',
-                background: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #8b5cf6 100%)',
+                background: '#000000',
+                border: '1px solid #FFFFFF',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '1.35rem',
-                color: '#fff',
-                boxShadow: '0 4px 20px rgba(245, 158, 11, 0.45)',
+                fontSize: '1.15rem',
+                fontWeight: 900,
+                color: '#FFFFFF',
+                letterSpacing: '-0.5px',
               }}
             >
-              🔥
+              DA
             </div>
           </div>
           <div>
             <div className="cosmic-shimmer-text" style={{ fontWeight: '900', fontSize: '1.28rem', letterSpacing: '-0.5px', lineHeight: 1.15 }}>
-              Tandava Nritya
+              Dance Academy
             </div>
-            <div style={{ fontSize: '0.68rem', color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '1.6px', fontWeight: 800 }}>
-              Cosmic Academy
+            <div style={{ fontSize: '0.68rem', color: '#C0C0C0', textTransform: 'uppercase', letterSpacing: '1.6px', fontWeight: 700 }}>
+              Classical Conservatory
             </div>
           </div>
         </Link>
 
-        {}
         <div className="nav-dock-capsule">
           <nav style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
             {navLinks.map((link) => {
@@ -75,7 +75,6 @@ export default function Navbar() {
           </nav>
         </div>
 
-        {}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
           {user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
@@ -92,8 +91,9 @@ export default function Navbar() {
                 style={{
                   padding: '0.55rem 0.85rem',
                   borderRadius: '9999px',
-                  background: 'rgba(255, 255, 255, 0.06)',
-                  border: '1px solid rgba(255, 255, 255, 0.12)'
+                  background: '#1A1A1A',
+                  border: '1px solid #C0C0C0',
+                  color: '#FFFFFF',
                 }}
                 title="Log Out"
               >

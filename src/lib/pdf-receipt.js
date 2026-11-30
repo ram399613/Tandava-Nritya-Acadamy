@@ -23,17 +23,17 @@ export function downloadReceiptPDF(payment) {
     doc.setFillColor(15, 12, 28);
     doc.rect(0, 0, 210, 45, 'F');
 
-    doc.setTextColor(245, 158, 11);
+    doc.setTextColor(255, 255, 255);
     doc.setFontSize(22);
     doc.setFont('helvetica', 'bold');
-    doc.text('TANDAVA NRITYA ACADEMY', 15, 20);
+    doc.text('DANCE ACADEMY', 15, 20);
 
     doc.setFontSize(9);
     doc.setFont('helvetica', 'normal');
-    doc.setTextColor(203, 213, 225);
-    doc.text('Cosmic Conservatory of Classical Indian & Global Dance Arts', 15, 27);
-    doc.text('Tandava Complex, Grand Trunk (GT) Road, Phagwara, Punjab 144401 | GSTIN: 03AABCT8921C1ZR', 15, 33);
-    doc.text('director@tandavanritya.academy | +91 91777-0999 | UPI: 8712134359@ybl', 15, 39);
+    doc.setTextColor(217, 217, 217);
+    doc.text('Classical Indian & Contemporary Dance Conservatory', 15, 27);
+    doc.text('Dance Academy Campus, Grand Trunk (GT) Road, Phagwara, Punjab 144401 | GSTIN: 03AABCT8921C1ZR', 15, 33);
+    doc.text('contact@danceacademy.com | +91 91777-0999 | UPI: 8712134359@ybl', 15, 39);
 
     doc.setFillColor(139, 92, 246);
     doc.roundedRect(145, 12, 50, 24, 3, 3, 'F');
@@ -138,7 +138,7 @@ export function downloadReceiptPDF(payment) {
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(100, 116, 139);
     doc.text('This is an electronically generated tax invoice.', 20, 204);
-    doc.text('Validated with Tandava Nritya Real-Time Ledger & Atlas DB.', 20, 210);
+    doc.text('Validated with Dance Academy Real-Time Ledger & Atlas DB.', 20, 210);
 
     doc.line(135, 215, 195, 215);
     doc.setFontSize(9);
@@ -148,15 +148,15 @@ export function downloadReceiptPDF(payment) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
     doc.setTextColor(100, 116, 139);
-    doc.text('Tandava Nritya Academy Registrar', 145, 225);
+    doc.text('Dance Academy Registrar', 145, 225);
 
     doc.setFillColor(15, 12, 28);
     doc.rect(0, 280, 210, 17, 'F');
     doc.setFontSize(8);
     doc.setTextColor(203, 213, 225);
-    doc.text('Thank you for dancing with Tandava Nritya Academy! For queries, contact billing@tandavanritya.academy', 30, 290);
+    doc.text('Thank you for dancing with Dance Academy! For queries, contact billing@danceacademy.com', 30, 290);
 
-    doc.save(`Tandava_Invoice_${receiptNum}.pdf`);
+    doc.save(`DanceAcademy_Invoice_${receiptNum}.pdf`);
     return true;
   } catch (err) {
     console.error('PDF Generation Error:', err);
@@ -186,27 +186,27 @@ export function printReceiptWindow(payment) {
     <!DOCTYPE html>
     <html>
       <head>
-        <title>Tandava Nritya Academy Tax Invoice #${receiptNum}</title>
+        <title>Dance Academy Tax Invoice #${receiptNum}</title>
         <style>
           @page { size: A4; margin: 15mm; }
-          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; margin: 0; padding: 20px; }
-          .header { display: flex; justify-content: space-between; border-bottom: 2px solid #8b5cf6; padding-bottom: 20px; }
-          .brand { font-size: 26px; font-weight: 800; color: #6d28d9; letter-spacing: -0.5px; }
-          .sub { font-size: 13px; color: #64748b; margin-top: 4px; }
-          .badge { background: #10b981; color: white; padding: 6px 14px; border-radius: 9999px; font-size: 13px; font-weight: bold; }
+          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #000000; margin: 0; padding: 20px; }
+          .header { display: flex; justify-content: space-between; border-bottom: 2px solid #FFFFFF; padding-bottom: 20px; }
+          .brand { font-size: 26px; font-weight: 800; color: #C0C0C0; letter-spacing: -0.5px; }
+          .sub { font-size: 13px; color: #C0C0C0; margin-top: 4px; }
+          .badge { background: #000000; color: #FFFFFF; border: 1px solid #000000; padding: 6px 14px; border-radius: 9999px; font-size: 13px; font-weight: bold; }
           .section { margin-top: 30px; }
           table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-          th { background: #f8fafc; text-align: left; padding: 12px; font-size: 13px; border-bottom: 2px solid #e2e8f0; color: #475569; }
-          td { padding: 14px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+          th { background: #FFFFFF; text-align: left; padding: 12px; font-size: 13px; border-bottom: 2px solid #D9D9D9; color: #1A1A1A; }
+          td { padding: 14px 12px; border-bottom: 1px solid #D9D9D9; font-size: 14px; }
           .total-box { margin-top: 30px; display: flex; justify-content: flex-end; }
-          .total-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 24px; min-width: 250px; }
-          .footer { margin-top: 60px; font-size: 12px; color: #94a3b8; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 20px; }
+          .total-card { background: #FFFFFF; border: 1px solid #D9D9D9; border-radius: 8px; padding: 16px 24px; min-width: 250px; }
+          .footer { margin-top: 60px; font-size: 12px; color: #C0C0C0; text-align: center; border-top: 1px solid #D9D9D9; padding-top: 20px; }
         </style>
       </head>
       <body>
         <div class="header">
           <div>
-            <div class="brand">🔥 TANDAVA NRITYA ACADEMY</div>
+            <div class="brand">DANCE ACADEMY</div>
             <div class="sub">Cosmic Conservatory of Classical Indian & Global Dance Arts</div>
             <div class="sub">GSTIN: 03AABCT8921C1ZR | Phagwara, Punjab, India | UPI: 8712134359@ybl</div>
           </div>
@@ -218,9 +218,9 @@ export function printReceiptWindow(payment) {
         </div>
 
         <div class="section">
-          <div style="font-size: 12px; color: #64748b; font-weight: bold;">BILLED TO:</div>
+          <div style="font-size: 12px; color: #C0C0C0; font-weight: bold;">BILLED TO:</div>
           <div style="font-size: 18px; font-weight: bold; margin-top: 4px;">${student}</div>
-          <div style="font-size: 13px; color: #64748b;">${payment.student?.email || 'student@danceacademy.com'}</div>
+          <div style="font-size: 13px; color: #C0C0C0;">${payment.student?.email || 'student@danceacademy.com'}</div>
         </div>
 
         <table>
@@ -234,7 +234,7 @@ export function printReceiptWindow(payment) {
           </thead>
           <tbody>
             <tr>
-              <td><strong>${course}</strong><br><span style="font-size: 12px; color: #64748b;">12-Week Conservatory Intensive Training</span></td>
+              <td><strong>${course}</strong><br><span style="font-size: 12px; color: #C0C0C0;">12-Week Conservatory Intensive Training</span></td>
               <td>999293</td>
               <td>${paymentMode}</td>
               <td style="text-align: right; font-weight: bold;">₹${amount.toLocaleString('en-IN')}</td>
@@ -244,15 +244,15 @@ export function printReceiptWindow(payment) {
 
         <div class="total-box">
           <div class="total-card">
-            <div style="display: flex; justify-content: space-between; font-size: 14px; color: #64748b;">
+            <div style="display: flex; justify-content: space-between; font-size: 14px; color: #C0C0C0;">
               <span>Subtotal:</span>
               <span>₹${Math.round(amount / 1.18).toLocaleString('en-IN')}</span>
             </div>
-            <div style="display: flex; justify-content: space-between; font-size: 14px; color: #64748b; margin-top: 6px;">
+            <div style="display: flex; justify-content: space-between; font-size: 14px; color: #C0C0C0; margin-top: 6px;">
               <span>GST (18%):</span>
               <span>₹${(amount - Math.round(amount / 1.18)).toLocaleString('en-IN')}</span>
             </div>
-            <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: #6d28d9; margin-top: 12px; border-top: 1px solid #cbd5e1; padding-top: 8px;">
+            <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: #C0C0C0; margin-top: 12px; border-top: 1px solid #D9D9D9; padding-top: 8px;">
               <span>Total Paid:</span>
               <span>₹${amount.toLocaleString('en-IN')}</span>
             </div>
@@ -260,8 +260,8 @@ export function printReceiptWindow(payment) {
         </div>
 
         <div class="footer">
-          Digitally generated and verified with Tandava Nritya Real-Time Ledger.<br>
-          Thank you for training with Tandava Nritya Academy!
+          Digitally generated and verified with Dance Academy Real-Time Ledger.<br>
+          Thank you for training with Dance Academy!
         </div>
 
         <script>

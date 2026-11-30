@@ -3,8 +3,8 @@ import { AuthProvider } from '@/context/AuthContext';
 import InteractiveEffects from '@/components/common/InteractiveEffects';
 
 export const metadata = {
-  title: 'Tandava Nritya Academy | Cosmic Real-Time Dance Conservatory',
-  description: 'Sanctuary of Classical Indian, Contemporary, and Global Dance Arts inspired by the cosmic dance of Lord Shiva Nataraja. Managed with MongoDB Atlas and Socket.IO.',
+  title: 'Dance Academy | Classical & Contemporary Real-Time Conservatory',
+  description: 'A premier classical Indian and global dance academy platform with real-time scheduling, attendance, and student portal.',
 };
 
 export default function RootLayout({ children }) {

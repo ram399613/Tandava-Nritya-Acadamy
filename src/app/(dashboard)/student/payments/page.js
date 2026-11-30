@@ -101,7 +101,7 @@ export default function StudentPaymentsPage() {
           key: orderData.keyId,
           amount: orderData.amount,
           currency: orderData.currency,
-          name: 'DanceFlow Academy',
+          name: 'Dance Academy',
           description: payingInvoice.courseTitle || 'Dance Tuition Payment',
           image: '/icons/ballet.svg',
           order_id: orderData.orderId,
@@ -137,7 +137,7 @@ export default function StudentPaymentsPage() {
             contact: '+919876543210'
           },
           theme: {
-            color: '#8b5cf6'
+            color: '#FFFFFF'
           }
         };
 
@@ -215,7 +215,7 @@ export default function StudentPaymentsPage() {
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
             Tuition Invoices & Payment Ledger
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
             Review enrolled course dues, pay fees instantly with real-time settlement, and download GST receipts
           </p>
         </div>
@@ -226,9 +226,9 @@ export default function StudentPaymentsPage() {
           gap: '0.5rem',
           padding: '0.5rem 1rem',
           borderRadius: '9999px',
-          background: livePulse ? 'rgba(16, 185, 129, 0.25)' : 'rgba(139, 92, 246, 0.15)',
-          border: `1px solid ${livePulse ? '#10b981' : 'rgba(139, 92, 246, 0.3)'}`,
-          color: livePulse ? '#34d399' : '#c4b5fd',
+          background: livePulse ? 'rgba(255, 255, 255, 0.25)' : 'rgba(255, 255, 255, 0.15)',
+          border: `1px solid ${livePulse ? '#FFFFFF' : 'rgba(255, 255, 255, 0.3)'}`,
+          color: livePulse ? '#D9D9D9' : '#D9D9D9',
           fontSize: '0.8125rem',
           fontWeight: 600,
           transition: 'all 0.3s'
@@ -252,12 +252,12 @@ export default function StudentPaymentsPage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'rgba(255, 255, 255, 0.02)' }}>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Dance Discipline</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Tuition Amount</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Payment Mode</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Invoice Date</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Status</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600, textAlign: 'right' }}>Actions</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dance Discipline</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Tuition Amount</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Payment Mode</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Invoice Date</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Status</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600, textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -269,10 +269,10 @@ export default function StudentPaymentsPage() {
                   <td style={{ padding: '1rem', fontWeight: 700, color: 'white' }}>
                     {formatCurrency(p.amount || 4500)}
                   </td>
-                  <td style={{ padding: '1rem', color: '#94a3b8' }}>
+                  <td style={{ padding: '1rem', color: '#C0C0C0' }}>
                     {p.paymentMethod || 'UPI / Online'}
                   </td>
-                  <td style={{ padding: '1rem', color: '#cbd5e1' }}>
+                  <td style={{ padding: '1rem', color: '#D9D9D9' }}>
                     {formatDate(p.createdAt || p.paidAt)}
                   </td>
                   <td style={{ padding: '1rem' }}>
@@ -284,8 +284,8 @@ export default function StudentPaymentsPage() {
                       borderRadius: '9999px',
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      background: p.status === 'completed' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(234, 179, 8, 0.15)',
-                      color: p.status === 'completed' ? '#34d399' : '#facc15'
+                      background: p.status === 'completed' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.15)',
+                      color: p.status === 'completed' ? '#D9D9D9' : '#C0C0C0'
                     }}>
                       {p.status === 'completed' ? <CheckCircle size={13} /> : <Clock size={13} />}
                       {p.status === 'completed' ? 'PAID' : 'PENDING'}
@@ -338,11 +338,11 @@ export default function StudentPaymentsPage() {
                   width: '64px',
                   height: '64px',
                   borderRadius: '50%',
-                  background: 'rgba(16, 185, 129, 0.2)',
+                  background: 'rgba(255, 255, 255, 0.2)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#10b981',
+                  color: '#FFFFFF',
                   marginBottom: '1rem'
                 }}>
                   <Check size={36} />
@@ -350,14 +350,14 @@ export default function StudentPaymentsPage() {
                 <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'white', marginBottom: '0.375rem' }}>
                   Payment Verified Successfully!
                 </h3>
-                <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+                <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
                   Settled {formatCurrency(payingInvoice.amount || 4500)} in real time via Socket.IO stream.
                 </p>
               </div>
             ) : (
               <>
                 <div style={{
-                  background: '#0a0a0f',
+                  background: '#000000',
                   padding: '1rem',
                   borderRadius: '0.5rem',
                   border: '1px solid rgba(255, 255, 255, 0.08)',
@@ -366,14 +366,14 @@ export default function StudentPaymentsPage() {
                   alignItems: 'center'
                 }}>
                   <div>
-                    <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Course Tuition</div>
+                    <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Course Tuition</div>
                     <div style={{ fontSize: '1rem', fontWeight: 700, color: 'white' }}>
                       {payingInvoice.courseTitle || 'Studio Choreography'}
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Total Payable</div>
-                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#10b981' }}>
+                    <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Total Payable</div>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#FFFFFF' }}>
                       {formatCurrency(payingInvoice.amount || 4500)}
                     </div>
                   </div>
@@ -381,7 +381,7 @@ export default function StudentPaymentsPage() {
 
                 {}
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.8125rem', color: '#cbd5e1', fontWeight: 600, marginBottom: '0.5rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.8125rem', color: '#D9D9D9', fontWeight: 600, marginBottom: '0.5rem' }}>
                     Select Payment Option:
                   </label>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.5rem' }}>
@@ -391,8 +391,8 @@ export default function StudentPaymentsPage() {
                       style={{
                         padding: '0.75rem',
                         borderRadius: '0.5rem',
-                        border: paymentMethod === 'upi' ? '2px solid #8b5cf6' : '1px solid rgba(255,255,255,0.1)',
-                        background: paymentMethod === 'upi' ? 'rgba(139, 92, 246, 0.15)' : 'rgba(255,255,255,0.02)',
+                        border: paymentMethod === 'upi' ? '2px solid #FFFFFF' : '1px solid rgba(255,255,255,0.1)',
+                        background: paymentMethod === 'upi' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255,255,255,0.02)',
                         color: 'white',
                         display: 'flex',
                         flexDirection: 'column',
@@ -403,7 +403,7 @@ export default function StudentPaymentsPage() {
                         cursor: 'pointer'
                       }}
                     >
-                      <Smartphone size={20} color="#c4b5fd" />
+                      <Smartphone size={20} color="#D9D9D9" />
                       UPI Apps
                     </button>
 
@@ -413,8 +413,8 @@ export default function StudentPaymentsPage() {
                       style={{
                         padding: '0.75rem',
                         borderRadius: '0.5rem',
-                        border: paymentMethod === 'card' ? '2px solid #8b5cf6' : '1px solid rgba(255,255,255,0.1)',
-                        background: paymentMethod === 'card' ? 'rgba(139, 92, 246, 0.15)' : 'rgba(255,255,255,0.02)',
+                        border: paymentMethod === 'card' ? '2px solid #FFFFFF' : '1px solid rgba(255,255,255,0.1)',
+                        background: paymentMethod === 'card' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255,255,255,0.02)',
                         color: 'white',
                         display: 'flex',
                         flexDirection: 'column',
@@ -425,7 +425,7 @@ export default function StudentPaymentsPage() {
                         cursor: 'pointer'
                       }}
                     >
-                      <CreditCard size={20} color="#ec4899" />
+                      <CreditCard size={20} color="#C0C0C0" />
                       Cards
                     </button>
 
@@ -435,8 +435,8 @@ export default function StudentPaymentsPage() {
                       style={{
                         padding: '0.75rem',
                         borderRadius: '0.5rem',
-                        border: paymentMethod === 'netbanking' ? '2px solid #8b5cf6' : '1px solid rgba(255,255,255,0.1)',
-                        background: paymentMethod === 'netbanking' ? 'rgba(139, 92, 246, 0.15)' : 'rgba(255,255,255,0.02)',
+                        border: paymentMethod === 'netbanking' ? '2px solid #FFFFFF' : '1px solid rgba(255,255,255,0.1)',
+                        background: paymentMethod === 'netbanking' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255,255,255,0.02)',
                         color: 'white',
                         display: 'flex',
                         flexDirection: 'column',
@@ -447,7 +447,7 @@ export default function StudentPaymentsPage() {
                         cursor: 'pointer'
                       }}
                     >
-                      <Building size={20} color="#10b981" />
+                      <Building size={20} color="#FFFFFF" />
                       NetBanking
                     </button>
                   </div>
@@ -456,34 +456,34 @@ export default function StudentPaymentsPage() {
                 {paymentMethod === 'upi' && (
                   <div style={{
                     padding: '1.25rem',
-                    background: 'linear-gradient(135deg, rgba(88, 28, 135, 0.2), rgba(15, 12, 28, 0.95))',
+                    background: 'linear-gradient(135deg, rgba(26, 26, 26, 0.2), rgba(0, 0, 0, 0.95))',
                     borderRadius: '0.75rem',
-                    border: '1px solid rgba(168, 85, 247, 0.3)',
+                    border: '1px solid rgba(255, 255, 255, 0.3)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '1rem'
                   }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-                        <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: '#5f259f', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', color: 'white', fontSize: '15px' }}>
+                        <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: '#1A1A1A', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', color: 'white', fontSize: '15px' }}>
                           पे
                         </div>
                         <div>
                           <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'white' }}>PhonePe / UPI Real-Time Settle</div>
-                          <div style={{ fontSize: '0.75rem', color: '#c4b5fd' }}>Karri Sri Bala Durga Janaki Rama Reddy</div>
+                          <div style={{ fontSize: '0.75rem', color: '#D9D9D9' }}>Karri Sri Bala Durga Janaki Rama Reddy</div>
                         </div>
                       </div>
-                      <span style={{ fontSize: '0.6875rem', padding: '0.25rem 0.625rem', background: 'rgba(34, 197, 94, 0.15)', border: '1px solid rgba(34, 197, 94, 0.3)', color: '#4ade80', borderRadius: '9999px', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.6875rem', padding: '0.25rem 0.625rem', background: 'rgba(255, 255, 255, 0.15)', border: '1px solid rgba(255, 255, 255, 0.3)', color: '#FFFFFF', borderRadius: '9999px', fontWeight: 700 }}>
                         ⚡ Real-Time Active
                       </span>
                     </div>
 
                     <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
                       <div style={{
-                        background: '#050508',
+                        background: '#000000',
                         padding: '0.625rem',
                         borderRadius: '0.75rem',
-                        border: '1px solid rgba(168, 85, 247, 0.3)',
+                        border: '1px solid rgba(255, 255, 255, 0.3)',
                         boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
                         textAlign: 'center'
                       }}>
@@ -492,14 +492,14 @@ export default function StudentPaymentsPage() {
                           alt="PhonePe QR Code - 8712134359@ybl"
                           style={{ width: '135px', height: '190px', objectFit: 'cover', borderRadius: '0.375rem', display: 'block' }}
                         />
-                        <div style={{ fontSize: '0.65rem', color: '#a78bfa', fontWeight: 700, marginTop: '0.375rem' }}>Scan with PhonePe / GPay</div>
+                        <div style={{ fontSize: '0.65rem', color: '#D9D9D9', fontWeight: 700, marginTop: '0.375rem' }}>Scan with PhonePe / GPay</div>
                       </div>
 
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem', flex: 1, minWidth: '220px' }}>
-                        <div style={{ background: '#0a0a0f', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.08)' }}>
-                          <div style={{ fontSize: '0.6875rem', color: '#94a3b8', marginBottom: '0.25rem' }}>Verified Merchant UPI ID</div>
+                        <div style={{ background: '#000000', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.08)' }}>
+                          <div style={{ fontSize: '0.6875rem', color: '#C0C0C0', marginBottom: '0.25rem' }}>Verified Merchant UPI ID</div>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#38bdf8', letterSpacing: '0.5px' }}>8712134359@ybl</span>
+                            <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#D9D9D9', letterSpacing: '0.5px' }}>8712134359@ybl</span>
                             <button
                               type="button"
                               onClick={() => {
@@ -510,9 +510,9 @@ export default function StudentPaymentsPage() {
                                 }
                               }}
                               style={{
-                                background: 'rgba(56, 189, 248, 0.15)',
-                                border: '1px solid rgba(56, 189, 248, 0.3)',
-                                color: '#38bdf8',
+                                background: 'rgba(255, 255, 255, 0.15)',
+                                border: '1px solid rgba(255, 255, 255, 0.3)',
+                                color: '#D9D9D9',
                                 borderRadius: '0.25rem',
                                 padding: '0.2rem 0.5rem',
                                 fontSize: '0.6875rem',
@@ -529,7 +529,7 @@ export default function StudentPaymentsPage() {
                           href={`upi://pay?pa=8712134359@ybl&pn=Karri%20Sri%20Bala%20Durga%20Janaki%20Rama%20Reddy&am=${payingInvoice.amount || 4500}&cu=INR`}
                           style={{
                             padding: '0.625rem',
-                            background: 'linear-gradient(135deg, #5f259f, #7c3aed)',
+                            background: 'linear-gradient(135deg, #1A1A1A, #FFFFFF)',
                             color: 'white',
                             borderRadius: '0.375rem',
                             textAlign: 'center',
@@ -543,7 +543,7 @@ export default function StudentPaymentsPage() {
                         </a>
 
                         <div>
-                          <label style={{ fontSize: '0.6875rem', color: '#cbd5e1', display: 'block', marginBottom: '0.25rem' }}>
+                          <label style={{ fontSize: '0.6875rem', color: '#D9D9D9', display: 'block', marginBottom: '0.25rem' }}>
                             Enter 12-Digit UTR / Transaction ID (Optional)
                           </label>
                           <input
@@ -554,7 +554,7 @@ export default function StudentPaymentsPage() {
                             style={{
                               width: '100%',
                               padding: '0.5rem 0.75rem',
-                              background: '#0a0a0f',
+                              background: '#000000',
                               border: '1px solid rgba(255,255,255,0.12)',
                               borderRadius: '0.375rem',
                               color: 'white',
@@ -575,7 +575,7 @@ export default function StudentPaymentsPage() {
                       defaultValue="4242 •••• •••• 4242"
                       style={{
                         padding: '0.625rem',
-                        background: '#0a0a0f',
+                        background: '#000000',
                         border: '1px solid rgba(255,255,255,0.1)',
                         borderRadius: '0.375rem',
                         color: 'white',
@@ -589,7 +589,7 @@ export default function StudentPaymentsPage() {
                         defaultValue="12/28"
                         style={{
                           padding: '0.625rem',
-                          background: '#0a0a0f',
+                          background: '#000000',
                           border: '1px solid rgba(255,255,255,0.1)',
                           borderRadius: '0.375rem',
                           color: 'white',
@@ -602,7 +602,7 @@ export default function StudentPaymentsPage() {
                         defaultValue="888"
                         style={{
                           padding: '0.625rem',
-                          background: '#0a0a0f',
+                          background: '#000000',
                           border: '1px solid rgba(255,255,255,0.1)',
                           borderRadius: '0.375rem',
                           color: 'white',
@@ -638,7 +638,7 @@ export default function StudentPaymentsPage() {
           title="Tuition Payment Receipt"
         >
           <div style={{
-            background: '#0a0a0f',
+            background: '#000000',
             padding: '1.5rem',
             borderRadius: '0.5rem',
             border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -649,32 +649,32 @@ export default function StudentPaymentsPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '1rem' }}>
               <div>
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'white' }}>DANCE ACADEMY</h3>
-                <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Official Tuition Receipt</div>
+                <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Official Tuition Receipt</div>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#a78bfa' }}>
+                <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#D9D9D9' }}>
                   #{selectedReceipt._id?.slice(-6).toUpperCase() || 'RCP-8921'}
                 </div>
-                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Date: {formatDate(selectedReceipt.createdAt)}</div>
+                <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Date: {formatDate(selectedReceipt.createdAt)}</div>
               </div>
             </div>
 
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1', fontSize: '0.875rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9', fontSize: '0.875rem' }}>
                 <span>Discipline:</span>
                 <strong style={{ color: 'white' }}>{selectedReceipt.course?.title || selectedReceipt.courseTitle || 'Curriculum Fee'}</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1', fontSize: '0.875rem', marginTop: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9', fontSize: '0.875rem', marginTop: '0.5rem' }}>
                 <span>Amount Paid:</span>
-                <strong style={{ color: '#10b981', fontSize: '1.125rem' }}>{formatCurrency(selectedReceipt.amount || 4500)}</strong>
+                <strong style={{ color: '#FFFFFF', fontSize: '1.125rem' }}>{formatCurrency(selectedReceipt.amount || 4500)}</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8', fontSize: '0.75rem', marginTop: '0.375rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#C0C0C0', fontSize: '0.75rem', marginTop: '0.375rem' }}>
                 <span>Payment Mode:</span>
                 <span>{selectedReceipt.paymentMethod || 'ONLINE / UPI'}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8', fontSize: '0.75rem', marginTop: '0.375rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#C0C0C0', fontSize: '0.75rem', marginTop: '0.375rem' }}>
                 <span>Status:</span>
-                <span style={{ color: '#34d399', fontWeight: 600 }}>CONFIRMED</span>
+                <span style={{ color: '#D9D9D9', fontWeight: 600 }}>CONFIRMED</span>
               </div>
             </div>
 

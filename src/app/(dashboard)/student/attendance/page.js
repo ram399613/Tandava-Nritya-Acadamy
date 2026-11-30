@@ -64,7 +64,7 @@ export default function StudentAttendancePage() {
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
             My Studio Attendance Log
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
             Live record of attendance sessions, certification eligibility, and punctuality
           </p>
         </div>
@@ -75,9 +75,9 @@ export default function StudentAttendancePage() {
           gap: '0.5rem',
           padding: '0.5rem 1rem',
           borderRadius: '9999px',
-          background: livePulse ? 'rgba(16, 185, 129, 0.25)' : 'rgba(139, 92, 246, 0.15)',
-          border: `1px solid ${livePulse ? '#10b981' : 'rgba(139, 92, 246, 0.3)'}`,
-          color: livePulse ? '#34d399' : '#c4b5fd',
+          background: livePulse ? 'rgba(255, 255, 255, 0.25)' : 'rgba(255, 255, 255, 0.15)',
+          border: `1px solid ${livePulse ? '#FFFFFF' : 'rgba(255, 255, 255, 0.3)'}`,
+          color: livePulse ? '#D9D9D9' : '#D9D9D9',
           fontSize: '0.8125rem',
           fontWeight: 600
         }}>
@@ -89,25 +89,25 @@ export default function StudentAttendancePage() {
       {}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>Attendance Percentage</div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: rate >= 75 ? '#10b981' : '#f59e0b', marginTop: '0.25rem' }}>{totalCount > 0 ? `${rate}%` : '0%'}</div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Attendance Percentage</div>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: rate >= 75 ? '#FFFFFF' : '#FFFFFF', marginTop: '0.25rem' }}>{totalCount > 0 ? `${rate}%` : '0%'}</div>
+          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>
             {totalCount === 0 ? 'No sessions marked yet' : rate >= 75 ? 'Meets 75% certification minimum' : 'Below 75% minimum threshold'}
           </div>
         </div>
 
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>Sessions Attended</div>
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Sessions Attended</div>
           <div style={{ fontSize: '2rem', fontWeight: 800, color: 'white', marginTop: '0.25rem' }}>{presentCount + lateCount}</div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Total classes held: {totalCount} (Late: {lateCount})</div>
+          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>Total classes held: {totalCount} (Late: {lateCount})</div>
         </div>
 
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>Certification Eligibility</div>
-          <div style={{ fontSize: '1.5rem', fontWeight: 700, color: rate >= 75 ? '#c4b5fd' : '#94a3b8', marginTop: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Award size={20} color={rate >= 75 ? '#8b5cf6' : '#64748b'} /> {totalCount === 0 ? 'Pending' : rate >= 75 ? 'Eligible' : 'Needs Improvement'}
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Certification Eligibility</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, color: rate >= 75 ? '#D9D9D9' : '#C0C0C0', marginTop: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Award size={20} color={rate >= 75 ? '#FFFFFF' : '#C0C0C0'} /> {totalCount === 0 ? 'Pending' : rate >= 75 ? 'Eligible' : 'Needs Improvement'}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Live attendance ledger</div>
+          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>Live attendance ledger</div>
         </div>
       </div>
 
@@ -125,10 +125,10 @@ export default function StudentAttendancePage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'rgba(255, 255, 255, 0.02)' }}>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Class Discipline</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Date</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Recorded Time</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Status</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Class Discipline</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Date</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Recorded Time</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Status</th>
               </tr>
             </thead>
             <tbody>
@@ -137,10 +137,10 @@ export default function StudentAttendancePage() {
                   <td style={{ padding: '1rem', fontWeight: 600, color: 'white' }}>
                     {a.course?.title || a.courseTitle || 'Hip-Hop Urban Choreography'}
                   </td>
-                  <td style={{ padding: '1rem', color: '#cbd5e1' }}>
+                  <td style={{ padding: '1rem', color: '#D9D9D9' }}>
                     {formatDate(a.date || a.createdAt)}
                   </td>
-                  <td style={{ padding: '1rem', color: '#94a3b8' }}>
+                  <td style={{ padding: '1rem', color: '#C0C0C0' }}>
                     {a.time || '18:15'}
                   </td>
                   <td style={{ padding: '1rem' }}>
@@ -153,15 +153,15 @@ export default function StudentAttendancePage() {
                       fontSize: '0.75rem',
                       fontWeight: 600,
                       background: a.status === 'present'
-                        ? 'rgba(16, 185, 129, 0.15)'
+                        ? 'rgba(255, 255, 255, 0.15)'
                         : a.status === 'late'
-                          ? 'rgba(234, 179, 8, 0.15)'
-                          : 'rgba(239, 68, 68, 0.15)',
+                          ? 'rgba(255, 255, 255, 0.15)'
+                          : 'rgba(255, 255, 255, 0.15)',
                       color: a.status === 'present'
-                        ? '#34d399'
+                        ? '#D9D9D9'
                         : a.status === 'late'
-                          ? '#facc15'
-                          : '#f87171'
+                          ? '#C0C0C0'
+                          : '#D9D9D9'
                     }}>
                       {a.status === 'present' && <CheckCircle2 size={12} />}
                       {a.status === 'late' && <Clock size={12} />}

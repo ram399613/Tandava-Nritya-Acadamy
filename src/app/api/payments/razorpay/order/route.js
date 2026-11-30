@@ -36,7 +36,7 @@ export async function POST(req) {
         notes: {
           course: courseTitle || 'Dance Course Tuition',
           student: studentEmail || 'student@danceacademy.com',
-          platform: 'DanceFlow Academy',
+          platform: 'Dance Academy',
         },
       };
 

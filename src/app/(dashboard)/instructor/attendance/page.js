@@ -107,7 +107,7 @@ export default function InstructorAttendancePage() {
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
             Real-Time Studio Roll Call
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
             Mark student presence and broadcast live roll call updates to the administrative command center
           </p>
         </div>
@@ -118,9 +118,9 @@ export default function InstructorAttendancePage() {
           gap: '0.5rem',
           padding: '0.5rem 1rem',
           borderRadius: '9999px',
-          background: 'rgba(16, 185, 129, 0.15)',
-          border: '1px solid rgba(16, 185, 129, 0.3)',
-          color: '#34d399',
+          background: 'rgba(255, 255, 255, 0.15)',
+          border: '1px solid rgba(255, 255, 255, 0.3)',
+          color: '#D9D9D9',
           fontSize: '0.8125rem',
           fontWeight: 600
         }}>
@@ -135,10 +135,10 @@ export default function InstructorAttendancePage() {
           alignItems: 'center',
           gap: '0.75rem',
           padding: '1rem 1.25rem',
-          background: 'rgba(16, 185, 129, 0.15)',
-          border: '1px solid rgba(16, 185, 129, 0.3)',
+          background: 'rgba(255, 255, 255, 0.15)',
+          border: '1px solid rgba(255, 255, 255, 0.3)',
           borderRadius: '0.5rem',
-          color: '#34d399',
+          color: '#D9D9D9',
           fontSize: '0.875rem'
         }}>
           <CheckCircle2 size={20} />
@@ -149,13 +149,13 @@ export default function InstructorAttendancePage() {
       {}
       <div className="glass-panel" style={{ padding: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <label style={{ color: '#cbd5e1', fontSize: '0.875rem', fontWeight: 600 }}>Select Class Session:</label>
+          <label style={{ color: '#D9D9D9', fontSize: '0.875rem', fontWeight: 600 }}>Select Class Session:</label>
           <select
             value={selectedCourse}
             onChange={(e) => setSelectedCourse(e.target.value)}
             style={{
               padding: '0.625rem 1rem',
-              background: '#0a0a0f',
+              background: '#000000',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '0.5rem',
               color: 'white',
@@ -190,9 +190,9 @@ export default function InstructorAttendancePage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'rgba(255, 255, 255, 0.02)' }}>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Dancer</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Skill Level</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600, textAlign: 'center' }}>Mark Attendance</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dancer</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Skill Level</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600, textAlign: 'center' }}>Mark Attendance</th>
               </tr>
             </thead>
             <tbody>
@@ -206,7 +206,7 @@ export default function InstructorAttendancePage() {
                           width: '36px',
                           height: '36px',
                           borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+                          background: 'linear-gradient(135deg, #FFFFFF, #C0C0C0)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -218,15 +218,15 @@ export default function InstructorAttendancePage() {
                         </div>
                         <div>
                           <div style={{ fontWeight: 600, color: 'white' }}>{s.name}</div>
-                          <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{s.email}</div>
+                          <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>{s.email}</div>
                         </div>
                       </div>
                     </td>
-                    <td style={{ padding: '1rem', color: '#cbd5e1' }}>
+                    <td style={{ padding: '1rem', color: '#D9D9D9' }}>
                       {s.level || 'Intermediate'}
                     </td>
                     <td style={{ padding: '1rem', textAlign: 'center' }}>
-                      <div style={{ display: 'inline-flex', gap: '0.5rem', background: '#0a0a0f', padding: '0.25rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
+                      <div style={{ display: 'inline-flex', gap: '0.5rem', background: '#000000', padding: '0.25rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
                         <button
                           type="button"
                           onClick={() => handleStatusChange(s._id, 'present')}
@@ -240,8 +240,8 @@ export default function InstructorAttendancePage() {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '0.25rem',
-                            background: currentStatus === 'present' ? '#10b981' : 'transparent',
-                            color: currentStatus === 'present' ? 'white' : '#94a3b8',
+                            background: currentStatus === 'present' ? '#FFFFFF' : 'transparent',
+                            color: currentStatus === 'present' ? 'white' : '#C0C0C0',
                             transition: 'all 0.15s'
                           }}
                         >
@@ -261,8 +261,8 @@ export default function InstructorAttendancePage() {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '0.25rem',
-                            background: currentStatus === 'absent' ? '#ef4444' : 'transparent',
-                            color: currentStatus === 'absent' ? 'white' : '#94a3b8',
+                            background: currentStatus === 'absent' ? '#D9D9D9' : 'transparent',
+                            color: currentStatus === 'absent' ? 'white' : '#C0C0C0',
                             transition: 'all 0.15s'
                           }}
                         >
@@ -282,8 +282,8 @@ export default function InstructorAttendancePage() {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '0.25rem',
-                            background: currentStatus === 'late' ? '#f59e0b' : 'transparent',
-                            color: currentStatus === 'late' ? 'white' : '#94a3b8',
+                            background: currentStatus === 'late' ? '#FFFFFF' : 'transparent',
+                            color: currentStatus === 'late' ? 'white' : '#C0C0C0',
                             transition: 'all 0.15s'
                           }}
                         >

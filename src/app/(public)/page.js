@@ -21,7 +21,7 @@ export default function HomePage() {
   if (loading || !user) {
     return (
       <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Loader text="Opening Tandava Nritya Sanctuary..." />
+        <Loader text="Opening Dance Academy..." />
       </div>
     );
   }
@@ -49,7 +49,7 @@ export default function HomePage() {
             transform: 'translateX(-50%)',
             width: '650px',
             height: '380px',
-            background: 'radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(10, 10, 15, 0) 70%)',
+            background: 'radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(0, 0, 0, 0) 70%)',
             filter: 'blur(70px)',
             pointerEvents: 'none',
             zIndex: -1,
@@ -72,7 +72,7 @@ export default function HomePage() {
         <p
           style={{
             fontSize: '1.15rem',
-            color: '#94a3b8',
+            color: '#C0C0C0',
             maxWidth: '680px',
             margin: '0 auto 2.5rem',
             lineHeight: 1.6,
@@ -121,9 +121,9 @@ export default function HomePage() {
             margin: '3.5rem auto 1rem',
             padding: '2rem',
             borderRadius: '24px',
-            background: 'rgba(14, 12, 24, 0.55)',
+            background: 'rgba(0, 0, 0, 0.55)',
             border: '1px solid rgba(255, 255, 255, 0.16)',
-            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(168, 85, 247, 0.25)',
+            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 255, 255, 0.25)',
             backdropFilter: 'blur(30px) saturate(200%)',
             WebkitBackdropFilter: 'blur(30px) saturate(200%)',
           }}
@@ -135,11 +135,11 @@ export default function HomePage() {
                 width: '10px',
                 height: '10px',
                 borderRadius: '50%',
-                background: '#10b981',
-                boxShadow: '0 0 12px #10b981',
+                background: '#FFFFFF',
+                boxShadow: '0 0 12px #FFFFFF',
                 animation: 'pulse 1.8s infinite',
               }} />
-              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f8fafc', letterSpacing: '0.05em' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#FFFFFF', letterSpacing: '0.05em' }}>
                 STUDIO CONSERVATORY LIVE STATUS
               </span>
             </div>
@@ -160,8 +160,8 @@ export default function HomePage() {
           {}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', textAlign: 'left' }}>
             {}
-            <div style={{ background: 'rgba(7, 6, 12, 0.6)', padding: '1.25rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ fontSize: '0.75rem', color: '#c4b5fd', fontWeight: 700, marginBottom: '0.5rem', textTransform: 'uppercase' }}>
+            <div style={{ background: 'rgba(0, 0, 0, 0.6)', padding: '1.25rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div style={{ fontSize: '0.75rem', color: '#D9D9D9', fontWeight: 700, marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                 Live Studio Acoustics & Rhythm Flow
               </div>
               <div style={{ display: 'flex', alignItems: 'flex-end', gap: '5px', height: '56px', padding: '0.5rem 0' }}>
@@ -171,22 +171,22 @@ export default function HomePage() {
                     style={{
                       flex: 1,
                       height: `${height}%`,
-                      background: 'linear-gradient(to top, #8b5cf6, #ec4899, #f59e0b)',
+                      background: 'linear-gradient(to top, #FFFFFF, #C0C0C0, #FFFFFF)',
                       borderRadius: '4px',
                       animation: `equalizerPulse 1.${(i % 5) + 2}s ease-in-out infinite alternate`,
                     }}
                   />
                 ))}
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: '#94a3b8', marginTop: '0.4rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: '#C0C0C0', marginTop: '0.4rem' }}>
                 <span>Tempo: 124 BPM</span>
-                <span style={{ color: '#34d399', fontWeight: 600 }}>Sync Rate: 0.12ms</span>
+                <span style={{ color: '#D9D9D9', fontWeight: 600 }}>Sync Rate: 0.12ms</span>
               </div>
             </div>
 
             {}
-            <div style={{ background: 'rgba(7, 6, 12, 0.6)', padding: '1.25rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ fontSize: '0.75rem', color: '#fbbf24', fontWeight: 700, marginBottom: '0.5rem', textTransform: 'uppercase' }}>
+            <div style={{ background: 'rgba(0, 0, 0, 0.6)', padding: '1.25rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div style={{ fontSize: '0.75rem', color: '#FFFFFF', fontWeight: 700, marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                 Interactive Dance Rhythm Pads (Click to Play)
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.65rem' }}>
@@ -259,10 +259,10 @@ export default function HomePage() {
           }}
         >
           {[
-            { label: 'Active Students Enrolled', value: '450+', icon: <Users color="#8b5cf6" size={24} /> },
-            { label: 'Master Instructors', value: '18+', icon: <Star color="#f59e0b" size={24} /> },
-            { label: 'Repertoire Courses', value: '32+', icon: <Calendar color="#3b82f6" size={24} /> },
-            { label: 'Real-Time Sync Rate', value: '100%', icon: <CheckCircle color="#10b981" size={24} /> },
+            { label: 'Active Students Enrolled', value: '450+', icon: <Users color="#FFFFFF" size={24} /> },
+            { label: 'Master Instructors', value: '18+', icon: <Star color="#FFFFFF" size={24} /> },
+            { label: 'Repertoire Courses', value: '32+', icon: <Calendar color="#C0C0C0" size={24} /> },
+            { label: 'Real-Time Sync Rate', value: '100%', icon: <CheckCircle color="#FFFFFF" size={24} /> },
           ].map((stat, idx) => (
             <div
               key={idx}
@@ -289,10 +289,10 @@ export default function HomePage() {
                 {stat.icon}
               </div>
               <div>
-                <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#fff', lineHeight: 1.1 }}>
+                <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#FFFFFF', lineHeight: 1.1 }}>
                   {stat.value}
                 </div>
-                <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: '0.85rem', color: '#C0C0C0', marginTop: '0.2rem' }}>
                   {stat.label}
                 </div>
               </div>
@@ -304,10 +304,10 @@ export default function HomePage() {
       {}
       <section style={{ maxWidth: '1280px', margin: '0 auto 6rem', padding: '0 2rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-          <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#fff', marginBottom: '0.75rem' }}>
+          <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '0.75rem' }}>
             Dance Disciplines
           </h2>
-          <p style={{ color: '#94a3b8', fontSize: '1rem', maxWidth: '600px', margin: '0 auto' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '1rem', maxWidth: '600px', margin: '0 auto' }}>
             From high-energy urban battles and classical ballet pointe to traditional heritage forms.
           </p>
         </div>
@@ -338,8 +338,8 @@ export default function HomePage() {
                   className="course-card-img"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(14,12,24,0.95) 0%, transparent 60%)' }} />
-                <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(14,12,24,0.75)', borderRadius: '8px', padding: '0.25rem 0.5rem', border: '1px solid rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)' }}>
+                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, transparent 60%)' }} />
+                <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(0, 0, 0, 0.75)', borderRadius: '8px', padding: '0.25rem 0.5rem', border: '1px solid rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)' }}>
                   {cat.svgIcon ? (
                     <img src={cat.svgIcon} alt={cat.label} style={{ width: '20px', height: '20px' }} />
                   ) : null}
@@ -347,10 +347,10 @@ export default function HomePage() {
                 </div>
               </div>
               <div style={{ padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#fff', marginBottom: '0.5rem' }}>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.5rem' }}>
                   {cat.label}
                 </h3>
-                <p style={{ fontSize: '0.84rem', color: '#94a3b8', lineHeight: 1.5, marginBottom: '1.25rem' }}>
+                <p style={{ fontSize: '0.84rem', color: '#C0C0C0', lineHeight: 1.5, marginBottom: '1.25rem' }}>
                   Master conservatory technique, performance choreography, and musicality with top faculty.
                 </p>
                 <span
@@ -383,10 +383,10 @@ export default function HomePage() {
       >
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#fff', marginBottom: '0.75rem' }}>
+            <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '0.75rem' }}>
               Engineered for Conservatory Performance
             </h2>
-            <p style={{ color: '#94a3b8', fontSize: '1rem' }}>
+            <p style={{ color: '#C0C0C0', fontSize: '1rem' }}>
               Eliminating administrative friction with automated scheduling and real-time roll call.
             </p>
           </div>
@@ -404,8 +404,8 @@ export default function HomePage() {
                   width: '46px',
                   height: '46px',
                   borderRadius: '10px',
-                  background: 'rgba(16, 185, 129, 0.15)',
-                  color: '#10b981',
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  color: '#FFFFFF',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -414,10 +414,10 @@ export default function HomePage() {
               >
                 <CheckCircle size={24} />
               </div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#fff', marginBottom: '0.5rem' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.5rem' }}>
                 Instant Socket.IO Attendance
               </h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.9rem', lineHeight: 1.6 }}>
+              <p style={{ color: '#C0C0C0', fontSize: '0.9rem', lineHeight: 1.6 }}>
                 Instructors record students present, absent, or late in seconds. Student profiles and admin analytics update immediately without refreshing.
               </p>
             </div>
@@ -428,8 +428,8 @@ export default function HomePage() {
                   width: '46px',
                   height: '46px',
                   borderRadius: '10px',
-                  background: 'rgba(139, 92, 246, 0.15)',
-                  color: '#8b5cf6',
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  color: '#FFFFFF',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -438,10 +438,10 @@ export default function HomePage() {
               >
                 <Clock size={24} />
               </div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#fff', marginBottom: '0.5rem' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.5rem' }}>
                 Conflict-Free Timetable
               </h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.9rem', lineHeight: 1.6 }}>
+              <p style={{ color: '#C0C0C0', fontSize: '0.9rem', lineHeight: 1.6 }}>
                 Weekly studio scheduling engine automatically detects instructor and studio collisions before classes are saved into MongoDB.
               </p>
             </div>
@@ -452,8 +452,8 @@ export default function HomePage() {
                   width: '46px',
                   height: '46px',
                   borderRadius: '10px',
-                  background: 'rgba(59, 130, 246, 0.15)',
-                  color: '#3b82f6',
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  color: '#C0C0C0',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -462,10 +462,10 @@ export default function HomePage() {
               >
                 <Shield size={24} />
               </div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#fff', marginBottom: '0.5rem' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.5rem' }}>
                 Role-Based Guarded Routes
               </h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.9rem', lineHeight: 1.6 }}>
+              <p style={{ color: '#C0C0C0', fontSize: '0.9rem', lineHeight: 1.6 }}>
                 Three distinct portals for Admins, Instructors, and Dancers protected with bcrypt password hashing and JWT authentication.
               </p>
             </div>
@@ -480,14 +480,14 @@ export default function HomePage() {
           style={{
             padding: '4rem 2rem',
             textAlign: 'center',
-            background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(109, 40, 217, 0.08) 100%)',
-            border: '1px solid rgba(139, 92, 246, 0.3)',
+            background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(26, 26, 26, 0.08) 100%)',
+            border: '1px solid rgba(255, 255, 255, 0.3)',
           }}
         >
-          <h2 style={{ fontSize: '2.4rem', fontWeight: 800, color: '#fff', marginBottom: '1rem' }}>
+          <h2 style={{ fontSize: '2.4rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '1rem' }}>
             Ready to Begin Your Dance Journey?
           </h2>
-          <p style={{ color: '#94a3b8', fontSize: '1.05rem', maxWidth: '560px', margin: '0 auto 2rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '1.05rem', maxWidth: '560px', margin: '0 auto 2rem' }}>
             Register your student account today, select your repertoire course, and get immediate enrollment confirmation.
           </p>
           <Link

@@ -85,7 +85,7 @@ export default function AdminEnrollmentsPage() {
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
             Course Enrollments
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
             Review student admissions, approve applications, and track payment receipts
           </p>
         </div>
@@ -94,7 +94,7 @@ export default function AdminEnrollmentsPage() {
       {}
       <div className="glass-panel" style={{ padding: '1rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
         <div style={{ position: 'relative', flex: 1, minWidth: '240px' }}>
-          <Search size={18} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
+          <Search size={18} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#C0C0C0' }} />
           <input
             type="text"
             placeholder="Search enrollment by dancer or course..."
@@ -103,7 +103,7 @@ export default function AdminEnrollmentsPage() {
             style={{
               width: '100%',
               padding: '0.625rem 1rem 0.625rem 2.5rem',
-              background: '#0a0a0f',
+              background: '#000000',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '0.5rem',
               color: 'white',
@@ -118,7 +118,7 @@ export default function AdminEnrollmentsPage() {
           onChange={(e) => setFilterStatus(e.target.value)}
           style={{
             padding: '0.625rem 1rem',
-            background: '#0a0a0f',
+            background: '#000000',
             border: '1px solid rgba(255, 255, 255, 0.1)',
             borderRadius: '0.5rem',
             color: 'white',
@@ -148,12 +148,12 @@ export default function AdminEnrollmentsPage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'rgba(255, 255, 255, 0.02)' }}>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Dancer</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Dance Course</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Enrolled Date</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Payment</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Status</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600, textAlign: 'right' }}>Actions</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dancer</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dance Course</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Enrolled Date</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Payment</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Status</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600, textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -161,13 +161,13 @@ export default function AdminEnrollmentsPage() {
                 <tr key={en._id || idx} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
                   <td style={{ padding: '1rem' }}>
                     <div style={{ fontWeight: 600, color: 'white' }}>{en.student?.name || en.studentName || 'Aarav Patel'}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{en.student?.email || 'student@academy.com'}</div>
+                    <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>{en.student?.email || 'student@academy.com'}</div>
                   </td>
                   <td style={{ padding: '1rem' }}>
-                    <div style={{ color: '#e2e8f0', fontWeight: 500 }}>{en.course?.title || en.courseTitle || 'Hip-Hop Urban Choreography'}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#8b5cf6' }}>{en.course?.category || 'Hip-Hop'}</div>
+                    <div style={{ color: '#D9D9D9', fontWeight: 500 }}>{en.course?.title || en.courseTitle || 'Hip-Hop Urban Choreography'}</div>
+                    <div style={{ fontSize: '0.75rem', color: '#FFFFFF' }}>{en.course?.category || 'Hip-Hop'}</div>
                   </td>
-                  <td style={{ padding: '1rem', color: '#cbd5e1' }}>
+                  <td style={{ padding: '1rem', color: '#D9D9D9' }}>
                     {formatDate(en.createdAt || en.enrollmentDate)}
                   </td>
                   <td style={{ padding: '1rem' }}>
@@ -176,8 +176,8 @@ export default function AdminEnrollmentsPage() {
                       borderRadius: '0.25rem',
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      background: en.paymentStatus === 'paid' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(234, 179, 8, 0.15)',
-                      color: en.paymentStatus === 'paid' ? '#34d399' : '#facc15'
+                      background: en.paymentStatus === 'paid' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.15)',
+                      color: en.paymentStatus === 'paid' ? '#D9D9D9' : '#C0C0C0'
                     }}>
                       {en.paymentStatus?.toUpperCase() || 'PAID'}
                     </span>
@@ -189,15 +189,15 @@ export default function AdminEnrollmentsPage() {
                       fontSize: '0.75rem',
                       fontWeight: 600,
                       background: en.status === 'active'
-                        ? 'rgba(16, 185, 129, 0.15)'
+                        ? 'rgba(255, 255, 255, 0.15)'
                         : en.status === 'cancelled'
-                          ? 'rgba(239, 68, 68, 0.15)'
-                          : 'rgba(234, 179, 8, 0.15)',
+                          ? 'rgba(255, 255, 255, 0.15)'
+                          : 'rgba(255, 255, 255, 0.15)',
                       color: en.status === 'active'
-                        ? '#34d399'
+                        ? '#D9D9D9'
                         : en.status === 'cancelled'
-                          ? '#f87171'
-                          : '#facc15'
+                          ? '#D9D9D9'
+                          : '#C0C0C0'
                     }}>
                       {en.status || 'active'}
                     </span>
@@ -223,7 +223,7 @@ export default function AdminEnrollmentsPage() {
                         </Button>
                       </div>
                     ) : (
-                      <span style={{ color: '#64748b', fontSize: '0.75rem' }}>Processed</span>
+                      <span style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>Processed</span>
                     )}
                   </td>
                 </tr>

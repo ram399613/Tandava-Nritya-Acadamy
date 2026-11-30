@@ -53,7 +53,7 @@ export default function StudentEnrollmentsPage() {
           <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
             My Enrolled Disciplines
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+          <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
             Track active dance curriculums, attendance eligibility, and syllabus milestones
           </p>
         </div>
@@ -89,8 +89,8 @@ export default function StudentEnrollmentsPage() {
                   borderRadius: '0.25rem',
                   fontSize: '0.75rem',
                   fontWeight: 600,
-                  background: 'rgba(139, 92, 246, 0.15)',
-                  color: '#c4b5fd'
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  color: '#D9D9D9'
                 }}>
                   {en.course?.category || en.category || 'Hip-Hop'}
                 </span>
@@ -100,8 +100,8 @@ export default function StudentEnrollmentsPage() {
                     gap: '0.25rem',
                     fontSize: '0.75rem',
                     fontWeight: 600,
-                    color: en.status === 'rejected' || en.status === 'dropped' ? '#fca5a5' : '#34d399',
-                    background: en.status === 'rejected' || en.status === 'dropped' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)',
+                    color: en.status === 'rejected' || en.status === 'dropped' ? '#D9D9D9' : '#D9D9D9',
+                    background: en.status === 'rejected' || en.status === 'dropped' ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.15)',
                     padding: '0.2rem 0.5rem',
                     borderRadius: '9999px',
                     textTransform: 'capitalize',
@@ -114,13 +114,13 @@ export default function StudentEnrollmentsPage() {
                   <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
                     {en.course?.title || en.courseTitle || 'Course'}
                   </h3>
-                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                    Enrolled on {formatDate(en.createdAt || en.enrollmentDate)} • Payment: <strong style={{ color: en.paymentStatus === 'completed' ? '#34d399' : '#fbbf24', textTransform: 'uppercase' }}>{en.paymentStatus || 'pending'}</strong>
+                  <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>
+                    Enrolled on {formatDate(en.createdAt || en.enrollmentDate)} • Payment: <strong style={{ color: en.paymentStatus === 'completed' ? '#D9D9D9' : '#FFFFFF', textTransform: 'uppercase' }}>{en.paymentStatus || 'pending'}</strong>
                   </div>
                 </div>
 
                 <div style={{
-                  background: '#0a0a0f',
+                  background: '#000000',
                   padding: '0.875rem',
                   borderRadius: '0.5rem',
                   border: '1px solid rgba(255,255,255,0.05)',
@@ -129,12 +129,12 @@ export default function StudentEnrollmentsPage() {
                   gap: '0.5rem',
                   fontSize: '0.8125rem'
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
-                    <MapPin size={14} color="#ec4899" />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9' }}>
+                    <MapPin size={14} color="#C0C0C0" />
                     <span>{en.course?.studioRoom || en.course?.studio || 'Studio 1 (Grand Hall)'}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
-                  <Clock size={14} color="#8b5cf6" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9' }}>
+                  <Clock size={14} color="#FFFFFF" />
                   <span>Mon, Wed, Fri (6:00 PM - 7:30 PM)</span>
                 </div>
               </div>

@@ -48,7 +48,7 @@ export default function InstructorStudentsPage() {
         <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
           My Student Dancers Roster
         </h1>
-        <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+        <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
           Monitor technique progression, rhythm retention, and attendance across your classes
         </p>
       </div>
@@ -56,7 +56,7 @@ export default function InstructorStudentsPage() {
       {}
       <div className="glass-panel" style={{ padding: '1rem' }}>
         <div style={{ position: 'relative' }}>
-          <Search size={18} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
+          <Search size={18} style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', color: '#C0C0C0' }} />
           <input
             type="text"
             placeholder="Search dancer by name or email..."
@@ -65,7 +65,7 @@ export default function InstructorStudentsPage() {
             style={{
               width: '100%',
               padding: '0.625rem 1rem 0.625rem 2.5rem',
-              background: '#0a0a0f',
+              background: '#000000',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '0.5rem',
               color: 'white',
@@ -90,11 +90,11 @@ export default function InstructorStudentsPage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'rgba(255, 255, 255, 0.02)' }}>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Dancer</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Skill Level</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Attendance</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Technique Rating</th>
-                <th style={{ padding: '1rem', color: '#94a3b8', fontWeight: 600 }}>Emergency Contact</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dancer</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Skill Level</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Attendance</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Technique Rating</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Emergency Contact</th>
               </tr>
             </thead>
             <tbody>
@@ -106,7 +106,7 @@ export default function InstructorStudentsPage() {
                         width: '38px',
                         height: '38px',
                         borderRadius: '50%',
-                        background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+                        background: 'linear-gradient(135deg, #FFFFFF, #C0C0C0)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -118,7 +118,7 @@ export default function InstructorStudentsPage() {
                       </div>
                       <div>
                         <div style={{ fontWeight: 600, color: 'white' }}>{s.name}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{s.email}</div>
+                        <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>{s.email}</div>
                       </div>
                     </div>
                   </td>
@@ -128,25 +128,25 @@ export default function InstructorStudentsPage() {
                       borderRadius: '0.25rem',
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      background: 'rgba(139, 92, 246, 0.15)',
-                      color: '#c4b5fd'
+                      background: 'rgba(255, 255, 255, 0.15)',
+                      color: '#D9D9D9'
                     }}>
                       {s.level || 'Intermediate'}
                     </span>
                   </td>
                   <td style={{ padding: '1rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span style={{ fontWeight: 700, color: '#10b981' }}>{s.attendanceRate || 88}%</span>
-                      <span style={{ fontSize: '0.75rem', color: '#64748b' }}>attendance</span>
+                      <span style={{ fontWeight: 700, color: '#FFFFFF' }}>{s.attendanceRate || 88}%</span>
+                      <span style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>attendance</span>
                     </div>
                   </td>
                   <td style={{ padding: '1rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#fbbf24' }}>
-                      <Star size={14} fill="#fbbf24" />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#FFFFFF' }}>
+                      <Star size={14} fill="#FFFFFF" />
                       <span style={{ fontWeight: 600 }}>4.8 / 5.0</span>
                     </div>
                   </td>
-                  <td style={{ padding: '1rem', color: '#94a3b8', fontSize: '0.8125rem' }}>
+                  <td style={{ padding: '1rem', color: '#C0C0C0', fontSize: '0.8125rem' }}>
                     {s.emergencyContact?.name || 'Parent'} ({s.emergencyContact?.phone || '+91 98765 00000'})
                   </td>
                 </tr>

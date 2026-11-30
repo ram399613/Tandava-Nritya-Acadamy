@@ -77,12 +77,12 @@ export default function CourseDetailPage() {
   };
 
   if (loading) return <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Loader text="Loading course curriculum..." /></div>;
-  if (!course) return <div style={{ textAlign: 'center', padding: '5rem', color: 'white' }}>Course not found. <Link href="/courses" style={{ color: '#8b5cf6' }}>Back to catalog</Link></div>;
+  if (!course) return <div style={{ textAlign: 'center', padding: '5rem', color: 'white' }}>Course not found. <Link href="/courses" style={{ color: '#FFFFFF' }}>Back to catalog</Link></div>;
 
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
       {}
-      <Link href="/courses" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#c4b5fd', fontSize: '0.875rem' }}>
+      <Link href="/courses" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9', fontSize: '0.875rem' }}>
         <ArrowLeft size={16} /> Back to Course Catalog
       </Link>
 
@@ -106,9 +106,9 @@ export default function CourseDetailPage() {
               gap: '0.35rem',
               padding: '0.3rem 0.75rem',
               borderRadius: '9999px',
-              background: 'rgba(139, 92, 246, 0.25)',
-              border: '1px solid rgba(139, 92, 246, 0.4)',
-              color: '#c4b5fd',
+              background: 'rgba(255, 255, 255, 0.25)',
+              border: '1px solid rgba(255, 255, 255, 0.4)',
+              color: '#D9D9D9',
               fontSize: '0.8125rem',
               fontWeight: 700
             }}>
@@ -118,7 +118,7 @@ export default function CourseDetailPage() {
               <span>{course.icon || '🩰'}</span>
               <span>{course.category}</span>
             </span>
-            <span style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>
+            <span style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>
               Level: <strong style={{ color: 'white' }}>{course.level}</strong>
             </span>
           </div>
@@ -127,24 +127,24 @@ export default function CourseDetailPage() {
             {course.title}
           </h1>
 
-          <p style={{ color: '#cbd5e1', fontSize: '1.05rem', lineHeight: 1.7 }}>
+          <p style={{ color: '#D9D9D9', fontSize: '1.05rem', lineHeight: 1.7 }}>
             {course.description}
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '0.5rem' }}>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '0.875rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ color: '#94a3b8', fontSize: '0.75rem' }}>Duration</div>
+              <div style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>Duration</div>
               <div style={{ color: 'white', fontWeight: 700, marginTop: '0.25rem' }}>{course.durationWeeks || 12} Weeks Intensive</div>
             </div>
             <div style={{ background: 'rgba(255,255,255,0.03)', padding: '0.875rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ color: '#94a3b8', fontSize: '0.75rem' }}>Studio Location</div>
+              <div style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>Studio Location</div>
               <div style={{ color: 'white', fontWeight: 700, marginTop: '0.25rem' }}>{course.studioRoom || 'Studio 1 (Grand Hall)'}</div>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
             <div>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>TOTAL TUITION</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>TOTAL TUITION</div>
               <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'white' }}>{formatCurrency(course.fee)}</div>
             </div>
             <Button variant="primary" size="lg" icon={Sparkles} onClick={() => setIsEnrollModalOpen(true)}>
@@ -163,7 +163,7 @@ export default function CourseDetailPage() {
           <div style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(to top, rgba(7,7,11,0.85) 0%, transparent 50%)'
+            background: 'linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 50%)'
           }} />
           <div style={{
             position: 'absolute',
@@ -172,12 +172,12 @@ export default function CourseDetailPage() {
             display: 'flex',
             alignItems: 'center',
             gap: '0.5rem',
-            background: 'rgba(14, 12, 24, 0.75)',
+            background: 'rgba(0, 0, 0, 0.75)',
             backdropFilter: 'blur(12px)',
             padding: '0.5rem 0.875rem',
             borderRadius: '9999px',
             border: '1px solid rgba(255,255,255,0.15)',
-            color: '#34d399',
+            color: '#D9D9D9',
             fontSize: '0.8125rem',
             fontWeight: 600
           }}>
@@ -201,11 +201,11 @@ export default function CourseDetailPage() {
                   width: '64px',
                   height: '64px',
                   borderRadius: '50%',
-                  background: 'rgba(16, 185, 129, 0.2)',
+                  background: 'rgba(255, 255, 255, 0.2)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#10b981',
+                  color: '#FFFFFF',
                   marginBottom: '1rem'
                 }}>
                   <Check size={36} />
@@ -213,26 +213,26 @@ export default function CourseDetailPage() {
                 <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'white', marginBottom: '0.375rem' }}>
                   Admission Confirmed!
                 </h3>
-                <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+                <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
                   Welcome to {course.title}. Redirecting you to your dancer schedule...
                 </p>
               </div>
             ) : (
               <>
-                <p style={{ color: '#cbd5e1', fontSize: '0.875rem', lineHeight: 1.6 }}>
+                <p style={{ color: '#D9D9D9', fontSize: '0.875rem', lineHeight: 1.6 }}>
                   You are about to reserve your studio barre position for <strong>{course.title}</strong> under the <strong>{course.category}</strong> conservatory.
                 </p>
 
-                <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.8125rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1' }}>
+                <div style={{ background: '#000000', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.8125rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9' }}>
                     <span>Tuition Fee:</span>
                     <strong style={{ color: 'white' }}>{formatCurrency(course.fee)}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9' }}>
                     <span>Studio Room:</span>
                     <span style={{ color: 'white' }}>{course.studioRoom || 'Studio 1 (Grand Hall)'}</span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9' }}>
                     <span>Weekly Days:</span>
                     <span style={{ color: 'white' }}>{course.scheduleDays?.join(', ') || 'Mon, Wed, Fri'}</span>
                   </div>

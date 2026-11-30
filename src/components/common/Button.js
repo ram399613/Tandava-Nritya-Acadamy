@@ -12,29 +12,29 @@ export default function Button({
   ...props
 }) {
   let variantStyle = {
-    background: 'linear-gradient(135deg, #8b5cf6 0%, #d946ef 50%, #ec4899 100%)',
-    color: '#ffffff',
-    border: 'none',
-    boxShadow: '0 4px 15px rgba(139, 92, 246, 0.35)',
+    background: '#FFFFFF',
+    color: '#000000',
+    border: '1px solid #FFFFFF',
+    boxShadow: '0 4px 15px rgba(255, 255, 255, 0.15)',
   };
 
   if (variant === 'secondary') {
     variantStyle = {
-      background: 'rgba(255, 255, 255, 0.06)',
-      color: '#e2e8f0',
-      border: '1px solid rgba(255, 255, 255, 0.12)',
+      background: '#1A1A1A',
+      color: '#FFFFFF',
+      border: '1px solid #C0C0C0',
     };
   } else if (variant === 'outline') {
     variantStyle = {
-      background: 'transparent',
-      color: '#c4b5fd',
-      border: '1px solid rgba(139, 92, 246, 0.4)',
+      background: '#000000',
+      color: '#FFFFFF',
+      border: '1px solid #FFFFFF',
     };
   } else if (variant === 'danger') {
     variantStyle = {
-      background: 'rgba(239, 68, 68, 0.15)',
-      color: '#f87171',
-      border: '1px solid rgba(239, 68, 68, 0.3)',
+      background: '#1A1A1A',
+      color: '#FFFFFF',
+      border: '1px solid #D9D9D9',
     };
   }
 
@@ -85,8 +85,8 @@ export default function Button({
             display: 'inline-block',
             width: '14px',
             height: '14px',
-            border: '2px solid rgba(255,255,255,0.3)',
-            borderTopColor: '#fff',
+            border: '2px solid rgba(192,192,192,0.4)',
+            borderTopColor: variant === 'primary' ? '#000000' : '#FFFFFF',
             borderRadius: '50%',
             animation: 'spin 0.7s linear infinite'
           }} />

@@ -100,7 +100,7 @@ export default function StudentCoursesPage() {
         <h1 className="nextjs-heading" style={{ fontSize: '2.1rem', marginBottom: '0.25rem' }}>
           Explore Academy Dance Disciplines
         </h1>
-        <p style={{ color: '#cbd5e1', fontSize: '0.875rem' }}>
+        <p style={{ color: '#D9D9D9', fontSize: '0.875rem' }}>
           Choose your choreography track, reserve your studio barre position, and begin training
         </p>
       </div>
@@ -165,16 +165,16 @@ export default function StudentCoursesPage() {
                     className="course-card-img"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(14,12,24,0.95) 0%, transparent 60%)' }} />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, transparent 60%)' }} />
                   <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', display: 'flex', gap: '0.5rem' }}>
                     <span style={{
                       padding: '0.25rem 0.6rem',
                       borderRadius: '6px',
                       fontSize: '0.75rem',
                       fontWeight: 700,
-                      background: 'rgba(14,12,24,0.85)',
+                      background: 'rgba(0, 0, 0, 0.85)',
                       backdropFilter: 'blur(10px)',
-                      color: '#fff',
+                      color: '#FFFFFF',
                       border: '1px solid rgba(255,255,255,0.15)',
                       display: 'flex',
                       alignItems: 'center',
@@ -190,13 +190,13 @@ export default function StudentCoursesPage() {
                   <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem' }}>
                     <span style={{
                       fontSize: '0.75rem',
-                      color: '#c4b5fd',
-                      background: 'rgba(139,92,246,0.35)',
+                      color: '#D9D9D9',
+                      background: 'rgba(255, 255, 255, 0.35)',
                       backdropFilter: 'blur(10px)',
                       padding: '0.25rem 0.6rem',
                       borderRadius: '6px',
                       fontWeight: 600,
-                      border: '1px solid rgba(139,92,246,0.45)',
+                      border: '1px solid rgba(255, 255, 255, 0.45)',
                     }}>
                       {c.level || 'All Levels'}
                     </span>
@@ -206,21 +206,21 @@ export default function StudentCoursesPage() {
                 <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.875rem', flex: 1 }}>
                   <div>
                     <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white', marginBottom: '0.375rem' }}>{c.title}</h3>
-                    <p style={{ color: '#94a3b8', fontSize: '0.8125rem', lineHeight: 1.5, height: '40px', overflow: 'hidden' }}>
+                    <p style={{ color: '#C0C0C0', fontSize: '0.8125rem', lineHeight: 1.5, height: '40px', overflow: 'hidden' }}>
                       {c.description || 'Master performance choreography, footwork drills, and body isolations with top faculty.'}
                     </p>
                   </div>
 
-                  <div style={{ background: '#0a0a0f', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)', fontSize: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1' }}>
+                  <div style={{ background: '#000000', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)', fontSize: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9' }}>
                       <span>Studio:</span>
                       <strong style={{ color: 'white' }}>{c.studioRoom || 'Studio 1'}</strong>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9' }}>
                       <span>Schedule:</span>
                       <span>{c.scheduleTime || '6:00 PM - 7:30 PM'}</span>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: seatsLeft <= 3 ? '#ef4444' : '#10b981', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', color: seatsLeft <= 3 ? '#D9D9D9' : '#FFFFFF', fontWeight: 600 }}>
                       <span>Availability:</span>
                       <span>{seatsLeft} seats remaining</span>
                     </div>
@@ -228,7 +228,7 @@ export default function StudentCoursesPage() {
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: '0.5rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
                     <div>
-                      <div style={{ fontSize: '0.6875rem', color: '#64748b' }}>TUITION</div>
+                      <div style={{ fontSize: '0.6875rem', color: '#C0C0C0' }}>TUITION</div>
                       <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'white' }}>{formatCurrency(c.fee)}</div>
                     </div>
                     <Button
@@ -261,11 +261,11 @@ export default function StudentCoursesPage() {
                   width: '60px',
                   height: '60px',
                   borderRadius: '50%',
-                  background: 'rgba(16, 185, 129, 0.2)',
+                  background: 'rgba(255, 255, 255, 0.2)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#10b981',
+                  color: '#FFFFFF',
                   marginBottom: '1rem'
                 }}>
                   <Check size={32} />
@@ -273,26 +273,26 @@ export default function StudentCoursesPage() {
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'white', marginBottom: '0.5rem' }}>
                   Enrollment Confirmed!
                 </h3>
-                <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+                <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
                   You have successfully enrolled into {selectedCourse.title}. Welcome to the studio!
                 </p>
               </div>
             ) : (
               <>
-                <p style={{ color: '#cbd5e1', fontSize: '0.875rem', lineHeight: 1.6 }}>
+                <p style={{ color: '#D9D9D9', fontSize: '0.875rem', lineHeight: 1.6 }}>
                   You are confirming enrollment for <strong>{selectedCourse.title}</strong> under the <strong>{selectedCourse.category}</strong> department.
                 </p>
 
-                <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.8125rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1' }}>
+                <div style={{ background: '#000000', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.8125rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9' }}>
                     <span>Tuition Fee:</span>
                     <strong style={{ color: 'white' }}>{formatCurrency(selectedCourse.fee)}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9' }}>
                     <span>Studio Location:</span>
                     <span style={{ color: 'white' }}>{selectedCourse.studioRoom || 'Studio 1'}</span>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9' }}>
                     <span>Class Timing:</span>
                     <span style={{ color: 'white' }}>{selectedCourse.scheduleTime || '6:00 PM - 7:30 PM'}</span>
                   </div>

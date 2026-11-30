@@ -66,10 +66,10 @@ export default function AdminSettingsPage() {
   const [razorpaySaved, setRazorpaySaved] = useState(false);
 
   const [settings, setSettings] = useState({
-    academyName: 'Tandava Nritya Academy & Conservatory',
-    contactEmail: 'contact@tandavanritya.academy',
+    academyName: 'Dance Academy & Conservatory',
+    contactEmail: 'contact@danceacademy.com',
     contactPhone: '+91 91777-0999',
-    address: 'Tandava Nritya Conservatory Campus, Phagwara, Punjab, India',
+    address: 'Dance Academy Campus, Phagwara, Punjab, India',
     gstin: '27AABCT1234D1Z5',
     currency: 'INR (₹)',
     gatewayMode: 'test',
@@ -171,11 +171,11 @@ export default function AdminSettingsPage() {
   };
 
   const themes = [
-    { id: 'violet', name: 'Royal Violet', primary: '#8b5cf6', gradient: 'linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%)', glow: 'rgba(139, 92, 246, 0.45)' },
-    { id: 'solar', name: 'Solar Flame', primary: '#f59e0b', gradient: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)', glow: 'rgba(245, 158, 11, 0.45)' },
-    { id: 'cyan', name: 'Electric Cyan', primary: '#06b6d4', gradient: 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)', glow: 'rgba(6, 182, 212, 0.45)' },
-    { id: 'rose', name: 'Ballet Quartz', primary: '#ec4899', gradient: 'linear-gradient(135deg, #ec4899 0%, #f43f5e 100%)', glow: 'rgba(236, 72, 153, 0.45)' },
-    { id: 'emerald', name: 'Stage Emerald', primary: '#10b981', gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', glow: 'rgba(16, 185, 129, 0.45)' },
+    { id: 'violet', name: 'Royal Violet', primary: '#FFFFFF', gradient: 'linear-gradient(135deg, #FFFFFF 0%, #D9D9D9 100%)', glow: 'rgba(255, 255, 255, 0.45)' },
+    { id: 'solar', name: 'Solar Flame', primary: '#FFFFFF', gradient: 'linear-gradient(135deg, #FFFFFF 0%, #D9D9D9 100%)', glow: 'rgba(255, 255, 255, 0.45)' },
+    { id: 'cyan', name: 'Electric Cyan', primary: '#C0C0C0', gradient: 'linear-gradient(135deg, #C0C0C0 0%, #C0C0C0 100%)', glow: 'rgba(255, 255, 255, 0.45)' },
+    { id: 'rose', name: 'Ballet Quartz', primary: '#C0C0C0', gradient: 'linear-gradient(135deg, #C0C0C0 0%, #C0C0C0 100%)', glow: 'rgba(255, 255, 255, 0.45)' },
+    { id: 'emerald', name: 'Stage Emerald', primary: '#FFFFFF', gradient: 'linear-gradient(135deg, #FFFFFF 0%, #C0C0C0 100%)', glow: 'rgba(255, 255, 255, 0.45)' },
   ];
 
   const applyTheme = (themeId) => {
@@ -200,7 +200,7 @@ export default function AdminSettingsPage() {
     }
     if (typeof document !== 'undefined') {
       const alpha = (val / 100).toFixed(2);
-      document.documentElement.style.setProperty('--glass-bg', `rgba(14, 12, 24, ${alpha})`);
+      document.documentElement.style.setProperty('--glass-bg', `rgba(0, 0, 0, ${alpha})`);
     }
   };
 
@@ -299,7 +299,7 @@ export default function AdminSettingsPage() {
     const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupData, null, 2));
     const downloadAnchor = document.createElement('a');
     downloadAnchor.setAttribute('href', dataStr);
-    downloadAnchor.setAttribute('download', `tandava-academy-backup-${Date.now()}.json`);
+    downloadAnchor.setAttribute('download', `dance-academy-backup-${Date.now()}.json`);
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
@@ -315,7 +315,7 @@ export default function AdminSettingsPage() {
         <h1 className="nextjs-heading" style={{ fontSize: '2.1rem', marginBottom: '0.25rem' }}>
           Academy Settings & Production Control
         </h1>
-        <p style={{ color: '#cbd5e1', fontSize: '0.875rem' }}>
+        <p style={{ color: '#D9D9D9', fontSize: '0.875rem' }}>
           Configure live MongoDB Atlas database, real Razorpay credentials, studio atmosphere, and push alerts
         </p>
       </div>
@@ -326,12 +326,12 @@ export default function AdminSettingsPage() {
           alignItems: 'center',
           gap: '0.5rem',
           padding: '0.875rem 1.25rem',
-          background: 'rgba(16, 185, 129, 0.2)',
-          border: '1px solid rgba(16, 185, 129, 0.4)',
+          background: 'rgba(255, 255, 255, 0.2)',
+          border: '1px solid rgba(255, 255, 255, 0.4)',
           borderRadius: '0.75rem',
-          color: '#34d399',
+          color: '#D9D9D9',
           fontSize: '0.875rem',
-          boxShadow: '0 0 20px rgba(16, 185, 129, 0.25)'
+          boxShadow: '0 0 20px rgba(255, 255, 255, 0.25)'
         }}>
           <CheckCircle size={18} />
           <span>Academy settings and configuration saved successfully!</span>
@@ -339,13 +339,13 @@ export default function AdminSettingsPage() {
       )}
 
       {}
-      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #10b981' }}>
+      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #FFFFFF' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Database size={22} color="#10b981" />
+            <Database size={22} color="#FFFFFF" />
             <div>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'white' }}>MongoDB Atlas Database Setup</h2>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Mongoose ODM with Schemas, Indexes & ObjectId References</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Mongoose ODM with Schemas, Indexes & ObjectId References</div>
             </div>
           </div>
 
@@ -354,25 +354,25 @@ export default function AdminSettingsPage() {
               width: '10px',
               height: '10px',
               borderRadius: '50%',
-              background: dbStatus.connected ? '#10b981' : '#f59e0b',
-              boxShadow: dbStatus.connected ? '0 0 12px #10b981' : '0 0 12px #f59e0b',
+              background: dbStatus.connected ? '#FFFFFF' : '#FFFFFF',
+              boxShadow: dbStatus.connected ? '0 0 12px #FFFFFF' : '0 0 12px #FFFFFF',
             }} />
-            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: dbStatus.connected ? '#34d399' : '#facc15' }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: dbStatus.connected ? '#D9D9D9' : '#C0C0C0' }}>
               {dbStatus.connected ? 'Connected (Atlas Live)' : 'Demo / Standby'}
             </span>
           </div>
         </div>
 
         {}
-        <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+        <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Connection Status:</div>
+            <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Connection Status:</div>
             <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'white' }}>{dbStatus.statusText}</div>
           </div>
           {dbStatus.connected && (
             <div>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Active Collections:</div>
-              <div style={{ fontSize: '0.8rem', color: '#c4b5fd', fontWeight: 600 }}>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Active Collections:</div>
+              <div style={{ fontSize: '0.8rem', color: '#D9D9D9', fontWeight: 600 }}>
                 {dbStatus.collections.length > 0 ? dbStatus.collections.join(', ') : 'users, courses, students, payments, classsessions'}
               </div>
             </div>
@@ -385,7 +385,7 @@ export default function AdminSettingsPage() {
         {}
         <form onSubmit={handleConnectMongo} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', color: '#cbd5e1', fontWeight: 600, marginBottom: '0.4rem' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', color: '#D9D9D9', fontWeight: 600, marginBottom: '0.4rem' }}>
               Connect MongoDB Atlas Connection String
             </label>
             <div style={{ display: 'flex', gap: '0.75rem' }}>
@@ -397,7 +397,7 @@ export default function AdminSettingsPage() {
                 style={{
                   flex: 1,
                   padding: '0.65rem 1rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255, 255, 255, 0.12)',
                   borderRadius: '0.5rem',
                   color: 'white',
@@ -409,18 +409,18 @@ export default function AdminSettingsPage() {
                 Connect & Seed Atlas
               </Button>
             </div>
-            <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.35rem' }}>
+            <div style={{ fontSize: '0.72rem', color: '#C0C0C0', marginTop: '0.35rem' }}>
               💡 Enter your free MongoDB Atlas URI to activate permanent database persistence across reboots.
             </div>
           </div>
 
           {dbFeedback.success && (
-            <div style={{ padding: '0.75rem', background: 'rgba(16, 185, 129, 0.15)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '8px', color: '#34d399', fontSize: '0.82rem' }}>
+            <div style={{ padding: '0.75rem', background: 'rgba(255, 255, 255, 0.15)', border: '1px solid rgba(255, 255, 255, 0.3)', borderRadius: '8px', color: '#D9D9D9', fontSize: '0.82rem' }}>
               ✓ {dbFeedback.success}
             </div>
           )}
           {dbFeedback.error && (
-            <div style={{ padding: '0.75rem', background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', color: '#f87171', fontSize: '0.82rem' }}>
+            <div style={{ padding: '0.75rem', background: 'rgba(255, 255, 255, 0.15)', border: '1px solid rgba(255, 255, 255, 0.3)', borderRadius: '8px', color: '#D9D9D9', fontSize: '0.82rem' }}>
               ⚠ {dbFeedback.error}
             </div>
           )}
@@ -428,27 +428,27 @@ export default function AdminSettingsPage() {
       </div>
 
       {}
-      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #8b5cf6' }}>
+      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #FFFFFF' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Key size={22} color="#8b5cf6" />
+            <Key size={22} color="#FFFFFF" />
             <div>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'white' }}>Live Payment Gateway (Razorpay UPI / Cards)</h2>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Real-time cryptographic HMAC SHA-256 signature verification & Socket.IO updates</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Real-time cryptographic HMAC SHA-256 signature verification & Socket.IO updates</div>
             </div>
           </div>
-          <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.6rem', borderRadius: '6px', background: 'rgba(139, 92, 246, 0.2)', color: '#c4b5fd', fontWeight: 700 }}>
+          <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.6rem', borderRadius: '6px', background: 'rgba(255, 255, 255, 0.2)', color: '#D9D9D9', fontWeight: 700 }}>
             Active: UPI • Cards • NetBanking
           </span>
         </div>
 
-        <p style={{ color: '#94a3b8', fontSize: '0.8125rem' }}>
+        <p style={{ color: '#C0C0C0', fontSize: '0.8125rem' }}>
           When students click <strong>Pay Now</strong>, DanceFlow creates verified Razorpay orders with cryptographic signature validation. Every payment instantly updates the student invoice to PAID and broadcasts live to the Admin ledger without page reload.
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#cbd5e1', marginBottom: '0.35rem', fontWeight: 600 }}>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#D9D9D9', marginBottom: '0.35rem', fontWeight: 600 }}>
               Razorpay Key ID
             </label>
             <input
@@ -459,7 +459,7 @@ export default function AdminSettingsPage() {
               style={{
                 width: '100%',
                 padding: '0.65rem 0.85rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 borderRadius: '0.5rem',
                 color: 'white',
@@ -470,7 +470,7 @@ export default function AdminSettingsPage() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#cbd5e1', marginBottom: '0.35rem', fontWeight: 600 }}>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#D9D9D9', marginBottom: '0.35rem', fontWeight: 600 }}>
               Razorpay Key Secret
             </label>
             <input
@@ -481,7 +481,7 @@ export default function AdminSettingsPage() {
               style={{
                 width: '100%',
                 padding: '0.65rem 0.85rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 borderRadius: '0.5rem',
                 color: 'white',
@@ -492,10 +492,10 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#0a0a0f', padding: '0.85rem 1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-          <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#000000', padding: '0.85rem 1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+          <div style={{ fontSize: '0.8rem', color: '#C0C0C0' }}>
             <span>Webhook Destination: </span>
-            <code style={{ color: '#c4b5fd' }}>/api/payments/razorpay/verify</code>
+            <code style={{ color: '#D9D9D9' }}>/api/payments/razorpay/verify</code>
           </div>
           <Button
             variant="primary"
@@ -514,13 +514,13 @@ export default function AdminSettingsPage() {
       <div className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.75rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Palette size={20} color="#8b5cf6" />
+            <Palette size={20} color="#FFFFFF" />
             <h2 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white' }}>Studio Atmosphere & Lighting Theme</h2>
           </div>
-          <span style={{ fontSize: '0.75rem', color: '#a78bfa', fontWeight: 600 }}>Live CSS Variable Engine</span>
+          <span style={{ fontSize: '0.75rem', color: '#D9D9D9', fontWeight: 600 }}>Live CSS Variable Engine</span>
         </div>
 
-        <p style={{ color: '#94a3b8', fontSize: '0.8125rem' }}>
+        <p style={{ color: '#C0C0C0', fontSize: '0.8125rem' }}>
           Choose your dance academy glow palette. Changes update buttons, neon badges, and accents across the entire app instantly.
         </p>
 
@@ -531,7 +531,7 @@ export default function AdminSettingsPage() {
               type="button"
               onClick={() => applyTheme(t.id)}
               style={{
-                background: activeTheme === t.id ? 'rgba(255, 255, 255, 0.12)' : 'rgba(10, 10, 15, 0.6)',
+                background: activeTheme === t.id ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.6)',
                 border: activeTheme === t.id ? `2px solid ${t.primary}` : '1px solid rgba(255, 255, 255, 0.08)',
                 boxShadow: activeTheme === t.id ? `0 0 16px ${t.glow}` : 'none',
                 borderRadius: '12px',
@@ -559,11 +559,11 @@ export default function AdminSettingsPage() {
         </div>
 
         {}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginTop: '0.5rem', background: '#0a0a0f', padding: '1.25rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.06)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginTop: '0.5rem', background: '#000000', padding: '1.25rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.06)' }}>
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', color: '#cbd5e1', marginBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', color: '#D9D9D9', marginBottom: '0.5rem' }}>
               <span>Glass Backdrop Opacity (Nataraja Visibility)</span>
-              <strong style={{ color: '#fbbf24' }}>{glassOpacity}%</strong>
+              <strong style={{ color: '#FFFFFF' }}>{glassOpacity}%</strong>
             </div>
             <input
               type="range"
@@ -571,15 +571,15 @@ export default function AdminSettingsPage() {
               max="80"
               value={glassOpacity}
               onChange={(e) => handleOpacityChange(Number(e.target.value))}
-              style={{ width: '100%', accentColor: '#f59e0b', cursor: 'pointer' }}
+              style={{ width: '100%', accentColor: '#FFFFFF', cursor: 'pointer' }}
             />
-            <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.35rem' }}>Lower opacity reveals the golden Nataraja cosmic dancer in ring of fire.</div>
+            <div style={{ fontSize: '0.72rem', color: '#C0C0C0', marginTop: '0.35rem' }}>Lower opacity reveals the golden Nataraja cosmic dancer in ring of fire.</div>
           </div>
 
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', color: '#cbd5e1', marginBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', color: '#D9D9D9', marginBottom: '0.5rem' }}>
               <span>Backdrop Glass Blur</span>
-              <strong style={{ color: '#c4b5fd' }}>{blurAmount}px</strong>
+              <strong style={{ color: '#D9D9D9' }}>{blurAmount}px</strong>
             </div>
             <input
               type="range"
@@ -587,29 +587,29 @@ export default function AdminSettingsPage() {
               max="45"
               value={blurAmount}
               onChange={(e) => handleBlurChange(Number(e.target.value))}
-              style={{ width: '100%', accentColor: '#8b5cf6', cursor: 'pointer' }}
+              style={{ width: '100%', accentColor: '#FFFFFF', cursor: 'pointer' }}
             />
-            <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '0.35rem' }}>Adjust frosted glass diffusion across panels and tables.</div>
+            <div style={{ fontSize: '0.72rem', color: '#C0C0C0', marginTop: '0.35rem' }}>Adjust frosted glass diffusion across panels and tables.</div>
           </div>
         </div>
       </div>
 
       {}
-      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #f59e0b' }}>
+      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #FFFFFF' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Sliders size={22} color="#f59e0b" />
+            <Sliders size={22} color="#FFFFFF" />
             <div>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'white' }}>Advanced Conservatory Operations & GST Matrix</h2>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Double-booking buffers, automated tax rates, and attendance thresholds</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Double-booking buffers, automated tax rates, and attendance thresholds</div>
             </div>
           </div>
           <span className="nataraja-ring-badge">🔥 Cosmic Engine Active</span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Studio GST / Tax Surcharge</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Studio GST / Tax Surcharge</label>
             <select
               defaultValue="18"
               className="search-filter-select"
@@ -622,8 +622,8 @@ export default function AdminSettingsPage() {
             </select>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Double-Booking Studio Buffer</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Double-Booking Studio Buffer</label>
             <select
               defaultValue="15"
               className="search-filter-select"
@@ -635,8 +635,8 @@ export default function AdminSettingsPage() {
             </select>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Attendance Deficiency Warning</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Attendance Deficiency Warning</label>
             <select
               defaultValue="75"
               className="search-filter-select"
@@ -651,13 +651,13 @@ export default function AdminSettingsPage() {
       </div>
 
       {}
-      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #a855f7' }}>
+      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #FFFFFF' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Building size={22} color="#c084fc" />
+            <Building size={22} color="#D9D9D9" />
             <div>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'white' }}>Studio Rooms & Repertoire Floor Management</h2>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Live occupancy, HVAC climate control, audio sync, and flooring safety</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Live occupancy, HVAC climate control, audio sync, and flooring safety</div>
             </div>
           </div>
           <span className="nataraja-ring-badge">5 Active Studios (Phagwara)</span>
@@ -667,20 +667,20 @@ export default function AdminSettingsPage() {
           {studios.map(s => {
             const pct = Math.round((s.occupied / s.capacity) * 100);
             return (
-              <div key={s.id} style={{ background: '#0a0a0f', padding: '1.15rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div key={s.id} style={{ background: '#000000', padding: '1.15rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div>
-                    <div style={{ fontWeight: 700, color: '#fff', fontSize: '0.92rem' }}>{s.name}</div>
-                    <div style={{ fontSize: '0.72rem', color: '#a78bfa' }}>{s.floor}</div>
+                    <div style={{ fontWeight: 700, color: '#FFFFFF', fontSize: '0.92rem' }}>{s.name}</div>
+                    <div style={{ fontSize: '0.72rem', color: '#D9D9D9' }}>{s.floor}</div>
                   </div>
-                  <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '6px', background: pct > 80 ? 'rgba(239,68,68,0.2)' : 'rgba(16,185,129,0.2)', color: pct > 80 ? '#f87171' : '#34d399', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '6px', background: pct > 80 ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.2)', color: pct > 80 ? '#D9D9D9' : '#D9D9D9', fontWeight: 700 }}>
                     {s.occupied} / {s.capacity} Dancers
                   </span>
                 </div>
 
                 {}
                 <div style={{ width: '100%', height: '6px', background: 'rgba(255,255,255,0.08)', borderRadius: '9999px', overflow: 'hidden' }}>
-                  <div style={{ width: `${pct}%`, height: '100%', background: pct > 80 ? 'linear-gradient(90deg, #f59e0b, #ef4444)' : 'linear-gradient(90deg, #8b5cf6, #ec4899)', borderRadius: '9999px' }} />
+                  <div style={{ width: `${pct}%`, height: '100%', background: pct > 80 ? 'linear-gradient(90deg, #FFFFFF, #D9D9D9)' : 'linear-gradient(90deg, #FFFFFF, #C0C0C0)', borderRadius: '9999px' }} />
                 </div>
 
                 {}
@@ -695,9 +695,9 @@ export default function AdminSettingsPage() {
                       fontSize: '0.74rem',
                       fontWeight: 600,
                       cursor: 'pointer',
-                      border: s.ac ? '1px solid rgba(59, 130, 246, 0.5)' : '1px solid rgba(255,255,255,0.08)',
-                      background: s.ac ? 'rgba(59, 130, 246, 0.2)' : 'rgba(255,255,255,0.03)',
-                      color: s.ac ? '#60a5fa' : '#64748b',
+                      border: s.ac ? '1px solid rgba(255, 255, 255, 0.5)' : '1px solid rgba(255,255,255,0.08)',
+                      background: s.ac ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255,255,255,0.03)',
+                      color: s.ac ? '#D9D9D9' : '#C0C0C0',
                     }}
                   >
                     ❄️ AC {s.ac ? 'ON' : 'OFF'}
@@ -712,9 +712,9 @@ export default function AdminSettingsPage() {
                       fontSize: '0.74rem',
                       fontWeight: 600,
                       cursor: 'pointer',
-                      border: s.audio ? '1px solid rgba(245, 158, 11, 0.5)' : '1px solid rgba(255,255,255,0.08)',
-                      background: s.audio ? 'rgba(245, 158, 11, 0.2)' : 'rgba(255,255,255,0.03)',
-                      color: s.audio ? '#fbbf24' : '#64748b',
+                      border: s.audio ? '1px solid rgba(255, 255, 255, 0.5)' : '1px solid rgba(255,255,255,0.08)',
+                      background: s.audio ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255,255,255,0.03)',
+                      color: s.audio ? '#FFFFFF' : '#C0C0C0',
                     }}
                   >
                     🔊 Hi-Fi {s.audio ? 'ACTIVE' : 'MUTED'}
@@ -727,25 +727,25 @@ export default function AdminSettingsPage() {
       </div>
 
       {}
-      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #ef4444' }}>
+      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #D9D9D9' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Shield size={22} color="#f87171" />
+            <Shield size={22} color="#D9D9D9" />
             <div>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'white' }}>Security, Session & Access Control Matrix</h2>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Two-factor authentication, inactivity timers, and role permission policies</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Two-factor authentication, inactivity timers, and role permission policies</div>
             </div>
           </div>
-          <span style={{ fontSize: '0.78rem', color: '#34d399', fontWeight: 700, background: 'rgba(16,185,129,0.15)', padding: '0.25rem 0.65rem', borderRadius: '9999px', border: '1px solid rgba(16,185,129,0.3)' }}>
+          <span style={{ fontSize: '0.78rem', color: '#D9D9D9', fontWeight: 700, background: 'rgba(255, 255, 255, 0.15)', padding: '0.25rem 0.65rem', borderRadius: '9999px', border: '1px solid rgba(255, 255, 255, 0.3)' }}>
             🛡️ SSL Encrypted
           </span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <div style={{ fontWeight: 600, color: '#fff', fontSize: '0.88rem' }}>Faculty 2-Factor Auth (2FA)</div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Require OTP verification on sign-in</div>
+              <div style={{ fontWeight: 600, color: '#FFFFFF', fontSize: '0.88rem' }}>Faculty 2-Factor Auth (2FA)</div>
+              <div style={{ fontSize: '0.72rem', color: '#C0C0C0' }}>Require OTP verification on sign-in</div>
             </div>
             <button
               type="button"
@@ -756,8 +756,8 @@ export default function AdminSettingsPage() {
                 fontSize: '0.78rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                background: security.twoFactorAuth ? '#10b981' : '#334155',
-                color: '#fff',
+                background: security.twoFactorAuth ? '#FFFFFF' : '#1A1A1A',
+                color: '#FFFFFF',
                 border: 'none'
               }}
             >
@@ -765,10 +765,10 @@ export default function AdminSettingsPage() {
             </button>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <div style={{ fontWeight: 600, color: '#fff', fontSize: '0.88rem' }}>Student Self-Reschedule</div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Allow changing class 4h in advance</div>
+              <div style={{ fontWeight: 600, color: '#FFFFFF', fontSize: '0.88rem' }}>Student Self-Reschedule</div>
+              <div style={{ fontSize: '0.72rem', color: '#C0C0C0' }}>Allow changing class 4h in advance</div>
             </div>
             <button
               type="button"
@@ -779,8 +779,8 @@ export default function AdminSettingsPage() {
                 fontSize: '0.78rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                background: security.allowStudentReschedule ? '#8b5cf6' : '#334155',
-                color: '#fff',
+                background: security.allowStudentReschedule ? '#FFFFFF' : '#1A1A1A',
+                color: '#FFFFFF',
                 border: 'none'
               }}
             >
@@ -788,10 +788,10 @@ export default function AdminSettingsPage() {
             </button>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <div style={{ fontWeight: 600, color: '#fff', fontSize: '0.88rem' }}>Super-Admin Refunds Only</div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Restrict financial clawbacks</div>
+              <div style={{ fontWeight: 600, color: '#FFFFFF', fontSize: '0.88rem' }}>Super-Admin Refunds Only</div>
+              <div style={{ fontSize: '0.72rem', color: '#C0C0C0' }}>Restrict financial clawbacks</div>
             </div>
             <button
               type="button"
@@ -802,8 +802,8 @@ export default function AdminSettingsPage() {
                 fontSize: '0.78rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                background: security.restrictRefunds ? '#f59e0b' : '#334155',
-                color: '#fff',
+                background: security.restrictRefunds ? '#FFFFFF' : '#1A1A1A',
+                color: '#FFFFFF',
                 border: 'none'
               }}
             >
@@ -811,10 +811,10 @@ export default function AdminSettingsPage() {
             </button>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <div style={{ fontWeight: 600, color: '#fff', fontSize: '0.88rem' }}>Auto WhatsApp Receipts</div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Trigger GST invoice on settlement</div>
+              <div style={{ fontWeight: 600, color: '#FFFFFF', fontSize: '0.88rem' }}>Auto WhatsApp Receipts</div>
+              <div style={{ fontSize: '0.72rem', color: '#C0C0C0' }}>Trigger GST invoice on settlement</div>
             </div>
             <button
               type="button"
@@ -825,8 +825,8 @@ export default function AdminSettingsPage() {
                 fontSize: '0.78rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                background: security.autoWhatsAppReceipts ? '#10b981' : '#334155',
-                color: '#fff',
+                background: security.autoWhatsAppReceipts ? '#FFFFFF' : '#1A1A1A',
+                color: '#FFFFFF',
                 border: 'none'
               }}
             >
@@ -837,41 +837,41 @@ export default function AdminSettingsPage() {
       </div>
 
       {}
-      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #3b82f6' }}>
+      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #C0C0C0' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Activity size={22} color="#60a5fa" />
+            <Activity size={22} color="#D9D9D9" />
             <div>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'white' }}>System Health & Socket.IO Telemetry</h2>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Real-time cluster telemetry, WebSocket pings, and thread performance</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Real-time cluster telemetry, WebSocket pings, and thread performance</div>
             </div>
           </div>
-          <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Port 3000 | Phagwara Node</span>
+          <span style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Port 3000 | Phagwara Node</span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>PLATFORM UPTIME</div>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#34d399', marginTop: '0.2rem' }}>{systemHealth.uptime}</div>
-            <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Zero downtime deployment</div>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <div style={{ fontSize: '0.72rem', color: '#C0C0C0' }}>PLATFORM UPTIME</div>
+            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#D9D9D9', marginTop: '0.2rem' }}>{systemHealth.uptime}</div>
+            <div style={{ fontSize: '0.7rem', color: '#C0C0C0' }}>Zero downtime deployment</div>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>SOCKET.IO LATENCY</div>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#60a5fa', marginTop: '0.2rem' }}>{systemHealth.latency}</div>
-            <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Instant broadcast engine</div>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <div style={{ fontSize: '0.72rem', color: '#C0C0C0' }}>SOCKET.IO LATENCY</div>
+            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#D9D9D9', marginTop: '0.2rem' }}>{systemHealth.latency}</div>
+            <div style={{ fontSize: '0.7rem', color: '#C0C0C0' }}>Instant broadcast engine</div>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>ACTIVE DANCERS ONLINE</div>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#fbbf24', marginTop: '0.2rem' }}>{systemHealth.connectedDancers}</div>
-            <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Concurrent WebSocket clients</div>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <div style={{ fontSize: '0.72rem', color: '#C0C0C0' }}>ACTIVE DANCERS ONLINE</div>
+            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#FFFFFF', marginTop: '0.2rem' }}>{systemHealth.connectedDancers}</div>
+            <div style={{ fontSize: '0.7rem', color: '#C0C0C0' }}>Concurrent WebSocket clients</div>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>LIVE STUDIO SESSIONS</div>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#c084fc', marginTop: '0.2rem' }}>{systemHealth.activeSessions}</div>
-            <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Running concurrently</div>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <div style={{ fontSize: '0.72rem', color: '#C0C0C0' }}>LIVE STUDIO SESSIONS</div>
+            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#D9D9D9', marginTop: '0.2rem' }}>{systemHealth.activeSessions}</div>
+            <div style={{ fontSize: '0.7rem', color: '#C0C0C0' }}>Running concurrently</div>
           </div>
         </div>
       </div>
@@ -880,7 +880,7 @@ export default function AdminSettingsPage() {
       <div className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.75rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Radio size={20} color="#ef4444" />
+            <Radio size={20} color="#D9D9D9" />
             <h2 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white' }}>Live Broadcast & Push Alerts</h2>
           </div>
           <select
@@ -916,10 +916,10 @@ export default function AdminSettingsPage() {
             alignItems: 'center',
             gap: '0.5rem',
             padding: '0.75rem',
-            background: 'rgba(239, 68, 68, 0.15)',
-            border: '1px solid rgba(239, 68, 68, 0.3)',
+            background: 'rgba(255, 255, 255, 0.15)',
+            border: '1px solid rgba(255, 255, 255, 0.3)',
             borderRadius: '0.5rem',
-            color: '#f87171',
+            color: '#D9D9D9',
             fontSize: '0.8125rem'
           }}>
             <Sparkles size={16} />
@@ -929,23 +929,23 @@ export default function AdminSettingsPage() {
       </div>
 
       {}
-      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #ec4899' }}>
+      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #C0C0C0' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Award size={22} color="#f472b6" />
+            <Award size={22} color="#D9D9D9" />
             <div>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'white' }}>Curriculum, Riaz Examination & Certification</h2>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Academic grading rubric, passing thresholds, and automatic GST/QR certificate generation</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Academic grading rubric, passing thresholds, and automatic GST/QR certificate generation</div>
             </div>
           </div>
-          <span style={{ fontSize: '0.78rem', color: '#f472b6', fontWeight: 700, background: 'rgba(236,72,153,0.15)', padding: '0.25rem 0.65rem', borderRadius: '9999px', border: '1px solid rgba(236,72,153,0.3)' }}>
+          <span style={{ fontSize: '0.78rem', color: '#D9D9D9', fontWeight: 700, background: 'rgba(255, 255, 255, 0.15)', padding: '0.25rem 0.65rem', borderRadius: '9999px', border: '1px solid rgba(255, 255, 255, 0.3)' }}>
             Annual Natya Evaluation
           </span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Passing Grade Benchmark</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Passing Grade Benchmark</label>
             <select defaultValue="75" className="search-filter-select" style={{ width: '100%', height: '42px', fontSize: '0.82rem' }}>
               <option value="75">75% (Classical Repertory Pass Standard)</option>
               <option value="85">85% (Guru Honors Distinction with Pranam Trophy)</option>
@@ -953,8 +953,8 @@ export default function AdminSettingsPage() {
             </select>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Examination Assessment Cycle</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Examination Assessment Cycle</label>
             <select defaultValue="winter" className="search-filter-select" style={{ width: '100%', height: '42px', fontSize: '0.82rem' }}>
               <option value="winter">Winter Riaz Festival (December)</option>
               <option value="summer">Summer Natya Utsav (June)</option>
@@ -962,8 +962,8 @@ export default function AdminSettingsPage() {
             </select>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Automated QR Certificate Generation</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Automated QR Certificate Generation</label>
             <select defaultValue="auto" className="search-filter-select" style={{ width: '100%', height: '42px', fontSize: '0.82rem' }}>
               <option value="auto">Auto-Generate on Final Attendance & Fee Clearance</option>
               <option value="manual">Require Manual Director Approval</option>
@@ -973,23 +973,23 @@ export default function AdminSettingsPage() {
       </div>
 
       {}
-      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #10b981' }}>
+      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #FFFFFF' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <IndianRupee size={22} color="#34d399" />
+            <IndianRupee size={22} color="#D9D9D9" />
             <div>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'white' }}>Scholarship & Tuition Concession Matrix</h2>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Merit waivers, sibling concessions, and automated late fee triggers</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Merit waivers, sibling concessions, and automated late fee triggers</div>
             </div>
           </div>
-          <span style={{ fontSize: '0.78rem', color: '#34d399', fontWeight: 700, background: 'rgba(16,185,129,0.15)', padding: '0.25rem 0.65rem', borderRadius: '9999px', border: '1px solid rgba(16,185,129,0.3)' }}>
+          <span style={{ fontSize: '0.78rem', color: '#D9D9D9', fontWeight: 700, background: 'rgba(255, 255, 255, 0.15)', padding: '0.25rem 0.65rem', borderRadius: '9999px', border: '1px solid rgba(255, 255, 255, 0.3)' }}>
             ₹ INR Gateway Active
           </span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Merit Ranker Scholarship</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Merit Ranker Scholarship</label>
             <select defaultValue="25" className="search-filter-select" style={{ width: '100%', height: '42px', fontSize: '0.82rem' }}>
               <option value="25">25% Tuition Waiver (Top 5% Performers)</option>
               <option value="50">50% Half-Scholarship (Dean's Cultural List)</option>
@@ -998,8 +998,8 @@ export default function AdminSettingsPage() {
             </select>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Sibling / Dual-Course Concession</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Sibling / Dual-Course Concession</label>
             <select defaultValue="15" className="search-filter-select" style={{ width: '100%', height: '42px', fontSize: '0.82rem' }}>
               <option value="15">15% Sibling / Multi-Discipline Discount</option>
               <option value="20">20% Family Multi-Enrollment Discount</option>
@@ -1007,8 +1007,8 @@ export default function AdminSettingsPage() {
             </select>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Overdue Fee Grace Period</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Overdue Fee Grace Period</label>
             <select defaultValue="7" className="search-filter-select" style={{ width: '100%', height: '42px', fontSize: '0.82rem' }}>
               <option value="7">7 Days Grace Period (₹150/week after)</option>
               <option value="14">14 Days Grace Period (₹250/week after)</option>
@@ -1019,23 +1019,23 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* SECTION 11: SPRUNG FLOOR & AIR SANITATION HYGIENE */}
-      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #06b6d4' }}>
+      <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', borderLeft: '4px solid #C0C0C0' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.85rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <Sparkles size={22} color="#38bdf8" />
+            <Sparkles size={22} color="#D9D9D9" />
             <div>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'white' }}>Studio Sanitation & Sprung Floor Hygiene</h2>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Acoustic sprung timber preservation, barre sterilization, and HEPA air scrubbing</div>
+              <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Acoustic sprung timber preservation, barre sterilization, and HEPA air scrubbing</div>
             </div>
           </div>
-          <span style={{ fontSize: '0.78rem', color: '#38bdf8', fontWeight: 700, background: 'rgba(6,182,212,0.15)', padding: '0.25rem 0.65rem', borderRadius: '9999px', border: '1px solid rgba(6,182,212,0.3)' }}>
+          <span style={{ fontSize: '0.78rem', color: '#D9D9D9', fontWeight: 700, background: 'rgba(255, 255, 255, 0.15)', padding: '0.25rem 0.65rem', borderRadius: '9999px', border: '1px solid rgba(255, 255, 255, 0.3)' }}>
             🌱 ISO Clean Air Certified
           </span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Sprung Floor Disinfection Cycle</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Sprung Floor Disinfection Cycle</label>
             <select defaultValue="daily" className="search-filter-select" style={{ width: '100%', height: '42px', fontSize: '0.82rem' }}>
               <option value="daily">Daily Post-Session Microfiber Buffing</option>
               <option value="twice">Twice Daily (Morning & Evening Riaz)</option>
@@ -1043,16 +1043,16 @@ export default function AdminSettingsPage() {
             </select>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>Barre & Mirror Fogging Schedule</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>Barre & Mirror Fogging Schedule</label>
             <select defaultValue="session" className="search-filter-select" style={{ width: '100%', height: '42px', fontSize: '0.82rem' }}>
               <option value="session">Between Every Dance Class (15-min changeover)</option>
               <option value="end_of_day">End-of-Day Complete Fogging</option>
             </select>
           </div>
 
-          <div style={{ background: '#0a0a0f', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <label style={{ display: 'block', fontSize: '0.75rem', color: '#94a3b8', marginBottom: '0.35rem' }}>HEPA Air Circulation Mode</label>
+          <div style={{ background: '#000000', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <label style={{ display: 'block', fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.35rem' }}>HEPA Air Circulation Mode</label>
             <select defaultValue="silent" className="search-filter-select" style={{ width: '100%', height: '42px', fontSize: '0.82rem' }}>
               <option value="silent">Whisper-Quiet Acoustic Mode (22 dB)</option>
               <option value="turbo">Performance Max Flow (Full Repertoire)</option>
@@ -1065,14 +1065,14 @@ export default function AdminSettingsPage() {
       <div className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.75rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Database size={18} color="#3b82f6" />
+            <Database size={18} color="#C0C0C0" />
             <h2 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white' }}>Data Management & Backups</h2>
           </div>
           <Button variant="outline" size="sm" icon={Download} type="button" onClick={handleExportBackup}>
             Export JSON Backup
           </Button>
         </div>
-        <p style={{ color: '#94a3b8', fontSize: '0.8125rem' }}>
+        <p style={{ color: '#C0C0C0', fontSize: '0.8125rem' }}>
           Download an instant structured JSON snapshot of all registered students, instructors, course definitions, timetable schedules, studio facilities, and payment ledger entries.
         </p>
       </div>

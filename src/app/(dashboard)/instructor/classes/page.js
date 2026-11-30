@@ -38,7 +38,7 @@ export default function InstructorClassesPage() {
         <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
           My Assigned Classes & Curriculums
         </h1>
-        <p style={{ color: '#94a3b8', fontSize: '0.875rem' }}>
+        <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
           Overview of courses, enrolled dancer capacity, syllabus schedule, and designated studio rooms
         </p>
       </div>
@@ -70,8 +70,8 @@ export default function InstructorClassesPage() {
                   borderRadius: '0.25rem',
                   fontSize: '0.75rem',
                   fontWeight: 600,
-                  background: 'rgba(139, 92, 246, 0.15)',
-                  color: '#c4b5fd'
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  color: '#D9D9D9'
                 }}>
                   {c.category}
                 </span>
@@ -80,7 +80,7 @@ export default function InstructorClassesPage() {
                   padding: '0.2rem 0.5rem',
                   borderRadius: '0.25rem',
                   background: 'rgba(255, 255, 255, 0.05)',
-                  color: '#94a3b8'
+                  color: '#C0C0C0'
                 }}>
                   {c.level}
                 </span>
@@ -88,13 +88,13 @@ export default function InstructorClassesPage() {
 
               <div>
                 <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white', marginBottom: '0.375rem' }}>{c.title}</h3>
-                <p style={{ color: '#94a3b8', fontSize: '0.8125rem', lineHeight: 1.5, height: '40px', overflow: 'hidden' }}>
+                <p style={{ color: '#C0C0C0', fontSize: '0.8125rem', lineHeight: 1.5, height: '40px', overflow: 'hidden' }}>
                   {c.description || 'Professional dance coaching with master choreography, musicality drills, and body isolations.'}
                 </p>
               </div>
 
               <div style={{
-                background: '#0a0a0f',
+                background: '#000000',
                 padding: '0.875rem',
                 borderRadius: '0.5rem',
                 border: '1px solid rgba(255,255,255,0.05)',
@@ -103,15 +103,15 @@ export default function InstructorClassesPage() {
                 gap: '0.5rem',
                 fontSize: '0.8125rem'
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
-                  <MapPin size={14} color="#ec4899" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9' }}>
+                  <MapPin size={14} color="#C0C0C0" />
                   <span>{c.studioRoom || 'Studio 1 (Main Hall)'}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#cbd5e1' }}>
-                  <Clock size={14} color="#8b5cf6" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9' }}>
+                  <Clock size={14} color="#FFFFFF" />
                   <span>{c.scheduleTime || '6:00 PM - 7:30 PM'} ({c.scheduleDays?.join(', ') || 'Mon, Wed, Fri'})</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#10b981', fontWeight: 600 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#FFFFFF', fontWeight: 600 }}>
                   <Users size={14} />
                   <span>{c.enrolledCount || 16} Dancers Enrolled</span>
                 </div>

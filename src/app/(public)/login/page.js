@@ -4,13 +4,15 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { Mail, Lock, ArrowRight, Shield } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Eye, EyeOff } from 'lucide-react';
 
 export default function LoginPage() {
   const { user, login } = useAuth();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [forgotOpen, setForgotOpen] = useState(false);
@@ -61,7 +63,7 @@ export default function LoginPage() {
           maxWidth: '460px',
           padding: '2.5rem',
           boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
-          border: '1px solid rgba(139, 92, 246, 0.25)',
+          border: '1px solid rgba(255, 255, 255, 0.25)',
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
@@ -70,23 +72,24 @@ export default function LoginPage() {
               width: '56px',
               height: '56px',
               borderRadius: '14px',
-              background: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #8b5cf6 100%)',
+              background: '#000000',
+              border: '1px solid #FFFFFF',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '1.8rem',
-              color: '#fff',
-              boxShadow: '0 8px 25px rgba(245, 158, 11, 0.45)',
+              fontSize: '1.35rem',
+              fontWeight: 900,
+              color: '#FFFFFF',
               marginBottom: '1rem',
             }}
           >
-            🔥
+            DA
           </div>
-          <h1 style={{ fontSize: '1.85rem', fontWeight: 800, color: '#fff', letterSpacing: '-0.5px' }}>
-            Tandava Nritya Academy
+          <h1 style={{ fontSize: '1.85rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.5px' }}>
+            Dance Academy
           </h1>
-          <p style={{ color: '#fbbf24', fontSize: '0.85rem', marginTop: '0.35rem', fontWeight: 600, letterSpacing: '0.5px' }}>
-            Cosmic Dance Sanctuary & Conservatory Portal
+          <p style={{ color: '#C0C0C0', fontSize: '0.85rem', marginTop: '0.35rem', fontWeight: 600, letterSpacing: '0.5px' }}>
+            Classical Indian & Contemporary Conservatory Portal
           </p>
         </div>
 
@@ -95,9 +98,9 @@ export default function LoginPage() {
             style={{
               padding: '0.75rem',
               borderRadius: '8px',
-              background: 'rgba(239, 68, 68, 0.15)',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
-              color: '#fca5a5',
+              background: 'rgba(255, 255, 255, 0.15)',
+              border: '1px solid rgba(255, 255, 255, 0.3)',
+              color: '#D9D9D9',
               fontSize: '0.85rem',
               marginBottom: '1rem',
             }}
@@ -108,7 +111,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
               Email Address
             </label>
             <div style={{ position: 'relative' }}>
@@ -119,7 +122,7 @@ export default function LoginPage() {
                   left: '1rem',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: '#94a3b8',
+                  color: '#C0C0C0',
                 }}
               />
               <input
@@ -135,7 +138,7 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#D9D9D9', marginBottom: '0.4rem' }}>
               Password
             </label>
             <div style={{ position: 'relative' }}>
@@ -146,18 +149,38 @@ export default function LoginPage() {
                   left: '1rem',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: '#94a3b8',
+                  color: '#C0C0C0',
                 }}
               />
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 required
                 className="form-input"
-                style={{ paddingLeft: '2.8rem', width: '100%' }}
+                style={{ paddingLeft: '2.8rem', paddingRight: '2.8rem', width: '100%' }}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                style={{
+                  position: 'absolute',
+                  right: '0.85rem',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'transparent',
+                  border: 'none',
+                  color: '#C0C0C0',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  padding: '0.25rem',
+                }}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
             </div>
           </div>
 
@@ -174,7 +197,7 @@ export default function LoginPage() {
               style={{
                 background: 'transparent',
                 border: 'none',
-                color: '#c4b5fd',
+                color: '#D9D9D9',
                 fontSize: '0.8rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -205,9 +228,9 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div style={{ textAlign: 'center', marginTop: '1.75rem', fontSize: '0.85rem', color: '#94a3b8' }}>
+        <div style={{ textAlign: 'center', marginTop: '1.75rem', fontSize: '0.85rem', color: '#C0C0C0' }}>
           New student dancer?{' '}
-          <Link href="/register" style={{ color: '#8b5cf6', fontWeight: 600 }}>
+          <Link href="/register" style={{ color: '#FFFFFF', fontWeight: 600 }}>
             Register here
           </Link>
         </div>
@@ -228,22 +251,22 @@ export default function LoginPage() {
           }}
         >
           <div className="glass-card" style={{ width: '100%', maxWidth: '420px', padding: '2rem' }}>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', marginBottom: '0.4rem' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.4rem' }}>
               Reset Password
             </h2>
-            <p style={{ fontSize: '0.82rem', color: '#94a3b8', marginBottom: '1rem' }}>
+            <p style={{ fontSize: '0.82rem', color: '#C0C0C0', marginBottom: '1rem' }}>
               {resetStep === 'request'
                 ? 'Enter your registered email address to request a 6-digit reset code.'
                 : 'Enter the 6-digit verification code and your new password.'}
             </p>
 
             {resetErr && (
-              <div style={{ padding: '0.65rem', borderRadius: '8px', background: 'rgba(239,68,68,0.15)', color: '#fca5a5', fontSize: '0.8rem', marginBottom: '0.75rem' }}>
+              <div style={{ padding: '0.65rem', borderRadius: '8px', background: 'rgba(255, 255, 255, 0.15)', color: '#D9D9D9', fontSize: '0.8rem', marginBottom: '0.75rem' }}>
                 {resetErr}
               </div>
             )}
             {resetMsg && (
-              <div style={{ padding: '0.65rem', borderRadius: '8px', background: 'rgba(16,185,129,0.15)', color: '#6ee7b7', fontSize: '0.8rem', marginBottom: '0.75rem' }}>
+              <div style={{ padding: '0.65rem', borderRadius: '8px', background: 'rgba(255, 255, 255, 0.15)', color: '#D9D9D9', fontSize: '0.8rem', marginBottom: '0.75rem' }}>
                 {resetMsg}
               </div>
             )}
@@ -331,15 +354,38 @@ export default function LoginPage() {
                   value={resetCode}
                   onChange={(e) => setResetCode(e.target.value)}
                 />
-                <input
-                  type="password"
-                  required
-                  minLength={6}
-                  className="form-input"
-                  placeholder="New password (min 6 characters)"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                />
+                <div style={{ position: 'relative' }}>
+                  <input
+                    type={showNewPassword ? 'text' : 'password'}
+                    required
+                    minLength={6}
+                    className="form-input"
+                    style={{ paddingRight: '2.8rem', width: '100%' }}
+                    placeholder="New password (min 6 characters)"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowNewPassword((prev) => !prev)}
+                    aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
+                    style={{
+                      position: 'absolute',
+                      right: '0.85rem',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      background: 'transparent',
+                      border: 'none',
+                      color: '#C0C0C0',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      padding: '0.25rem',
+                    }}
+                  >
+                    {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
                 <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
                   <button type="button" className="btn btn-secondary" onClick={() => setForgotOpen(false)}>
                     Cancel

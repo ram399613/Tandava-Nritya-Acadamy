@@ -147,7 +147,7 @@ export default function AdminCoursesPage() {
           <h1 className="nextjs-heading" style={{ fontSize: '2rem', marginBottom: '0.25rem' }}>
             Curriculum Management
           </h1>
-          <p style={{ color: '#cbd5e1', fontSize: '0.875rem' }}>
+          <p style={{ color: '#D9D9D9', fontSize: '0.875rem' }}>
             Configure studio disciplines, pricing, schedule slots, and enrollment capacity
           </p>
         </div>
@@ -216,16 +216,16 @@ export default function AdminCoursesPage() {
                     className="course-card-img"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(14,12,24,0.95) 0%, transparent 60%)' }} />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, transparent 60%)' }} />
                   <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', display: 'flex', gap: '0.5rem' }}>
                     <span style={{
                       padding: '0.25rem 0.6rem',
                       borderRadius: '6px',
                       fontSize: '0.75rem',
                       fontWeight: 700,
-                      background: 'rgba(14,12,24,0.85)',
+                      background: 'rgba(0, 0, 0, 0.85)',
                       backdropFilter: 'blur(10px)',
-                      color: '#fff',
+                      color: '#FFFFFF',
                       border: '1px solid rgba(255,255,255,0.15)',
                       display: 'flex',
                       alignItems: 'center',
@@ -241,13 +241,13 @@ export default function AdminCoursesPage() {
                   <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem' }}>
                     <span style={{
                       fontSize: '0.75rem',
-                      color: '#c4b5fd',
-                      background: 'rgba(139,92,246,0.35)',
+                      color: '#D9D9D9',
+                      background: 'rgba(255, 255, 255, 0.35)',
                       backdropFilter: 'blur(10px)',
                       padding: '0.25rem 0.6rem',
                       borderRadius: '6px',
                       fontWeight: 600,
-                      border: '1px solid rgba(139,92,246,0.45)',
+                      border: '1px solid rgba(255, 255, 255, 0.45)',
                     }}>
                       {c.level}
                     </span>
@@ -258,20 +258,20 @@ export default function AdminCoursesPage() {
 
                 <div>
                   <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white', marginBottom: '0.375rem' }}>{c.title}</h3>
-                  <p style={{ color: '#94a3b8', fontSize: '0.8125rem', lineHeight: 1.5, height: '40px', overflow: 'hidden' }}>
+                  <p style={{ color: '#C0C0C0', fontSize: '0.8125rem', lineHeight: 1.5, height: '40px', overflow: 'hidden' }}>
                     {c.description || 'Master performance choreography, footwork drills, and body isolations with top faculty.'}
                   </p>
                 </div>
 
                 {}
-                <div style={{ background: '#0a0a0f', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.75rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1' }}>
+                <div style={{ background: '#000000', padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.75rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9' }}>
                     <span>Studio:</span>
                     <strong style={{ color: 'white' }}>{c.studioRoom || 'Studio 1'}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#cbd5e1' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#D9D9D9' }}>
                     <span>Capacity:</span>
-                    <span style={{ color: seatsLeft <= 3 ? '#ef4444' : '#10b981', fontWeight: 600 }}>
+                    <span style={{ color: seatsLeft <= 3 ? '#D9D9D9' : '#FFFFFF', fontWeight: 600 }}>
                       {c.enrolledCount || 0} / {c.maxCapacity || 20} ({seatsLeft} seats left)
                     </span>
                   </div>
@@ -287,7 +287,7 @@ export default function AdminCoursesPage() {
                   marginTop: 'auto'
                 }}>
                   <div>
-                    <div style={{ fontSize: '0.6875rem', color: '#64748b' }}>TUITION FEE</div>
+                    <div style={{ fontSize: '0.6875rem', color: '#C0C0C0' }}>TUITION FEE</div>
                     <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'white' }}>{formatCurrency(c.fee)}</div>
                   </div>
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -311,7 +311,7 @@ export default function AdminCoursesPage() {
       >
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Course Title</label>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Course Title</label>
             <input
               type="text"
               required
@@ -321,7 +321,7 @@ export default function AdminCoursesPage() {
               style={{
                 width: '100%',
                 padding: '0.625rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: '0.375rem',
                 color: 'white'
@@ -331,14 +331,14 @@ export default function AdminCoursesPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Dance Discipline</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Dance Discipline</label>
               <select
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -352,14 +352,14 @@ export default function AdminCoursesPage() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Skill Level</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Skill Level</label>
               <select
                 value={formData.level}
                 onChange={(e) => setFormData({ ...formData, level: e.target.value })}
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -375,7 +375,7 @@ export default function AdminCoursesPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Fee (INR)</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Fee (INR)</label>
               <input
                 type="number"
                 required
@@ -384,7 +384,7 @@ export default function AdminCoursesPage() {
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -393,7 +393,7 @@ export default function AdminCoursesPage() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Duration (Weeks)</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Duration (Weeks)</label>
               <input
                 type="number"
                 value={formData.durationWeeks}
@@ -401,7 +401,7 @@ export default function AdminCoursesPage() {
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -410,7 +410,7 @@ export default function AdminCoursesPage() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Max Capacity</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Max Capacity</label>
               <input
                 type="number"
                 value={formData.maxCapacity}
@@ -418,7 +418,7 @@ export default function AdminCoursesPage() {
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -429,7 +429,7 @@ export default function AdminCoursesPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Studio Room</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Studio Room</label>
               <input
                 type="text"
                 value={formData.studioRoom}
@@ -438,7 +438,7 @@ export default function AdminCoursesPage() {
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -446,7 +446,7 @@ export default function AdminCoursesPage() {
               />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Schedule Time</label>
+              <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Schedule Time</label>
               <input
                 type="text"
                 value={formData.scheduleTime}
@@ -455,7 +455,7 @@ export default function AdminCoursesPage() {
                 style={{
                   width: '100%',
                   padding: '0.625rem',
-                  background: '#0a0a0f',
+                  background: '#000000',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '0.375rem',
                   color: 'white'
@@ -465,7 +465,7 @@ export default function AdminCoursesPage() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#94a3b8', marginBottom: '0.375rem' }}>Description</label>
+            <label style={{ display: 'block', fontSize: '0.8125rem', color: '#C0C0C0', marginBottom: '0.375rem' }}>Description</label>
             <textarea
               rows={3}
               value={formData.description}
@@ -474,7 +474,7 @@ export default function AdminCoursesPage() {
               style={{
                 width: '100%',
                 padding: '0.625rem',
-                background: '#0a0a0f',
+                background: '#000000',
                 border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: '0.375rem',
                 color: 'white'
