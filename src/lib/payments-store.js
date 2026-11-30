@@ -1,5 +1,7 @@
 import dbConnect, { isDbConnected } from './mongodb';
 import Payment from '@/models/Payment';
+import '@/models/User';
+import '@/models/Course';
 
 function normalizeMethodEnum(methodStr = '') {
   const m = methodStr.toLowerCase();

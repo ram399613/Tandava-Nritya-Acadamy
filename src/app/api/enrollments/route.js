@@ -5,6 +5,7 @@ import Course from '@/models/Course';
 import Payment from '@/models/Payment';
 import Student from '@/models/Student';
 import Notification from '@/models/Notification';
+import '@/models/User';
 import { getAuthUser } from '@/lib/auth';
 
 export async function GET(req) {

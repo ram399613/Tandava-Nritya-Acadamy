@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import dbConnect, { isDbConnected } from '@/lib/mongodb';
 import Course from '@/models/Course';
+import '@/models/User';
 import { getAuthUser } from '@/lib/auth';
+import { getCourseImage } from '@/lib/utils';
 
 function formatCourse(c) {
   const doc = c.toObject ? c.toObject() : c;
@@ -27,7 +29,8 @@ function formatCourse(c) {
     scheduleDays,
     scheduleTime,
     instructorName,
-    photo: doc.photo || doc.image || '/images/hiphop.jpg',
+    photo: getCourseImage(doc),
+    image: getCourseImage(doc),
     icon: doc.icon || '🩰',
   };
 }
@@ -126,8 +129,8 @@ export async function POST(req) {
       capacity,
       maxCapacity: capacity,
       enrolledCount: 0,
-      photo: body.photo || body.image || '/images/hiphop.jpg',
-      image: body.photo || body.image || '/images/hiphop.jpg',
+      photo: body.photo || body.image || getCourseImage({ category: body.category, title }),
+      image: body.photo || body.image || getCourseImage({ category: body.category, title }),
       icon: body.icon || '🩰',
       studio: studioRoom,
       studioRoom,

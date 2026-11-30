@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { courseService } from '@/services/courseService';
-import { DANCE_CATEGORIES, formatCurrency } from '@/lib/utils';
+import { DANCE_CATEGORIES, formatCurrency, getCourseImage } from '@/lib/utils';
 import { Search, Clock, Users, User, ArrowRight } from 'lucide-react';
 import Loader from '@/components/common/Loader';
 
@@ -179,8 +179,9 @@ function CoursesContent() {
                 {}
                 <div style={{ position: 'relative', height: '170px', overflow: 'hidden' }}>
                   <img
-                    src={course.photo || 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=800&auto=format&fit=crop'}
+                    src={getCourseImage(course)}
                     alt={course.title || course.name}
+                    loading="lazy"
                     className="course-card-img"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />

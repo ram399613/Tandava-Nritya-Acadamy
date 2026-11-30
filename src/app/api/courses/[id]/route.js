@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import dbConnect, { isDbConnected } from '@/lib/mongodb';
 import Course from '@/models/Course';
+import '@/models/User';
 import { getAuthUser } from '@/lib/auth';
+import { getCourseImage } from '@/lib/utils';
 
 export async function GET(req, { params }) {
   try {
@@ -24,7 +26,8 @@ export async function GET(req, { params }) {
         name: doc.title || doc.name,
         maxCapacity: doc.maxCapacity || doc.capacity,
         studioRoom: doc.studioRoom || doc.studio,
-        photo: doc.photo || doc.image || '/images/hiphop.jpg',
+        photo: getCourseImage(doc),
+        image: getCourseImage(doc),
       },
     });
   } catch (error) {

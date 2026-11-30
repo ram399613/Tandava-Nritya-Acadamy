@@ -9,7 +9,7 @@ import Modal from '@/components/common/Modal';
 import Button from '@/components/common/Button';
 import Loader from '@/components/common/Loader';
 import EmptyState from '@/components/common/EmptyState';
-import { formatCurrency, DANCE_CATEGORIES } from '@/lib/utils';
+import { formatCurrency, DANCE_CATEGORIES, getCourseImage } from '@/lib/utils';
 import { getSocket } from '@/lib/socket';
 
 export default function StudentCoursesPage() {
@@ -159,8 +159,9 @@ export default function StudentCoursesPage() {
                 {}
                 <div style={{ position: 'relative', height: '140px', overflow: 'hidden' }}>
                   <img
-                    src={c.photo || 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=800&auto=format&fit=crop'}
-                    alt={c.title}
+                    src={getCourseImage(c)}
+                    alt={c.title || c.name}
+                    loading="lazy"
                     className="course-card-img"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />

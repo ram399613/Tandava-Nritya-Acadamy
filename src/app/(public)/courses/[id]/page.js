@@ -10,7 +10,7 @@ import {
 import Modal from '@/components/common/Modal';
 import Button from '@/components/common/Button';
 import Loader from '@/components/common/Loader';
-import { formatCurrency } from '@/lib/utils';
+import { formatCurrency, getCourseImage } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 
 export default function CourseDetailPage() {
@@ -156,8 +156,8 @@ export default function CourseDetailPage() {
         {}
         <div style={{ position: 'relative', borderRadius: '1rem', overflow: 'hidden', minHeight: '300px' }}>
           <img
-            src={course.photo || 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=800&auto=format&fit=crop'}
-            alt={course.title}
+            src={getCourseImage(course)}
+            alt={course.title || course.name}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
           <div style={{

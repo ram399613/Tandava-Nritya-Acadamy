@@ -56,6 +56,44 @@ export const DANCE_CATEGORIES = [
   { value: 'classical', label: 'Royal Classical Conservatory', color: '#fbbf24', icon: '👑', svgIcon: '/icons/classical.svg', photo: '/images/classical.jpg' },
 ];
 
+export function getCourseImage(course) {
+  if (!course) return '/images/classical.jpg';
+  const cat = String(course.category || '').toLowerCase().trim();
+  const title = String(course.title || course.name || '').toLowerCase();
+  const combined = `${cat} ${title}`;
+
+  const matched = DANCE_CATEGORIES.find(
+    (d) => d.value === cat || combined.includes(d.value)
+  );
+  if (matched?.photo) return matched.photo;
+
+  if (combined.includes('hip') || combined.includes('urban') || combined.includes('street')) return '/images/hiphop.jpg';
+  if (combined.includes('ballet') || combined.includes('pointe')) return '/images/ballet.jpg';
+  if (combined.includes('contemp') || combined.includes('lyrical')) return '/images/contemporary.jpg';
+  if (combined.includes('salsa') || combined.includes('bachata') || combined.includes('latin')) return '/images/salsa.jpg';
+  if (combined.includes('bharatanatyam')) return '/images/bharatanatyam.jpg';
+  if (combined.includes('kuchipudi')) return '/images/kuchipudi.jpg';
+  if (combined.includes('kathakali')) return '/images/kathakali.jpg';
+  if (combined.includes('kathak')) return '/images/kathak.jpg';
+  if (combined.includes('odissi')) return '/images/odissi.jpg';
+  if (combined.includes('mohiniyattam')) return '/images/mohiniyattam.jpg';
+  if (combined.includes('manipuri')) return '/images/manipuri.jpg';
+  if (combined.includes('sattriya')) return '/images/sattriya.jpg';
+  if (combined.includes('jazz')) return '/images/jazz.jpg';
+  if (combined.includes('break')) return '/images/breakdance.jpg';
+  if (combined.includes('afro')) return '/images/afrobeat.jpg';
+  if (combined.includes('freestyle')) return '/images/freestyle.jpg';
+  if (combined.includes('flamenco')) return '/images/flamenco.jpg';
+  if (combined.includes('tango')) return '/images/tango.jpg';
+  if (combined.includes('belly')) return '/images/bellydance.jpg';
+  if (combined.includes('aerial')) return '/images/aerial.jpg';
+  if (combined.includes('tap')) return '/images/tap.jpg';
+
+  if (course.photo && !course.photo.includes('unsplash.com')) return course.photo;
+  if (course.image && !course.image.includes('unsplash.com')) return course.image;
+  return '/images/classical.jpg';
+}
+
 export const DAYS_OF_WEEK = [
   { value: 'monday', label: 'Monday' },
   { value: 'tuesday', label: 'Tuesday' },
