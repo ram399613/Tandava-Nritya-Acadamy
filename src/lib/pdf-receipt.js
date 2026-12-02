@@ -207,7 +207,7 @@ export function printReceiptWindow(payment) {
         <div class="header">
           <div>
             <div class="brand">DANCE ACADEMY</div>
-            <div class="sub">Cosmic Conservatory of Classical Indian & Global Dance Arts</div>
+            <div class="sub">Conservatory of Classical Indian &amp; Global Dance Arts</div>
             <div class="sub">GSTIN: 03AABCT8921C1ZR | Phagwara, Punjab, India | UPI: 8712134359@ybl</div>
           </div>
           <div style="text-align: right;">

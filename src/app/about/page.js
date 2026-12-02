@@ -4,7 +4,7 @@ import { Award, Users, MapPin, Check, ArrowRight } from 'lucide-react';
 export default function AboutPage() {
   return (
     <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '4rem 2rem' }}>
-      {}
+      
       <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
         <span
           style={{

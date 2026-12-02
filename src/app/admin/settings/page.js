@@ -573,7 +573,7 @@ export default function AdminSettingsPage() {
               onChange={(e) => handleOpacityChange(Number(e.target.value))}
               style={{ width: '100%', accentColor: '#FFFFFF', cursor: 'pointer' }}
             />
-            <div style={{ fontSize: '0.72rem', color: '#C0C0C0', marginTop: '0.35rem' }}>Lower opacity reveals the golden Nataraja cosmic dancer in ring of fire.</div>
+            <div style={{ fontSize: '0.72rem', color: '#C0C0C0', marginTop: '0.35rem' }}>Lower opacity reveals more of the monochrome Bharatanatyam background.</div>
           </div>
 
           <div>
@@ -604,7 +604,7 @@ export default function AdminSettingsPage() {
               <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>Double-booking buffers, automated tax rates, and attendance thresholds</div>
             </div>
           </div>
-          <span className="nataraja-ring-badge">🔥 Cosmic Engine Active</span>
+          <span className="nataraja-ring-badge">Monochrome Theme Active</span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>

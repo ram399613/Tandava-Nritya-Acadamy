@@ -15,7 +15,6 @@ export default function Button({
     background: '#FFFFFF',
     color: '#000000',
     border: '1px solid #FFFFFF',
-    boxShadow: '0 4px 15px rgba(255, 255, 255, 0.15)',
   };
 
   if (variant === 'secondary') {
@@ -60,7 +59,7 @@ export default function Button({
 
   return (
     <button
-      className={`interactive-ripple ${className}`}
+      className={className}
       disabled={loading}
       onClick={onClick}
       style={{
@@ -72,7 +71,7 @@ export default function Button({
         fontFamily: 'inherit',
         cursor: loading ? 'not-allowed' : 'pointer',
         opacity: loading ? 0.7 : 1,
-        transition: 'all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1)',
+        transition: 'background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease',
         ...variantStyle,
         ...sizeStyle,
         ...style,

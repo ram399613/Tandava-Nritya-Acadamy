@@ -48,13 +48,13 @@ function CoursesContent() {
       {}
       <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
         <div className="crazy-badge" style={{ marginBottom: '1rem', display: 'inline-flex' }}>
-          <span>🔥</span> Next-Gen Conservatory Curriculum
+          Conservatory Curriculum
         </div>
         <h1 className="nextjs-heading" style={{ marginBottom: '0.75rem' }}>
-          Master Global Dance Disciplines
+          Academy Dance Courses
         </h1>
-        <p style={{ color: '#D9D9D9', fontSize: '1.1rem', maxWidth: '650px', margin: '0.75rem auto 0', lineHeight: 1.6 }}>
-          16 premier multi-week dance immersions led by international master choreographers with high-definition curriculum photography.
+        <p style={{ color: '#D9D9D9', fontSize: '1.05rem', maxWidth: '620px', margin: '0.75rem auto 0', lineHeight: 1.6 }}>
+          Sixteen structured dance courses taught by experienced faculty across Indian classical and international styles.
         </p>
       </div>
 

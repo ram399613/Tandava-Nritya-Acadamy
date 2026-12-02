@@ -41,45 +41,29 @@ export default function HomePage() {
         }}
       >
         {}
-        <div
-          style={{
-            position: 'absolute',
-            top: '5%',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: '650px',
-            height: '380px',
-            background: 'radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(0, 0, 0, 0) 70%)',
-            filter: 'blur(70px)',
-            pointerEvents: 'none',
-            zIndex: -1,
-          }}
-        />
-
         <h1
           className="nextjs-heading"
           style={{
-            fontSize: 'clamp(2.75rem, 5.5vw, 4.6rem)',
-            marginBottom: '1.5rem',
+            fontSize: 'clamp(2.5rem, 5vw, 4.1rem)',
+            marginBottom: '1.25rem',
           }}
         >
-          Elevate the Art of Movement <br />
+          Classical & Contemporary <br />
           <span className="nextjs-gold-text">
-            with Real-Time Intelligence
+            Dance Conservatory
           </span>
         </h1>
 
         <p
           style={{
-            fontSize: '1.15rem',
+            fontSize: '1.08rem',
             color: '#C0C0C0',
-            maxWidth: '680px',
-            margin: '0 auto 2.5rem',
-            lineHeight: 1.6,
+            maxWidth: '640px',
+            margin: '0 auto 2.25rem',
+            lineHeight: 1.65,
           }}
         >
-          A unified sanctuary for students, faculty choreographers, and academy administrators.
-          Schedule sessions with conflict prevention, log attendance in real-time via Socket.IO, and manage tuition fees seamlessly.
+          Structured training in Indian classical and international dance disciplines, with live class scheduling, attendance records, and student enrollment.
         </p>
 
         {}
@@ -118,41 +102,37 @@ export default function HomePage() {
           style={{
             position: 'relative',
             maxWidth: '1020px',
-            margin: '3.5rem auto 1rem',
-            padding: '2rem',
-            borderRadius: '24px',
-            background: 'rgba(0, 0, 0, 0.55)',
-            border: '1px solid rgba(255, 255, 255, 0.16)',
-            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 255, 255, 0.25)',
-            backdropFilter: 'blur(30px) saturate(200%)',
-            WebkitBackdropFilter: 'blur(30px) saturate(200%)',
+            margin: '3.25rem auto 1rem',
+            padding: '1.75rem',
+            borderRadius: '16px',
+            background: 'rgba(0, 0, 0, 0.72)',
+            border: '1px solid rgba(255, 255, 255, 0.14)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
           }}
         >
-          {}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <span style={{
-                width: '10px',
-                height: '10px',
+                width: '8px',
+                height: '8px',
                 borderRadius: '50%',
                 background: '#FFFFFF',
-                boxShadow: '0 0 12px #FFFFFF',
-                animation: 'pulse 1.8s infinite',
               }} />
-              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#FFFFFF', letterSpacing: '0.05em' }}>
-                STUDIO CONSERVATORY LIVE STATUS
+              <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#FFFFFF', letterSpacing: '0.06em' }}>
+                CONSERVATORY SCHEDULE &amp; STUDIO STATUS
               </span>
             </div>
 
             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               <div className="crazy-badge" style={{ fontSize: '0.72rem', padding: '0.25rem 0.65rem' }}>
-                🩰 Studio 1: Ballet Barre Active
+                Studio 1: Classical Hall
               </div>
               <div className="crazy-badge" style={{ fontSize: '0.72rem', padding: '0.25rem 0.65rem' }}>
-                🔥 Studio 2: Hip-Hop Cypher
+                Studio 2: Contemporary Floor
               </div>
               <div className="crazy-badge" style={{ fontSize: '0.72rem', padding: '0.25rem 0.65rem' }}>
-                ⚡ Socket.IO Connected
+                Live Portal Sync
               </div>
             </div>
           </div>
