@@ -30,22 +30,22 @@ export function getInitials(name) {
 }
 
 export const DANCE_CATEGORIES = [
-  { value: 'bharatanatyam', label: '1. Bharatanatyam', color: '#D9D9D9', icon: '🪔', svgIcon: '/icons/bharatanatyam.svg', photo: '/images/courses/bharatanatyam.jpg' },
-  { value: 'kathak', label: '2. Kathak', color: '#FFFFFF', icon: '🕉️', svgIcon: '/icons/kathak.svg', photo: '/images/courses/kathak.jpg' },
-  { value: 'odissi', label: '3. Odissi', color: '#C0C0C0', icon: '🌸', svgIcon: '/icons/odissi.svg', photo: '/images/courses/odissi.jpg' },
-  { value: 'kathakali', label: '4. Kathakali', color: '#FFFFFF', icon: '🎭', svgIcon: '/icons/kathakali.svg', photo: '/images/courses/kathakali.jpg' },
-  { value: 'kuchipudi', label: '5. Kuchipudi', color: '#FFFFFF', icon: '✨', svgIcon: '/icons/kuchipudi.svg', photo: '/images/courses/kuchipudi.jpg' },
-  { value: 'mohiniyattam', label: '6. Mohiniyattam', color: '#D9D9D9', icon: '🌾', svgIcon: '/icons/mohiniyattam.svg', photo: '/images/courses/mohiniyattam.jpg' },
-  { value: 'manipuri', label: '7. Manipuri', color: '#C0C0C0', icon: '🕊️', svgIcon: '/icons/manipuri.svg', photo: '/images/courses/manipuri.jpg' },
-  { value: 'sattriya', label: '8. Sattriya', color: '#D9D9D9', icon: '📜', svgIcon: '/icons/sattriya.svg', photo: '/images/courses/sattriya.jpg' },
-  { value: 'hip-hop', label: 'Hip-Hop & Urban', color: '#FFFFFF', icon: '🔥', svgIcon: '/icons/hiphop.svg', photo: '/images/courses/hiphop.jpg' },
-  { value: 'ballet', label: 'Classical Russian Ballet & Pointe', color: '#D9D9D9', icon: '🩰', svgIcon: '/icons/ballet.svg', photo: '/images/courses/ballet.jpg' },
-  { value: 'contemporary', label: 'Contemporary Movement & Flow', color: '#C0C0C0', icon: '🌊', svgIcon: '/icons/contemporary.svg', photo: '/images/courses/contemporary.jpg' },
-  { value: 'salsa', label: 'Salsa Cubana & Sensual Bachata', color: '#C0C0C0', icon: '💃', svgIcon: '/icons/salsa.svg', photo: '/images/courses/salsa.jpg' },
-  { value: 'jazz', label: 'Jazz Funk & Commercial Stage', color: '#FFFFFF', icon: '🎷', svgIcon: '/icons/jazz.svg', photo: '/images/courses/jazz.jpg' },
-  { value: 'breaking', label: 'Street Breaking & Power Moves', color: '#C0C0C0', icon: '⚡', svgIcon: '/icons/breakdance.svg', photo: '/images/courses/breakdance.jpg' },
-  { value: 'freestyle', label: 'Freestyle Fusion & Battle Cypher', color: '#C0C0C0', icon: '🌪️', svgIcon: '/icons/freestyle.svg', photo: '/images/courses/freestyle.jpg' },
-  { value: 'flamenco', label: 'Spanish Flamenco & Zapateado', color: '#C0C0C0', icon: '🌹', svgIcon: '/icons/flamenco.svg', photo: '/images/courses/flamenco.jpg' },
+  { value: 'bharatanatyam', label: 'Bharatanatyam', color: '#FFFFFF', photo: '/images/courses/bharatanatyam.jpg', description: 'Classical South Indian temple dance focused on araimandi posture, crisp adavus, and expressive abhinaya.' },
+  { value: 'kathak', label: 'Kathak', color: '#FFFFFF', photo: '/images/courses/kathak.jpg', description: 'North Indian classical storytelling featuring rhythmic tatkar footwork, rapid chakkars, and lyrical grace.' },
+  { value: 'odissi', label: 'Odissi', color: '#FFFFFF', photo: '/images/courses/odissi.jpg', description: 'Sculptural classical form built on the iconic tribhangi three-bend posture and fluid torso movement.' },
+  { value: 'kathakali', label: 'Kathakali', color: '#FFFFFF', photo: '/images/courses/kathakali.jpg', description: 'Traditional Kerala dance-drama emphasizing expressive navarasa facial artistry and classical mudras.' },
+  { value: 'kuchipudi', label: 'Kuchipudi', color: '#FFFFFF', photo: '/images/courses/kuchipudi.jpg', description: 'Brisk rhythmic footwork paired with dramatic storytelling and graceful tarangam choreography.' },
+  { value: 'mohiniyattam', label: 'Mohiniyattam', color: '#FFFFFF', photo: '/images/courses/mohiniyattam.jpg', description: 'Gentle swaying lasya movements, soft circular phrasing, and serene classical expression from Kerala.' },
+  { value: 'manipuri', label: 'Manipuri', color: '#FFFFFF', photo: '/images/courses/manipuri.jpg', description: 'Devotional Raslila repertoire characterized by delicate wrist spirals and continuous, poised flow.' },
+  { value: 'sattriya', label: 'Sattriya', color: '#FFFFFF', photo: '/images/courses/sattriya.jpg', description: 'Assamese classical tradition combining disciplined mati-akhora stances, rhythmic bols, and narrative poise.' },
+  { value: 'hip-hop', label: 'Hip-Hop & Urban', color: '#FFFFFF', photo: '/images/courses/hiphop.jpg', description: 'Foundational grooves, body isolations, popping precision, and structured street choreography.' },
+  { value: 'ballet', label: 'Classical Ballet & Pointe', color: '#FFFFFF', photo: '/images/courses/ballet.jpg', description: 'Classical barre alignment, turnout, center work, and disciplined pointe technique.' },
+  { value: 'contemporary', label: 'Contemporary & Lyrical', color: '#FFFFFF', photo: '/images/courses/contemporary.jpg', description: 'Floorwork transitions, breath-driven phrasing, and expressive modern movement.' },
+  { value: 'salsa', label: 'Salsa & Bachata', color: '#FFFFFF', photo: '/images/courses/salsa.jpg', description: 'Partner connection, turn patterns, Cuban musicality, and fluid Latin footwork.' },
+  { value: 'jazz', label: 'Jazz & Stage Choreography', color: '#FFFFFF', photo: '/images/courses/jazz.jpg', description: 'Clean stage lines, sharp isolations, turns, leaps, and theatrical performance phrasing.' },
+  { value: 'breaking', label: 'Breaking & Power Moves', color: '#FFFFFF', photo: '/images/courses/breakdance.jpg', description: 'Toprock rhythm, footwork combinations, freezes, and athletic floor control.' },
+  { value: 'freestyle', label: 'Freestyle & Cypher Lab', color: '#FFFFFF', photo: '/images/courses/freestyle.jpg', description: 'Improvisation, musical phrasing, and spontaneous movement vocabulary across styles.' },
+  { value: 'flamenco', label: 'Spanish Flamenco', color: '#FFFFFF', photo: '/images/courses/flamenco.jpg', description: 'Rhythmic zapateado heelwork, expressive braceo arm lines, and traditional compas structure.' },
 ];
 
 export function getCourseImage(course) {

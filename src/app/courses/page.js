@@ -136,7 +136,6 @@ function CoursesContent() {
                   gap: '0.4rem',
                 }}
               >
-                <span>{cat.icon}</span>
                 <span>{cat.label}</span>
               </button>
             );
@@ -144,12 +143,10 @@ function CoursesContent() {
         </div>
       </div>
 
-      {}
       {loading ? (
         <Loader text="Loading course catalog..." />
       ) : courses.length === 0 ? (
         <div className="glass-card" style={{ padding: '4rem 2rem', textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🔍</div>
           <h3 style={{ fontSize: '1.3rem', color: '#FFFFFF', marginBottom: '0.5rem' }}>No Courses Found</h3>
           <p style={{ color: '#C0C0C0' }}>Try adjusting your search criteria or category filter.</p>
         </div>
@@ -161,22 +158,21 @@ function CoursesContent() {
             gap: '2rem',
           }}
         >
-          {courses.map((course) => {
+          {courses.map((course, idx) => {
             const availableSeats = course.capacity - (course.enrolledCount || 0);
-            const categoryObj = DANCE_CATEGORIES.find((c) => c.value === course.category);
-            const badgeColor = categoryObj ? categoryObj.color : '#FFFFFF';
 
             return (
               <div
                 key={course._id}
-                className="glass-card glass-card-hover"
+                className="glass-card glass-card-hover reveal-card"
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
                   overflow: 'hidden',
+                  height: '100%',
+                  transitionDelay: `${Math.min(idx * 40, 360)}ms`,
                 }}
               >
-                {}
                 <div style={{ position: 'relative', height: '200px', overflow: 'hidden', background: '#000000' }}>
                   <img
                     src={getCourseImage(course)}
@@ -184,38 +180,32 @@ function CoursesContent() {
                     className="course-card-img"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%', display: 'block' }}
                   />
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, transparent 55%)', pointerEvents: 'none' }} />
-                  <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', display: 'flex', gap: '0.5rem' }}>
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 55%)', pointerEvents: 'none' }} />
+                  <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem' }}>
                     <span style={{
-                      padding: '0.25rem 0.6rem',
+                      padding: '0.25rem 0.65rem',
                       borderRadius: '6px',
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
+                      fontSize: '0.72rem',
+                      fontWeight: 600,
+                      letterSpacing: '0.04em',
+                      textTransform: 'uppercase',
                       background: 'rgba(0, 0, 0, 0.8)',
-                      backdropFilter: 'blur(10px)',
                       color: '#FFFFFF',
-                      border: '1px solid rgba(255,255,255,0.15)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.35rem'
+                      border: '1px solid rgba(255,255,255,0.2)',
                     }}>
-                      {course.svgIcon ? (
-                        <img src={course.svgIcon} alt="" style={{ width: '16px', height: '16px' }} />
-                      ) : null}
-                      <span>{course.icon || '🩰'}</span>
-                      <span>{course.category}</span>
+                      {course.category}
                     </span>
                   </div>
                   <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem' }}>
                     <span style={{
-                      fontSize: '0.75rem',
+                      fontSize: '0.72rem',
                       color: '#D9D9D9',
-                      background: 'rgba(255, 255, 255, 0.35)',
-                      backdropFilter: 'blur(10px)',
-                      padding: '0.25rem 0.6rem',
+                      background: 'rgba(0, 0, 0, 0.8)',
+                      padding: '0.25rem 0.65rem',
                       borderRadius: '6px',
                       fontWeight: 600,
-                      border: '1px solid rgba(255, 255, 255, 0.45)',
+                      textTransform: 'capitalize',
+                      border: '1px solid rgba(255, 255, 255, 0.25)',
                     }}>
                       {course.level}
                     </span>
@@ -274,8 +264,7 @@ function CoursesContent() {
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9' }}>
-                      <span>🏛️</span>
-                      <span>{course.studio || 'Studio Nova (A)'}</span>
+                      <span>{course.studio || 'Studio 1 (Grand Hall)'}</span>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D9D9D9' }}>

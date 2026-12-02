@@ -95,7 +95,7 @@ export default function StudentCoursesPage() {
       {}
       <div>
         <div className="crazy-badge" style={{ marginBottom: '0.5rem', display: 'inline-flex' }}>
-          <span>🔥</span> 16 Elite Conservatory Disciplines
+          16 Conservatory Disciplines
         </div>
         <h1 className="nextjs-heading" style={{ fontSize: '2.1rem', marginBottom: '0.25rem' }}>
           Explore Academy Dance Disciplines
@@ -157,34 +157,28 @@ export default function StudentCoursesPage() {
                 }}
               >
                 {}
-                <div style={{ position: 'relative', height: '140px', overflow: 'hidden' }}>
+                <div style={{ position: 'relative', height: '180px', overflow: 'hidden', background: '#000000' }}>
                   <img
                     src={getCourseImage(c)}
                     alt={c.title || c.name}
                     loading="lazy"
                     className="course-card-img"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%', display: 'block' }}
                   />
-                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, transparent 60%)' }} />
-                  <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', display: 'flex', gap: '0.5rem' }}>
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, transparent 55%)', pointerEvents: 'none' }} />
+                  <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem' }}>
                     <span style={{
-                      padding: '0.25rem 0.6rem',
+                      padding: '0.25rem 0.65rem',
                       borderRadius: '6px',
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
+                      fontSize: '0.72rem',
+                      fontWeight: 600,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.04em',
                       background: 'rgba(0, 0, 0, 0.85)',
-                      backdropFilter: 'blur(10px)',
                       color: '#FFFFFF',
-                      border: '1px solid rgba(255,255,255,0.15)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.35rem'
+                      border: '1px solid rgba(255,255,255,0.2)',
                     }}>
-                      {c.svgIcon ? (
-                        <img src={c.svgIcon} alt="" style={{ width: '16px', height: '16px' }} />
-                      ) : null}
-                      <span>{c.icon || '🩰'}</span>
-                      <span>{c.category}</span>
+                      {c.category}
                     </span>
                   </div>
                   <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem' }}>

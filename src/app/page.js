@@ -282,13 +282,13 @@ export default function HomePage() {
       </section>
 
       {}
-      <section style={{ maxWidth: '1280px', margin: '0 auto 6rem', padding: '0 2rem' }}>
+      <section className="reveal-section" style={{ maxWidth: '1280px', margin: '0 auto 6rem', padding: '0 2rem' }}>
         <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
           <h2 style={{ fontSize: '2.2rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '0.75rem' }}>
             Dance Disciplines
           </h2>
           <p style={{ color: '#C0C0C0', fontSize: '1rem', maxWidth: '600px', margin: '0 auto' }}>
-            From high-energy urban battles and classical ballet pointe to traditional heritage forms.
+            Sixteen classical Indian and international dance disciplines taught by experienced faculty.
           </p>
         </div>
 
@@ -299,45 +299,41 @@ export default function HomePage() {
             gap: '1.5rem',
           }}
         >
-          {DANCE_CATEGORIES.map((cat) => (
+          {DANCE_CATEGORIES.map((cat, idx) => (
             <Link
               key={cat.value}
               href={`/courses?category=${cat.value}`}
-              className="glass-card glass-card-hover"
+              className="glass-card glass-card-hover reveal-card"
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 cursor: 'pointer',
                 overflow: 'hidden',
+                height: '100%',
+                transitionDelay: `${Math.min(idx * 40, 360)}ms`,
               }}
             >
-              <div style={{ position: 'relative', height: '180px', overflow: 'hidden', background: '#000000' }}>
+              <div style={{ position: 'relative', height: '190px', overflow: 'hidden', background: '#000000' }}>
                 <img
                   src={cat.photo}
                   alt={cat.label}
                   className="course-card-img"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%', display: 'block' }}
                 />
-                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, transparent 55%)', pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', top: '0.75rem', left: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(0, 0, 0, 0.75)', borderRadius: '8px', padding: '0.25rem 0.5rem', border: '1px solid rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)' }}>
-                  {cat.svgIcon ? (
-                    <img src={cat.svgIcon} alt={cat.label} style={{ width: '20px', height: '20px' }} />
-                  ) : null}
-                  <span style={{ fontSize: '1.2rem' }}>{cat.icon}</span>
-                </div>
+                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 55%)', pointerEvents: 'none' }} />
               </div>
-              <div style={{ padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.5rem' }}>
+              <div style={{ padding: '1.35rem 1.5rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                <h3 style={{ fontSize: '1.12rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.6rem', lineHeight: 1.3 }}>
                   {cat.label}
                 </h3>
-                <p style={{ fontSize: '0.84rem', color: '#C0C0C0', lineHeight: 1.5, marginBottom: '1.25rem' }}>
-                  Master conservatory technique, performance choreography, and musicality with top faculty.
+                <p style={{ fontSize: '0.85rem', color: '#C0C0C0', lineHeight: 1.55, marginBottom: '1.25rem' }}>
+                  {cat.description}
                 </p>
                 <span
                   style={{
-                    fontSize: '0.85rem',
-                    color: cat.color,
-                    fontWeight: 700,
+                    fontSize: '0.84rem',
+                    color: '#FFFFFF',
+                    fontWeight: 600,
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '0.4rem',

@@ -124,18 +124,55 @@ a {
 
 .glass-card-hover:hover {
   border-color: rgba(255, 255, 255, 0.38) !important;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .course-card-img {
-  filter: grayscale(100%) contrast(1.08);
+  filter: grayscale(100%) contrast(1.06);
   object-fit: cover;
   object-position: center 20%;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 .glass-card:hover .course-card-img, .glass-panel:hover .course-card-img {
-  transform: scale(1.08);
-  filter: grayscale(100%) contrast(1.15);
+  transform: scale(1.03);
+  filter: grayscale(100%) contrast(1.12);
+}
+
+.reveal-section,
+.reveal-card {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.reveal-section.is-visible,
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-section,
+  .reveal-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .course-card-img,
+  .glass-card-hover:hover,
+  .btn-primary,
+  .crazy-nav-link,
+  .crazy-enroll-btn {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 input[type="text"],
