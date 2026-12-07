@@ -40,7 +40,7 @@ export async function GET(req) {
       Student.find({ user: { $in: userIds } }),
       Enrollment.find({ student: { $in: userIds }, status: { $in: ['approved', 'pending', 'completed'] } })
         .populate('course', 'title name'),
-      Attendance.find({ student: { $in: userIds } }),
+      Attendance.find({ student: { $in: userIds }, recordType: { $ne: 'instructor' } }),
     ]);
 
     const profileMap = new Map();

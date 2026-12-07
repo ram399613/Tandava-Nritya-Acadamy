@@ -47,10 +47,27 @@ export const timetableSchema = z.object({
 });
 
 export const attendanceSchema = z.object({
+  recordType: z.enum(['student', 'instructor']).optional(),
   classSessionId: z.string().optional(),
+  courseId: z.string().optional(),
   courseName: z.string().optional(),
-  studentId: z.string(),
+  date: z.string().optional(),
+  studentId: z.string().optional(),
   studentName: z.string().optional(),
-  status: z.enum(['present', 'absent', 'late']),
+  instructorId: z.string().optional(),
+  instructorName: z.string().optional(),
+  status: z.enum(['present', 'absent', 'late']).optional(),
   notes: z.string().optional(),
+  records: z
+    .array(
+      z.object({
+        studentId: z.string().optional(),
+        studentName: z.string().optional(),
+        instructorId: z.string().optional(),
+        instructorName: z.string().optional(),
+        status: z.enum(['present', 'absent', 'late']),
+        notes: z.string().optional(),
+      })
+    )
+    .optional(),
 });

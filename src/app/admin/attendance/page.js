@@ -1,180 +1,436 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
-  UserCheck, Search, Filter, Calendar, CheckCircle2,
-  XCircle, Clock, Radio, Users, BookOpen
+  UserCheck, Search, CheckCircle2, XCircle, Clock, Radio,
+  Check, X, AlertCircle
 } from 'lucide-react';
 import Button from '@/components/Button';
 import Loader from '@/components/Loader';
 import EmptyState from '@/components/EmptyState';
-import { formatDate } from '@/lib/utils';
+import { formatDate, formatIstTime, getIstDateKey } from '@/lib/utils';
 import { getSocket } from '@/lib/socket';
 
 export default function AdminAttendancePage() {
-  const [records, setRecords] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
+  const [activeTab, setActiveTab] = useState('student');
+  const [selectedDate, setSelectedDate] = useState(getIstDateKey());
+  const [selectedMonth, setSelectedMonth] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
-  const [livePulse, setLivePulse] = useState(false);
 
-  useEffect(() => {
-    fetchAttendance();
+  const [studentRecords, setStudentRecords] = useState([]);
+  const [instructorRecords, setInstructorRecords] = useState([]);
+  const [instructors, setInstructors] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [instStatusMap, setInstStatusMap] = useState({});
 
-    const socket = getSocket();
-    if (socket) {
-      socket.on('attendance_marked', (newRecord) => {
-        setLivePulse(true);
-        setTimeout(() => setLivePulse(false), 2000);
-        setRecords(prev => [newRecord, ...prev]);
-      });
-    }
+  const [loading, setLoading] = useState(true);
+  const [savingInst, setSavingInst] = useState(false);
+  const [notice, setNotice] = useState({ type: '', text: '' });
+  const [liveStatus, setLiveStatus] = useState('Connecting...');
 
-    return () => {
-      if (socket) {
-        socket.off('attendance_marked');
-      }
-    };
-  }, [selectedDate]);
+  const showNotice = (type, text) => {
+    setNotice({ type, text });
+    setTimeout(() => setNotice({ type: '', text: '' }), 4500);
+  };
 
-  const fetchAttendance = async () => {
+  const fetchAll = useCallback(async () => {
     try {
-      const res = await fetch(`/api/attendance?date=${selectedDate}`);
-      const data = await res.json();
-      if (data && data.success && Array.isArray(data.attendance || data.data)) {
-        setRecords(data.attendance || data.data);
-      } else {
-        setRecords([]);
+      const dateQuery = selectedMonth ? `month=${selectedMonth}` : `date=${selectedDate}`;
+      const [stuAttRes, instAttRes, instListRes, courseRes] = await Promise.all([
+        fetch(`/api/attendance?recordType=student&${dateQuery}`, { cache: 'no-store' }),
+        fetch(`/api/attendance?recordType=instructor&${dateQuery}`, { cache: 'no-store' }),
+        fetch('/api/instructors', { cache: 'no-store' }),
+        fetch('/api/courses', { cache: 'no-store' }),
+      ]);
+
+      const [stuAtt, instAtt, instList, courseData] = await Promise.all([
+        stuAttRes.json(),
+        instAttRes.json(),
+        instListRes.json(),
+        courseRes.json(),
+      ]);
+
+      if (stuAtt?.success) setStudentRecords(stuAtt.attendance || []);
+      if (instAtt?.success) setInstructorRecords(instAtt.attendance || []);
+      if (instList?.success) setInstructors(instList.instructors || []);
+      if (courseData?.success) setCourses(courseData.courses || []);
+
+      if (instList?.success && Array.isArray(instList.instructors)) {
+        const map = {};
+        instList.instructors.forEach((inst) => {
+          const uid = inst.userId || inst._id;
+          map[uid] = 'present';
+        });
+        if (instAtt?.success && Array.isArray(instAtt.attendance)) {
+          instAtt.attendance.forEach((rec) => {
+            if (rec.instructorId && (!selectedMonth || rec.dateKey === selectedDate)) {
+              map[rec.instructorId] = rec.status;
+            }
+          });
+        }
+        setInstStatusMap(map);
       }
     } catch (err) {
-      console.error('Failed to load attendance:', err);
-      setRecords([]);
+      showNotice('error', err.message || 'Failed to load attendance data');
     } finally {
       setLoading(false);
     }
+  }, [selectedDate, selectedMonth]);
+
+  useEffect(() => {
+    fetchAll();
+  }, [fetchAll]);
+
+  useEffect(() => {
+    const socket = getSocket();
+    if (!socket) return;
+
+    setLiveStatus(socket.connected ? 'Live Sync Connected' : 'Connecting...');
+
+    const onConnect = () => {
+      setLiveStatus('Live Sync Connected');
+      fetchAll();
+    };
+    const onDisconnect = () => setLiveStatus('Reconnecting...');
+
+    const upsertRecord = (setter, record) => {
+      if (!record) return;
+      if (selectedMonth) {
+        if (!record.dateKey?.startsWith(selectedMonth)) return;
+      } else if (record.dateKey && record.dateKey !== selectedDate) {
+        return;
+      }
+      setter((prev) => {
+        const idx = prev.findIndex((x) => x._id && record._id && x._id === record._id);
+        if (idx >= 0) {
+          const next = [...prev];
+          next[idx] = { ...next[idx], ...record };
+          return next;
+        }
+        return [record, ...prev];
+      });
+    };
+
+    const onStudentEvent = (rec) => {
+      if (!rec || rec.recordType === 'instructor') return;
+      setLiveStatus('Live Update Received');
+      setTimeout(() => setLiveStatus('Live Sync Connected'), 2500);
+      upsertRecord(setStudentRecords, rec);
+    };
+
+    const onInstructorEvent = (rec) => {
+      if (!rec || rec.recordType !== 'instructor') return;
+      setLiveStatus('Live Update Received');
+      setTimeout(() => setLiveStatus('Live Sync Connected'), 2500);
+      upsertRecord(setInstructorRecords, rec);
+      if (rec.instructorId && rec.dateKey === selectedDate) {
+        setInstStatusMap((prev) => ({ ...prev, [rec.instructorId]: rec.status }));
+      }
+    };
+
+    socket.on('connect', onConnect);
+    socket.on('disconnect', onDisconnect);
+    socket.on('attendance_marked', onStudentEvent);
+    socket.on('instructor_attendance_marked', onInstructorEvent);
+
+    return () => {
+      socket.off('connect', onConnect);
+      socket.off('disconnect', onDisconnect);
+      socket.off('attendance_marked', onStudentEvent);
+      socket.off('instructor_attendance_marked', onInstructorEvent);
+    };
+  }, [fetchAll, selectedDate, selectedMonth]);
+
+  const handleCorrectStudent = async (rec, newStatus) => {
+    try {
+      const res = await fetch('/api/attendance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          recordType: 'student',
+          courseId: rec.courseId || undefined,
+          courseName: rec.courseName,
+          studentId: rec.studentId,
+          studentName: rec.studentName,
+          date: rec.dateKey || selectedDate,
+          status: newStatus,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || 'Update failed');
+      showNotice('success', `Updated ${rec.studentName} to ${newStatus}.`);
+      fetchAll();
+    } catch (err) {
+      showNotice('error', err.message);
+    }
   };
 
-  const filteredRecords = (records || []).filter(r => {
-    if (!r) return false;
-    const student = r.student?.name || r.studentName || '';
-    const course = r.course?.title || r.courseTitle || '';
-    return student.toLowerCase().includes(searchTerm.toLowerCase()) ||
-           course.toLowerCase().includes(searchTerm.toLowerCase());
+  const handleSaveInstructorAttendance = async () => {
+    if (instructors.length === 0) return;
+    setSavingInst(true);
+    try {
+      const records = instructors.map((inst) => {
+        const uid = inst.userId || inst._id;
+        return {
+          instructorId: uid,
+          instructorName: inst.name || `${inst.firstName || ''} ${inst.lastName || ''}`.trim() || inst.email,
+          status: instStatusMap[uid] || 'present',
+        };
+      });
+      const res = await fetch('/api/attendance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          recordType: 'instructor',
+          date: selectedDate,
+          records,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || 'Failed to save instructor attendance');
+      showNotice('success', data.message || 'Instructor attendance saved.');
+      fetchAll();
+    } catch (err) {
+      showNotice('error', err.message);
+    } finally {
+      setSavingInst(false);
+    }
+  };
+
+  const activeRecords = activeTab === 'student' ? studentRecords : instructorRecords;
+  const filteredRecords = activeRecords.filter((r) => {
+    const q = searchTerm.trim().toLowerCase();
+    if (!q) return true;
+    const person = (r.studentName || r.instructorName || '').toLowerCase();
+    const course = (r.courseName || '').toLowerCase();
+    return person.includes(q) || course.includes(q);
   });
 
-  const presentCount = (records || []).filter(r => r?.status === 'present').length;
-  const absentCount = (records || []).filter(r => r?.status === 'absent').length;
-  const lateCount = (records || []).filter(r => r?.status === 'late').length;
-  const rate = (records || []).length > 0 ? Math.round((presentCount / records.length) * 100) : 92;
+  const presentCount = activeRecords.filter((r) => r?.status === 'present').length;
+  const absentCount = activeRecords.filter((r) => r?.status === 'absent').length;
+  const lateCount = activeRecords.filter((r) => r?.status === 'late').length;
+  const rate = activeRecords.length > 0 ? Math.round(((presentCount + lateCount) / activeRecords.length) * 100) : 0;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      {}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: 'white', marginBottom: '0.25rem' }}>
-            Live Studio Attendance Stream
+          <h1 style={{ fontSize: '1.875rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '0.25rem' }}>
+            Attendance Management
           </h1>
           <p style={{ color: '#C0C0C0', fontSize: '0.875rem' }}>
-            Real-time biometric & instructor roll call broadcasts across all studios
+            Real-time MongoDB attendance ledger for students and instructors (Asia/Kolkata)
           </p>
         </div>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          padding: '0.5rem 1rem',
-          borderRadius: '9999px',
-          background: livePulse ? 'rgba(255, 255, 255, 0.25)' : 'rgba(255, 255, 255, 0.15)',
-          border: `1px solid ${livePulse ? '#FFFFFF' : 'rgba(255, 255, 255, 0.3)'}`,
-          color: livePulse ? '#D9D9D9' : '#D9D9D9',
-          fontSize: '0.8125rem',
-          fontWeight: 600,
-          transition: 'all 0.3s'
-        }}>
-          <Radio size={14} className={livePulse ? 'animate-pulse' : ''} />
-          <span>{livePulse ? 'Live Roll Call Update Received!' : 'Socket.IO Sync Active'}</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem 1rem', borderRadius: '9999px', background: 'rgba(255, 255, 255, 0.1)', border: '1px solid rgba(255, 255, 255, 0.25)', color: '#D9D9D9', fontSize: '0.8125rem', fontWeight: 600 }}>
+          <Radio size={14} />
+          <span>{liveStatus}</span>
         </div>
       </div>
 
-      {}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+      {/* Tabs */}
+      <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+        {[
+          { id: 'student', label: 'Student Attendance' },
+          { id: 'instructor', label: 'Instructor Attendance' },
+        ].map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setActiveTab(t.id)}
+            style={{
+              padding: '0.6rem 1.25rem',
+              borderRadius: '8px',
+              fontWeight: 600,
+              fontSize: '0.875rem',
+              cursor: 'pointer',
+              background: activeTab === t.id ? '#FFFFFF' : '#1A1A1A',
+              color: activeTab === t.id ? '#000000' : '#D9D9D9',
+              border: '1px solid rgba(255,255,255,0.25)',
+            }}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {notice.text && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.85rem 1rem', borderRadius: '8px', background: notice.type === 'error' ? '#1A1A1A' : 'rgba(255,255,255,0.12)', border: `1px solid ${notice.type === 'error' ? '#C0C0C0' : '#FFFFFF'}`, color: '#FFFFFF', fontSize: '0.85rem' }}>
+          {notice.type === 'error' ? <AlertCircle size={16} /> : <CheckCircle2 size={16} />}
+          <span>{notice.text}</span>
+        </div>
+      )}
+
+      {/* Real KPI Cards (Zero fake fallbacks) */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem' }}>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Overall Presence Rate</div>
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Attendance Rate</div>
           <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#FFFFFF', marginTop: '0.25rem' }}>{rate}%</div>
         </div>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Present Dancers</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: 'white', marginTop: '0.25rem' }}>{presentCount || 42}</div>
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Present</div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#FFFFFF', marginTop: '0.25rem' }}>{presentCount}</div>
         </div>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Absentees</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#D9D9D9', marginTop: '0.25rem' }}>{absentCount || 3}</div>
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Absent</div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#D9D9D9', marginTop: '0.25rem' }}>{absentCount}</div>
         </div>
         <div className="glass-panel" style={{ padding: '1.25rem' }}>
-          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Late Arrivals</div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#FFFFFF', marginTop: '0.25rem' }}>{lateCount || 2}</div>
+          <div style={{ fontSize: '0.8125rem', color: '#C0C0C0' }}>Late</div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#FFFFFF', marginTop: '0.25rem' }}>{lateCount}</div>
         </div>
       </div>
 
-      {}
+      {/* Filters */}
       <div className="glass-panel" style={{ padding: '0.85rem 1.25rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
         <div className="search-bar-wrapper">
-          <Search size={20} className="search-bar-icon" />
+          <Search size={18} className="search-bar-icon" />
           <input
             type="text"
             className="search-bar-input"
-            placeholder="Search attendance by student name, roll call ID, or course..."
+            placeholder="Search by name or class..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-          <span className="search-bar-badge">⌘K</span>
         </div>
 
         <input
           type="date"
           value={selectedDate}
-          onChange={(e) => setSelectedDate(e.target.value)}
-          className="search-filter-select"
-          style={{ paddingRight: '1rem' }}
+          onChange={(e) => { setSelectedMonth(''); setSelectedDate(e.target.value); }}
+          style={{ width: '170px' }}
+        />
+
+        <input
+          type="month"
+          value={selectedMonth}
+          onChange={(e) => setSelectedMonth(e.target.value)}
+          title="Filter by month"
+          style={{ width: '175px' }}
         />
       </div>
 
-      {}
+      {/* Instructor Marking Roster (when on Instructor tab) */}
+      {activeTab === 'instructor' && (
+        <div className="glass-panel" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <div>
+              <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#FFFFFF' }}>
+                Mark Faculty Attendance ({selectedDate} IST)
+              </h2>
+              <p style={{ fontSize: '0.78rem', color: '#C0C0C0' }}>
+                Registered instructors, assigned courses, and live status controls
+              </p>
+            </div>
+            <Button variant="primary" size="sm" loading={savingInst} onClick={handleSaveInstructorAttendance}>
+              Save Instructor Attendance
+            </Button>
+          </div>
+
+          {instructors.length === 0 ? (
+            <div style={{ color: '#C0C0C0', fontSize: '0.85rem' }}>No instructors registered yet.</div>
+          ) : (
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.85rem' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', color: '#C0C0C0' }}>
+                    <th style={{ padding: '0.65rem' }}>Instructor</th>
+                    <th style={{ padding: '0.65rem' }}>ID</th>
+                    <th style={{ padding: '0.65rem' }}>Assigned Courses</th>
+                    <th style={{ padding: '0.65rem', textAlign: 'center' }}>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {instructors.map((inst) => {
+                    const uid = inst.userId || inst._id;
+                    const name = inst.name || `${inst.firstName || ''} ${inst.lastName || ''}`.trim() || inst.email;
+                    const assigned = courses.filter((c) => (c.instructor?._id || c.instructor) === uid || c.instructorName === name);
+                    const cur = instStatusMap[uid] || 'present';
+                    return (
+                      <tr key={uid} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                        <td style={{ padding: '0.65rem', color: '#FFFFFF', fontWeight: 600 }}>{name}</td>
+                        <td style={{ padding: '0.65rem', color: '#C0C0C0', fontSize: '0.75rem' }}>{uid.slice(-6).toUpperCase()}</td>
+                        <td style={{ padding: '0.65rem', color: '#D9D9D9' }}>
+                          {assigned.length > 0 ? assigned.map((a) => a.title).join(', ') : 'Unassigned'}
+                        </td>
+                        <td style={{ padding: '0.65rem', textAlign: 'center' }}>
+                          <div style={{ display: 'inline-flex', gap: '0.35rem', background: '#000000', padding: '0.2rem', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.12)' }}>
+                            {[
+                              { k: 'present', l: 'Present', Icon: Check },
+                              { k: 'late', l: 'Late', Icon: Clock },
+                              { k: 'absent', l: 'Absent', Icon: X },
+                            ].map(({ k, l, Icon }) => (
+                              <button
+                                key={k}
+                                type="button"
+                                onClick={() => setInstStatusMap((p) => ({ ...p, [uid]: k }))}
+                                style={{
+                                  padding: '0.3rem 0.65rem',
+                                  borderRadius: '4px',
+                                  border: 'none',
+                                  fontSize: '0.75rem',
+                                  fontWeight: 600,
+                                  cursor: 'pointer',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '0.25rem',
+                                  background: cur === k ? '#FFFFFF' : 'transparent',
+                                  color: cur === k ? '#000000' : '#C0C0C0',
+                                }}
+                              >
+                                <Icon size={13} /> {l}
+                              </button>
+                            ))}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Attendance History Table */}
       {loading ? (
-        <Loader text="Loading attendance stream..." />
+        <Loader text="Loading attendance records..." />
       ) : filteredRecords.length === 0 ? (
         <EmptyState
           icon={UserCheck}
-          title="No Records Found"
-          message={`No attendance entries recorded for ${selectedDate}.`}
+          title="No records yet"
+          message={`No ${activeTab} attendance entries recorded for ${selectedMonth || selectedDate}.`}
         />
       ) : (
         <div className="glass-panel" style={{ overflowX: 'auto', borderRadius: '0.75rem' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.08)', background: 'rgba(255, 255, 255, 0.02)' }}>
-                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dancer</th>
-                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dance Class</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>
+                  {activeTab === 'student' ? 'Student' : 'Instructor'}
+                </th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Course / Scope</th>
                 <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Marked By</th>
-                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Time</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Date &amp; Time (IST)</th>
                 <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Status</th>
+                {activeTab === 'student' && <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Edit</th>}
               </tr>
             </thead>
             <tbody>
               {filteredRecords.map((r, idx) => (
                 <tr key={r._id || idx} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                  <td style={{ padding: '1rem', fontWeight: 600, color: 'white' }}>
-                    {r.student?.name || r.studentName || 'Aarav Patel'}
+                  <td style={{ padding: '1rem', fontWeight: 600, color: '#FFFFFF' }}>
+                    {activeTab === 'student' ? (r.studentName || 'Student') : (r.instructorName || 'Instructor')}
                   </td>
                   <td style={{ padding: '1rem', color: '#D9D9D9' }}>
-                    {r.course?.title || r.courseTitle || 'Hip-Hop Urban Choreography'}
+                    {r.courseName || 'Studio Class'}
                   </td>
                   <td style={{ padding: '1rem', color: '#C0C0C0' }}>
-                    {r.markedBy?.name || 'Faculty Choreographer'}
+                    {r.markedBy || 'Staff'}
                   </td>
                   <td style={{ padding: '1rem', color: '#C0C0C0', fontSize: '0.8125rem' }}>
-                    {r.time || '18:15'}
+                    {formatDate(r.date || r.createdAt)} · {r.timeLabel || formatIstTime(r.date || r.createdAt)}
                   </td>
                   <td style={{ padding: '1rem' }}>
                     <span style={{
@@ -185,16 +441,9 @@ export default function AdminAttendancePage() {
                       borderRadius: '9999px',
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      background: r.status === 'present'
-                        ? 'rgba(255, 255, 255, 0.15)'
-                        : r.status === 'late'
-                          ? 'rgba(255, 255, 255, 0.15)'
-                          : 'rgba(255, 255, 255, 0.15)',
-                      color: r.status === 'present'
-                        ? '#D9D9D9'
-                        : r.status === 'late'
-                          ? '#C0C0C0'
-                          : '#D9D9D9'
+                      background: r.status === 'present' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.14)',
+                      color: r.status === 'present' ? '#000000' : '#FFFFFF',
+                      border: '1px solid rgba(255, 255, 255, 0.25)',
                     }}>
                       {r.status === 'present' && <CheckCircle2 size={12} />}
                       {r.status === 'absent' && <XCircle size={12} />}
@@ -202,6 +451,19 @@ export default function AdminAttendancePage() {
                       {r.status?.toUpperCase()}
                     </span>
                   </td>
+                  {activeTab === 'student' && (
+                    <td style={{ padding: '1rem' }}>
+                      <select
+                        value={r.status}
+                        onChange={(e) => handleCorrectStudent(r, e.target.value)}
+                        style={{ height: '34px', padding: '0 0.5rem', fontSize: '0.78rem', width: '110px' }}
+                      >
+                        <option value="present">Present</option>
+                        <option value="late">Late</option>
+                        <option value="absent">Absent</option>
+                      </select>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { getSocket } from '@/lib/socket';
 
 const AuthContext = createContext({
   user: null,
@@ -38,6 +39,24 @@ export function AuthProvider({ children }) {
 
     checkAuth();
   }, []);
+
+  useEffect(() => {
+    if (!user?._id) return;
+    const socket = getSocket();
+    if (!socket) return;
+
+    const joinRooms = () => {
+      socket.emit('join_user', user._id);
+      if (user.role) socket.emit('join_role', user.role);
+    };
+
+    if (socket.connected) joinRooms();
+    socket.on('connect', joinRooms);
+
+    return () => {
+      socket.off('connect', joinRooms);
+    };
+  }, [user]);
 
   const login = async (email, password) => {
     const res = await fetch('/api/auth/login', {
