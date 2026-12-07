@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Check, X, Clock, Send, Radio, CheckCircle2, AlertCircle, UserCheck } from 'lucide-react';
+import { Check, X, Clock, Send, Radio, CheckCircle2, AlertCircle, UserCheck, QrCode, FileText } from 'lucide-react';
 import Button from '@/components/Button';
 import Loader from '@/components/Loader';
 import EmptyState from '@/components/EmptyState';
@@ -17,6 +17,11 @@ export default function InstructorAttendancePage() {
   const [enrolledStudents, setEnrolledStudents] = useState([]);
   const [attendanceMap, setAttendanceMap] = useState({});
   const [myAttendance, setMyAttendance] = useState([]);
+  const [leaves, setLeaves] = useState([]);
+  const [qrToken, setQrToken] = useState(null);
+  const [noteStudentId, setNoteStudentId] = useState('');
+  const [noteMilestone, setNoteMilestone] = useState('');
+  const [noteText, setNoteText] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadingRoster, setLoadingRoster] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -65,12 +70,15 @@ export default function InstructorAttendancePage() {
     setLoadingRoster(true);
     setErrorMsg('');
     try {
-      const [enrRes, attRes] = await Promise.all([
+      const [enrRes, attRes, featRes] = await Promise.all([
         fetch('/api/enrollments', { cache: 'no-store' }),
         fetch(`/api/attendance?recordType=student&courseId=${selectedCourse}&date=${selectedDate}`, { cache: 'no-store' }),
+        fetch('/api/academy-features?type=leave', { cache: 'no-store' }),
       ]);
       const enrData = await enrRes.json();
       const attData = await attRes.json();
+      const featData = await featRes.json();
+      if (featData?.success) setLeaves(featData.leaves || []);
 
       const stuMap = new Map();
       if (enrData?.success && Array.isArray(enrData.enrollments)) {
@@ -123,14 +131,14 @@ export default function InstructorAttendancePage() {
     const socket = getSocket();
     if (!socket) return;
 
-    setLiveStatus(socket.connected ? 'Live Sync Connected' : 'Connecting...');
+    setLiveStatus(socket.connected ? 'Connected' : 'Disconnected');
 
     const onConnect = () => {
-      setLiveStatus('Live Sync Connected');
+      setLiveStatus('Connected');
       loadClassRosterAndAttendance();
       loadAssignedCourses();
     };
-    const onDisconnect = () => setLiveStatus('Reconnecting...');
+    const onDisconnect = () => setLiveStatus('Disconnected');
 
     const onStudentAttendance = (rec) => {
       if (!rec || rec.recordType === 'instructor') return;
@@ -211,6 +219,60 @@ export default function InstructorAttendancePage() {
       setErrorMsg(err.message || 'Failed to submit roll call');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleGenerateQr = async () => {
+    if (!selectedCourse) return;
+    setErrorMsg('');
+    try {
+      const res = await fetch('/api/academy-features', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'generate_qr', courseId: selectedCourse }),
+      });
+      const d = await res.json();
+      if (!res.ok || !d.success) throw new Error(d.message || 'QR generation failed');
+      setQrToken(d);
+    } catch (err) {
+      setErrorMsg(err.message);
+    }
+  };
+
+  const handleReviewLeave = async (leaveId, decision) => {
+    try {
+      const res = await fetch('/api/academy-features', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'review_leave', leaveId, decision }),
+      });
+      const d = await res.json();
+      if (!res.ok || !d.success) throw new Error(d.message);
+      setSuccessMsg(d.message);
+      loadClassRosterAndAttendance();
+    } catch (err) {
+      setErrorMsg(err.message);
+    }
+  };
+
+  const handleAddNote = async (e) => {
+    e.preventDefault();
+    const sid = noteStudentId || enrolledStudents[0]?._id;
+    const stu = enrolledStudents.find((s) => s._id === sid);
+    if (!sid || !selectedCourse || !noteText.trim()) return;
+    try {
+      const res = await fetch('/api/academy-features', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'add_note', studentId: sid, studentName: stu?.name, courseId: selectedCourse, milestone: noteMilestone || 'Technique Update', note: noteText.trim() }),
+      });
+      const d = await res.json();
+      if (!res.ok || !d.success) throw new Error(d.message);
+      setNoteText('');
+      setNoteMilestone('');
+      setSuccessMsg('Progress note saved.');
+    } catch (err) {
+      setErrorMsg(err.message);
     }
   };
 
@@ -364,6 +426,52 @@ export default function InstructorAttendancePage() {
           </div>
         </>
       )}
+
+      {/* QR Check-In, Leave Approvals & Progress Notes */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem' }}>
+        <div className="glass-panel" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#FFFFFF', fontWeight: 700 }}>
+            <QrCode size={16} /> Expiring QR Check-In Code (5 min)
+          </div>
+          <Button type="button" variant="secondary" size="sm" onClick={handleGenerateQr} disabled={!selectedCourse}>Generate Check-In Code</Button>
+          {qrToken && (
+            <div style={{ padding: '0.75rem', background: '#0A0A0A', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.2)', fontSize: '0.75rem', wordBreak: 'break-all', color: '#FFFFFF' }}>
+              <div><strong>Course:</strong> {qrToken.courseName} ({qrToken.dateKey})</div>
+              <div style={{ marginTop: '0.35rem', color: '#D9D9D9' }}>{qrToken.code}</div>
+            </div>
+          )}
+        </div>
+
+        <div className="glass-panel" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ color: '#FFFFFF', fontWeight: 700 }}>Student Leave Requests</div>
+          {leaves.length === 0 ? <div style={{ fontSize: '0.82rem', color: '#C0C0C0' }}>No leave requests yet.</div> : leaves.slice(0, 6).map((l) => (
+            <div key={l._id} style={{ padding: '0.65rem', background: '#0A0A0A', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)', fontSize: '0.8rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <div>
+                <div style={{ color: '#FFFFFF', fontWeight: 600 }}>{l.studentName} · {l.dateKey} ({l.status})</div>
+                <div style={{ color: '#C0C0C0' }}>{l.reason}</div>
+              </div>
+              {l.status === 'pending' && (
+                <div style={{ display: 'flex', gap: '0.35rem' }}>
+                  <Button type="button" variant="primary" size="sm" onClick={() => handleReviewLeave(l._id, 'approved')}>Approve</Button>
+                  <Button type="button" variant="outline" size="sm" onClick={() => handleReviewLeave(l._id, 'rejected')}>Reject</Button>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <form onSubmit={handleAddNote} className="glass-panel" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#FFFFFF', fontWeight: 700 }}>
+            <FileText size={16} /> Add Student Progress Note
+          </div>
+          <select value={noteStudentId} onChange={(e) => setNoteStudentId(e.target.value)}>
+            {enrolledStudents.map((s) => <option key={s._id} value={s._id}>{s.name}</option>)}
+          </select>
+          <input type="text" placeholder="Milestone (e.g. Adavu Mastery)" value={noteMilestone} onChange={(e) => setNoteMilestone(e.target.value)} />
+          <input type="text" placeholder="Progress feedback..." value={noteText} onChange={(e) => setNoteText(e.target.value)} />
+          <Button type="submit" variant="secondary" size="sm" disabled={enrolledStudents.length === 0}>Save Progress Note</Button>
+        </form>
+      </div>
 
       {/* Instructor's own attendance history (marked by Admin) */}
       <div className="glass-panel" style={{ padding: '1.25rem' }}>

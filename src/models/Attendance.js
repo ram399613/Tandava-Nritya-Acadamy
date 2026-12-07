@@ -64,6 +64,18 @@ const attendanceSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    qrJti: {
+      type: String,
+      default: '',
+    },
+    editHistory: [
+      {
+        previousStatus: String,
+        newStatus: String,
+        changedBy: String,
+        changedAt: { type: Date, default: Date.now },
+      },
+    ],
   },
   {
     timestamps: true,

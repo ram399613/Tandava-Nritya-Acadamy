@@ -162,13 +162,15 @@ export async function POST(req) {
     };
 
     if (global.io) {
-      global.io.emit('enrollment_created', formattedEnrollment);
-      global.io.emit('new_enrollment', formattedEnrollment);
+      const stuRoom = `user:${studentId.toString()}`;
+      global.io.to(stuRoom).emit('enrollment_created', formattedEnrollment);
+      global.io.to('role:admin').emit('enrollment_created', formattedEnrollment);
+      global.io.to(stuRoom).emit('new_enrollment', formattedEnrollment);
+      global.io.to('role:admin').emit('new_enrollment', formattedEnrollment);
       global.io.emit('course_updated', { action: 'seat_updated', course: updatedCourse });
-      global.io.emit('payment_updated', {
-        ...payment.toObject(),
-        courseTitle,
-      });
+      const paymentPayload = { ...payment.toObject(), courseTitle };
+      global.io.to(stuRoom).emit('payment_updated', paymentPayload);
+      global.io.to('role:admin').emit('payment_updated', paymentPayload);
     }
 
     return NextResponse.json({

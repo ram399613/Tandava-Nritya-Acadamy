@@ -15,14 +15,26 @@ export async function GET(req) {
       return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
     }
 
+    // Ensure any legacy personal enrollment/payment notices without recipient are scoped to admin only
+    await Notification.updateMany(
+      {
+        recipient: { $in: [null, undefined] },
+        title: { $regex: /Enrolled in|Payment|Invoice|Receipt/i },
+        targetRole: { $ne: 'admin' },
+      },
+      { $set: { targetRole: 'admin' } }
+    ).catch(() => {});
+
     let query = {};
     if (authUser.role !== 'admin') {
       query = {
         $or: [
           { recipient: authUser._id },
-          { targetRole: 'all', recipient: { $exists: false } },
-          { targetRole: authUser.role, recipient: { $exists: false } },
-          { targetRole: authUser.role, recipient: null },
+          {
+            targetRole: { $in: ['all', authUser.role] },
+            $or: [{ recipient: { $exists: false } }, { recipient: null }],
+            title: { $not: { $regex: /Enrolled in|Payment|Invoice|Receipt/i } },
+          },
         ],
       };
     }

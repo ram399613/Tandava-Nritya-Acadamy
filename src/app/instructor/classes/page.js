@@ -113,7 +113,7 @@ export default function InstructorClassesPage() {
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#FFFFFF', fontWeight: 600 }}>
                   <Users size={14} />
-                  <span>{c.enrolledCount || 16} Dancers Enrolled</span>
+                  <span>{c.enrolledCount ?? 0} Dancers Enrolled</span>
                 </div>
               </div>
 

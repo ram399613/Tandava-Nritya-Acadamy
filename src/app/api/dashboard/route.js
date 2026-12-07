@@ -7,6 +7,7 @@ import ClassSession from '@/models/ClassSession';
 import Attendance from '@/models/Attendance';
 import Payment from '@/models/Payment';
 import { getAuthUser } from '@/lib/auth';
+import { getIstWeekday } from '@/lib/utils';
 
 export async function GET(req) {
   try {
@@ -20,8 +21,7 @@ export async function GET(req) {
       return NextResponse.json({ success: false, message: 'Database unavailable' }, { status: 503 });
     }
 
-    const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-    const today = dayNames[new Date().getDay()];
+    const today = getIstWeekday();
 
     const [
       studentCount,

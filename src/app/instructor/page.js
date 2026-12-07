@@ -105,20 +105,22 @@ export default function InstructorDashboard() {
 
         <div className="glass-panel" style={{ padding: '1.5rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#C0C0C0' }}>
-            <span style={{ fontSize: '0.875rem' }}>Classes Today</span>
+            <span style={{ fontSize: '0.875rem' }}>Sessions Today</span>
             <Clock size={20} color="#FFFFFF" />
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#FFFFFF', marginTop: '0.5rem' }}>2</div>
-          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>Next: 6:00 PM (Studio 1)</div>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#FFFFFF', marginTop: '0.5rem' }}>{sessions.length}</div>
+          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>
+            {sessions[0] ? `Next: ${sessions[0].startTime} (${sessions[0].studioRoom || 'Studio 1 (Main Hall)'})` : 'No sessions scheduled'}
+          </div>
         </div>
 
         <div className="glass-panel" style={{ padding: '1.5rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#C0C0C0' }}>
-            <span style={{ fontSize: '0.875rem' }}>Studio Rating</span>
+            <span style={{ fontSize: '0.875rem' }}>Assigned Courses</span>
             <Award size={20} color="#C0C0C0" />
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#D9D9D9', marginTop: '0.5rem' }}>4.9/5</div>
-          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>From 120 student reviews</div>
+          <div style={{ fontSize: '2rem', fontWeight: 800, color: '#FFFFFF', marginTop: '0.5rem' }}>{courses.length}</div>
+          <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginTop: '0.25rem' }}>Active studio curriculum</div>
         </div>
       </div>
 
@@ -198,7 +200,7 @@ export default function InstructorDashboard() {
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#FFFFFF' }}>
-                    {c.enrolledCount || 16} Dancers
+                    {c.enrolledCount ?? 0} Dancers
                   </div>
                   <div style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>
                     {c.level}

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import {
   UserCheck, Search, CheckCircle2, XCircle, Clock, Radio,
-  Check, X, AlertCircle
+  Check, X, AlertCircle, Download, Bell
 } from 'lucide-react';
 import Button from '@/components/Button';
 import Loader from '@/components/Loader';
@@ -15,6 +15,7 @@ export default function AdminAttendancePage() {
   const [activeTab, setActiveTab] = useState('student');
   const [selectedDate, setSelectedDate] = useState(getIstDateKey());
   const [selectedMonth, setSelectedMonth] = useState('');
+  const [selectedCourse, setSelectedCourse] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
 
   const [studentRecords, setStudentRecords] = useState([]);
@@ -36,8 +37,9 @@ export default function AdminAttendancePage() {
   const fetchAll = useCallback(async () => {
     try {
       const dateQuery = selectedMonth ? `month=${selectedMonth}` : `date=${selectedDate}`;
+      const courseQuery = selectedCourse ? `&courseId=${selectedCourse}` : '';
       const [stuAttRes, instAttRes, instListRes, courseRes] = await Promise.all([
-        fetch(`/api/attendance?recordType=student&${dateQuery}`, { cache: 'no-store' }),
+        fetch(`/api/attendance?recordType=student&${dateQuery}${courseQuery}`, { cache: 'no-store' }),
         fetch(`/api/attendance?recordType=instructor&${dateQuery}`, { cache: 'no-store' }),
         fetch('/api/instructors', { cache: 'no-store' }),
         fetch('/api/courses', { cache: 'no-store' }),
@@ -75,7 +77,7 @@ export default function AdminAttendancePage() {
     } finally {
       setLoading(false);
     }
-  }, [selectedDate, selectedMonth]);
+  }, [selectedDate, selectedMonth, selectedCourse]);
 
   useEffect(() => {
     fetchAll();
@@ -85,13 +87,13 @@ export default function AdminAttendancePage() {
     const socket = getSocket();
     if (!socket) return;
 
-    setLiveStatus(socket.connected ? 'Live Sync Connected' : 'Connecting...');
+    setLiveStatus(socket.connected ? 'Connected' : 'Disconnected');
 
     const onConnect = () => {
-      setLiveStatus('Live Sync Connected');
+      setLiveStatus('Connected');
       fetchAll();
     };
-    const onDisconnect = () => setLiveStatus('Reconnecting...');
+    const onDisconnect = () => setLiveStatus('Disconnected');
 
     const upsertRecord = (setter, record) => {
       if (!record) return;
@@ -194,6 +196,44 @@ export default function AdminAttendancePage() {
       showNotice('error', err.message);
     } finally {
       setSavingInst(false);
+    }
+  };
+
+  const handleExportCsv = () => {
+    const rows = [
+      ['Type', 'Name', 'Course', 'Date (IST)', 'Time (IST)', 'Status', 'Marked By'],
+      ...filteredRecords.map((r) => [
+        activeTab,
+        activeTab === 'student' ? r.studentName : r.instructorName,
+        r.courseName,
+        r.dateKey || selectedDate,
+        r.timeLabel || '',
+        r.status,
+        r.markedBy || '',
+      ]),
+    ];
+    const csv = rows.map((row) => row.map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `attendance-${activeTab}-${selectedMonth || selectedDate}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleSendFeeReminders = async () => {
+    try {
+      const res = await fetch('/api/academy-features', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'send_fee_reminders' }),
+      });
+      const d = await res.json();
+      if (!res.ok || !d.success) throw new Error(d.message || 'Failed');
+      showNotice('success', d.message);
+    } catch (err) {
+      showNotice('error', err.message);
     }
   };
 
@@ -308,6 +348,20 @@ export default function AdminAttendancePage() {
           title="Filter by month"
           style={{ width: '175px' }}
         />
+
+        {activeTab === 'student' && (
+          <select value={selectedCourse} onChange={(e) => setSelectedCourse(e.target.value)} style={{ width: '210px' }}>
+            <option value="">All Courses</option>
+            {courses.map((c) => <option key={c._id} value={c._id}>{c.title}</option>)}
+          </select>
+        )}
+
+        <Button type="button" variant="secondary" size="sm" icon={Download} onClick={handleExportCsv}>
+          Export CSV
+        </Button>
+        <Button type="button" variant="secondary" size="sm" icon={Bell} onClick={handleSendFeeReminders}>
+          Send Fee Reminders
+        </Button>
       </div>
 
       {/* Instructor Marking Roster (when on Instructor tab) */}
@@ -422,6 +476,11 @@ export default function AdminAttendancePage() {
                 <tr key={r._id || idx} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
                   <td style={{ padding: '1rem', fontWeight: 600, color: '#FFFFFF' }}>
                     {activeTab === 'student' ? (r.studentName || 'Student') : (r.instructorName || 'Instructor')}
+                    {Array.isArray(r.editHistory) && r.editHistory.length > 0 && (
+                      <div style={{ fontSize: '0.7rem', color: '#C0C0C0', fontWeight: 400, marginTop: '0.2rem' }}>
+                        Edited ({r.editHistory.length}x): last {r.editHistory[r.editHistory.length - 1].previousStatus} → {r.editHistory[r.editHistory.length - 1].newStatus} by {r.editHistory[r.editHistory.length - 1].changedBy}
+                      </div>
+                    )}
                   </td>
                   <td style={{ padding: '1rem', color: '#D9D9D9' }}>
                     {r.courseName || 'Studio Class'}

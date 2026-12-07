@@ -61,7 +61,10 @@ export async function createPendingInvoice({ studentId, studentName, courseId, c
 
   const formatted = formatPayment(invoice);
   if (global.io) {
-    global.io.emit('payment_updated', formatted);
+    if (formatted.studentId) {
+      global.io.to(`user:${formatted.studentId}`).emit('payment_updated', formatted);
+    }
+    global.io.to('role:admin').emit('payment_updated', formatted);
   }
   return formatted;
 }
@@ -114,7 +117,10 @@ export async function markPaymentPaid(idOrRecordId, details = {}) {
 
   const formatted = formatPayment(updated);
   if (global.io) {
-    global.io.emit('payment_updated', formatted);
+    if (formatted.studentId) {
+      global.io.to(`user:${formatted.studentId}`).emit('payment_updated', formatted);
+    }
+    global.io.to('role:admin').emit('payment_updated', formatted);
   }
 
   return formatted;

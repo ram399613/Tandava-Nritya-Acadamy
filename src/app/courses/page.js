@@ -107,9 +107,9 @@ function CoursesContent() {
               fontSize: '0.85rem',
               fontWeight: 600,
               cursor: 'pointer',
-              border: selectedCategory === '' ? '1px solid #FFFFFF' : '1px solid rgba(255, 255, 255, 0.1)',
-              background: selectedCategory === '' ? 'rgba(255, 255, 255, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-              color: selectedCategory === '' ? '#FFFFFF' : '#C0C0C0',
+              border: selectedCategory === '' ? '1px solid #FFFFFF' : '1px solid rgba(255, 255, 255, 0.2)',
+              background: selectedCategory === '' ? '#FFFFFF' : '#1A1A1A',
+              color: selectedCategory === '' ? '#000000' : '#D9D9D9',
               transition: 'all 0.2s',
             }}
           >

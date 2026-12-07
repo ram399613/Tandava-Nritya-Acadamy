@@ -107,6 +107,45 @@ export function getCourseImage(course) {
   return '/images/courses/bharatanatyam.jpg';
 }
 
+export const STUDIO_NAMES = [
+  'Studio 1 (Main Hall)',
+  'Studio 2 (Classical Sanctum)',
+  'Studio 3 (Rhythm Lab)',
+];
+
+export function normalizeStudioName(name) {
+  const s = String(name || '').toLowerCase();
+  if (s.includes('2') || s.includes('classical') || s.includes('sanctum') || s.includes('nataraja')) {
+    return 'Studio 2 (Classical Sanctum)';
+  }
+  if (s.includes('3') || s.includes('rhythm') || s.includes('lab')) {
+    return 'Studio 3 (Rhythm Lab)';
+  }
+  return 'Studio 1 (Main Hall)';
+}
+
+export function getIstWeekday(dateInput = new Date()) {
+  const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kolkata',
+    weekday: 'long',
+  })
+    .format(date)
+    .toLowerCase();
+}
+
+// Shared attendance policy: "late" counts as attended/present for percentage calculations.
+export function calculateAttendanceStats(records = []) {
+  const list = Array.isArray(records) ? records : [];
+  const total = list.length;
+  const present = list.filter((r) => r?.status === 'present').length;
+  const late = list.filter((r) => r?.status === 'late').length;
+  const absent = list.filter((r) => r?.status === 'absent').length;
+  const attended = present + late;
+  const percentage = total > 0 ? Math.round((attended / total) * 100) : 0;
+  return { total, present, late, absent, attended, percentage, lateCountsAsPresent: true };
+}
+
 export const DAYS_OF_WEEK = [
   { value: 'monday', label: 'Monday' },
   { value: 'tuesday', label: 'Tuesday' },

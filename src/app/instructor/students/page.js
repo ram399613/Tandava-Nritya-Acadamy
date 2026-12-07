@@ -93,7 +93,7 @@ export default function InstructorStudentsPage() {
                 <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Dancer</th>
                 <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Skill Level</th>
                 <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Attendance</th>
-                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Technique Rating</th>
+                <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Enrolled Courses</th>
                 <th style={{ padding: '1rem', color: '#C0C0C0', fontWeight: 600 }}>Emergency Contact</th>
               </tr>
             </thead>
@@ -136,18 +136,15 @@ export default function InstructorStudentsPage() {
                   </td>
                   <td style={{ padding: '1rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span style={{ fontWeight: 700, color: '#FFFFFF' }}>{s.attendanceRate || 88}%</span>
+                      <span style={{ fontWeight: 700, color: '#FFFFFF' }}>{s.attendanceRate ?? 0}%</span>
                       <span style={{ fontSize: '0.75rem', color: '#C0C0C0' }}>attendance</span>
                     </div>
                   </td>
-                  <td style={{ padding: '1rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#FFFFFF' }}>
-                      <Star size={14} fill="#FFFFFF" />
-                      <span style={{ fontWeight: 600 }}>4.8 / 5.0</span>
-                    </div>
+                  <td style={{ padding: '1rem', color: '#D9D9D9', fontSize: '0.82rem' }}>
+                    {s.enrolledCourses?.length > 0 ? s.enrolledCourses.join(', ') : 'No data'}
                   </td>
                   <td style={{ padding: '1rem', color: '#C0C0C0', fontSize: '0.8125rem' }}>
-                    {s.emergencyContact?.name || 'Parent'} ({s.emergencyContact?.phone || '+91 98765 00000'})
+                    {s.emergencyContact?.name ? `${s.emergencyContact.name} (${s.emergencyContact.phone || 'No phone'})` : 'No data'}
                   </td>
                 </tr>
               ))}

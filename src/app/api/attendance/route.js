@@ -210,6 +210,12 @@ export async function POST(req) {
           instructorName = inst ? `${inst.firstName || ''} ${inst.lastName || ''}`.trim() : 'Instructor';
         }
 
+        const existing = await Attendance.findOne({ recordType: 'instructor', instructor: item.instructorId, dateKey });
+        const historyPush =
+          existing && existing.status !== item.status
+            ? { $push: { editHistory: { previousStatus: existing.status, newStatus: item.status, changedBy: markedBy, changedAt: now } } }
+            : {};
+
         const doc = await Attendance.findOneAndUpdate(
           { recordType: 'instructor', instructor: item.instructorId, dateKey },
           {
@@ -226,6 +232,7 @@ export async function POST(req) {
               dateKey,
               timeLabel,
             },
+            ...historyPush,
           },
           { new: true, upsert: true, setDefaultsOnInsert: true }
         );
@@ -306,6 +313,12 @@ export async function POST(req) {
         filter.courseName = courseName;
       }
 
+      const existingStu = await Attendance.findOne(filter);
+      const historyPushStu =
+        existingStu && existingStu.status !== item.status
+          ? { $push: { editHistory: { previousStatus: existingStu.status, newStatus: item.status, changedBy: markedBy, changedAt: now } } }
+          : {};
+
       const doc = await Attendance.findOneAndUpdate(
         filter,
         {
@@ -326,6 +339,7 @@ export async function POST(req) {
             dateKey,
             timeLabel,
           },
+          ...historyPushStu,
         },
         { new: true, upsert: true, setDefaultsOnInsert: true }
       );

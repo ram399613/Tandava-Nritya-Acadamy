@@ -5,6 +5,7 @@ import Course from '@/models/Course';
 import User from '@/models/User';
 import Enrollment from '@/models/Enrollment';
 import { getAuthUser } from '@/lib/auth';
+import { normalizeStudioName } from '@/lib/utils';
 
 function timesOverlap(s1, e1, s2, e2) {
   return s1 < e2 && s2 < e1;
@@ -20,26 +21,43 @@ function formatSession(s) {
     ? `${doc.instructor.firstName || ''} ${doc.instructor.lastName || ''}`.trim()
     : doc.instructorName || 'Faculty Instructor';
 
+  const studioRoom = normalizeStudioName(doc.studio);
+  const flaggedWarning =
+    doc.startTime < '06:00' || doc.endTime > '22:00'
+      ? `Outside studio hours (06:00–22:00): ${doc.startTime}–${doc.endTime}`
+      : null;
+
   return {
     ...doc,
     dayOfWeek: dayCap,
     courseTitle,
     courseName: courseTitle,
     instructorName,
-    studioRoom: doc.studio || 'Studio 1 (Grand Hall)',
+    studio: studioRoom,
+    studioRoom,
+    flaggedWarning,
     enrolledCount: doc.course?.enrolledCount ?? 0,
     maxCapacity: doc.course?.maxCapacity || doc.course?.capacity || doc.maxCapacity || 25,
     level: doc.course?.level || 'All Levels',
-    icon: doc.course?.icon || '🩰',
   };
 }
 
 async function fetchFormattedSessions(query = { status: { $ne: 'cancelled' } }) {
   const sessions = await ClassSession.find(query)
-    .populate('course', 'title name level icon enrolledCount capacity maxCapacity')
+    .populate('course', 'title name level enrolledCount capacity maxCapacity')
     .populate('instructor', 'firstName lastName email')
     .sort({ dayOfWeek: 1, startTime: 1 });
-  return sessions.map(formatSession);
+  const seen = new Set();
+  const deduped = [];
+  for (const s of sessions) {
+    const f = formatSession(s);
+    const key = `${f.courseName}|${f.dayOfWeek}|${f.startTime}|${f.endTime}|${f.studioRoom}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      deduped.push(f);
+    }
+  }
+  return deduped;
 }
 
 export async function GET(req) {
@@ -97,12 +115,15 @@ export async function POST(req) {
     }
 
     const dayLower = (body.dayOfWeek || 'monday').toLowerCase();
-    const studioRoom = body.studioRoom || body.studio || 'Studio 1 (Grand Hall)';
+    const studioRoom = normalizeStudioName(body.studioRoom || body.studio);
     const startTime = body.startTime;
     const endTime = body.endTime;
 
     if (!startTime || !endTime || startTime >= endTime) {
       return NextResponse.json({ success: false, error: 'Start time must be earlier than end time.' }, { status: 400 });
+    }
+    if (startTime < '06:00' || endTime > '22:00') {
+      return NextResponse.json({ success: false, error: 'Class times must be between 06:00 and 22:00.' }, { status: 400 });
     }
 
     let courseObj = null;

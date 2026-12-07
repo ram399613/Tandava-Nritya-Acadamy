@@ -398,6 +398,7 @@ button:active, .btn:active, [role="button"]:active {
   transform: translateY(-50%);
   pointer-events: none;
   color: #FFFFFF;
+  z-index: 2;
   transition: all 0.2s;
   display: flex;
   align-items: center;

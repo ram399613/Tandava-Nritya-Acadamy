@@ -189,14 +189,14 @@ export default function AdminStudentsPage() {
                     </span>
                   </td>
                   <td style={{ padding: '1rem', color: '#D9D9D9' }}>
-                    {s.enrolledCourses?.length || 2} Active Courses
+                    {s.enrolledCourses?.length ?? 0} Active Courses
                   </td>
                   <td style={{ padding: '1rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <div style={{ flex: 1, width: '80px', height: '6px', background: 'rgba(255,255,255,0.1)', borderRadius: '3px', overflow: 'hidden' }}>
-                        <div style={{ width: `${s.attendanceRate || 85}%`, height: '100%', background: '#FFFFFF' }} />
+                        <div style={{ width: `${s.attendanceRate ?? 0}%`, height: '100%', background: '#FFFFFF' }} />
                       </div>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#FFFFFF' }}>{s.attendanceRate || 85}%</span>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#FFFFFF' }}>{s.attendanceRate ?? 0}%</span>
                     </div>
                   </td>
                   <td style={{ padding: '1rem' }}>
@@ -272,14 +272,14 @@ export default function AdminStudentsPage() {
               <div style={{ background: '#000000', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
                 <div style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>Emergency Contact</div>
                 <div style={{ color: 'white', fontWeight: 600, marginTop: '0.25rem' }}>
-                  {selectedStudent.emergencyContact?.name ? `${selectedStudent.emergencyContact.name} (${selectedStudent.emergencyContact.relation || 'Parent'})` : 'Rajesh Sharma (Father)'}
+                  {selectedStudent.emergencyContact?.name ? `${selectedStudent.emergencyContact.name} (${selectedStudent.emergencyContact.relation || 'Contact'})` : 'No data'}
                 </div>
-                <div style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>{selectedStudent.emergencyContact?.phone || '+91 98765 00000'}</div>
+                <div style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>{selectedStudent.emergencyContact?.phone || 'No data'}</div>
               </div>
               <div style={{ background: '#000000', padding: '1rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.05)' }}>
                 <div style={{ color: '#C0C0C0', fontSize: '0.75rem' }}>Attendance Rate</div>
                 <div style={{ color: '#D9D9D9', fontWeight: 700, fontSize: '1.125rem', marginTop: '0.25rem' }}>
-                  {selectedStudent.attendanceRate || 85}%
+                  {selectedStudent.attendanceRate ?? 0}%
                 </div>
               </div>
             </div>

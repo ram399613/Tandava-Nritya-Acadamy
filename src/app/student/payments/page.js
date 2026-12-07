@@ -38,6 +38,7 @@ export default function StudentPaymentsPage() {
 
     const socket = getSocket();
     if (socket) {
+      socket.on('connect', fetchPayments);
       socket.on('payment_updated', (updatedRecord) => {
         setLivePulse(true);
         setTimeout(() => setLivePulse(false), 3000);
@@ -53,6 +54,7 @@ export default function StudentPaymentsPage() {
 
     return () => {
       if (socket) {
+        socket.off('connect', fetchPayments);
         socket.off('payment_updated');
       }
     };

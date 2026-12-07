@@ -65,6 +65,7 @@ export default function StudentDashboard() {
         setNotifications((prev) => [notice, ...prev.slice(0, 3)]);
       };
 
+      socket.on('connect', onRefresh);
       socket.on('attendance_marked', onAttendance);
       socket.on('attendance_updated', onRefresh);
       socket.on('payment_updated', onRefresh);
@@ -74,6 +75,7 @@ export default function StudentDashboard() {
       socket.on('announcement_received', onNotice);
 
       return () => {
+        socket.off('connect', onRefresh);
         socket.off('attendance_marked', onAttendance);
         socket.off('attendance_updated', onRefresh);
         socket.off('payment_updated', onRefresh);

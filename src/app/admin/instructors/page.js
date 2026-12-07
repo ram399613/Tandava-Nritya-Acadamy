@@ -167,22 +167,20 @@ export default function AdminInstructorsPage() {
                 </div>
                 <div>
                   <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'white' }}>{inst.name}</h3>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#FFFFFF', fontSize: '0.75rem', marginTop: '0.125rem' }}>
-                    <Star size={12} fill="#FFFFFF" />
-                    <span>{inst.rating || 4.9} Master Choreographer</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#D9D9D9', fontSize: '0.75rem', marginTop: '0.125rem' }}>
+                    <span>{inst.specialization || 'Faculty Choreographer'}</span>
                   </div>
                 </div>
               </div>
 
               <p style={{ color: '#C0C0C0', fontSize: '0.8125rem', lineHeight: 1.5, height: '40px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {inst.bio || 'World-class dance instructor with extensive professional training and international performance experience.'}
+                {inst.bio || 'No biography provided.'}
               </p>
 
-              {}
               <div>
                 <div style={{ fontSize: '0.75rem', color: '#C0C0C0', marginBottom: '0.375rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Disciplines</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem' }}>
-                  {(inst.specialties || ['Contemporary', 'Ballet']).map((spec, i) => (
+                  {(inst.specialties && inst.specialties.length > 0 ? inst.specialties : ['No data']).map((spec, i) => (
                     <span
                       key={i}
                       style={{
@@ -213,11 +211,11 @@ export default function AdminInstructorsPage() {
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
                   <BookOpen size={14} color="#FFFFFF" />
-                  <span>{inst.assignedCourses?.length || 3} Active Classes</span>
+                  <span>{inst.assignedCourses?.length ?? 0} Active Classes</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
                   <Clock size={14} color="#FFFFFF" />
-                  <span>{inst.experienceYears || 8} yrs Exp</span>
+                  <span>{inst.experience ? `${inst.experience} yrs Exp` : 'No data'}</span>
                 </div>
               </div>
             </div>
